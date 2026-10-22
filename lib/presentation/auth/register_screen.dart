@@ -57,6 +57,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       );
 
       if (!mounted) return;
+      // Email yang sudah terdaftar: Supabase membalas "berhasil" tanpa sesi
+      // dan tanpa identitas, dan tidak mengirim email apa pun.
+      if (res.session == null && (res.user?.identities?.isEmpty ?? false)) {
+        setState(() {
+          _errorMessage =
+              'Email ini sudah terdaftar. Silakan masuk, atau pakai Lupa Kata Sandi.';
+          _isLoading = false;
+        });
+        return;
+      }
       // "Confirm email" mati di Supabase: pengguna langsung masuk dan router
       // memindahkannya ke dashboard. Pesan cek email hanya bila konfirmasi
       // email dinyalakan (sesi belum ada).

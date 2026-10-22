@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/supabase_config.dart';
+import '../../../core/utils/akun.dart';
 import '../../../core/router/app_router.dart';
 import '../shared/widgets/kuisin_text_field.dart';
 import '../shared/widgets/kuisin_button.dart';
@@ -80,9 +81,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       if (!mounted) return;
       context.go(targetRoute);
     } on AuthException catch (e) {
+      var pesan = _mapAuthError(e.message);
+      // Supabase tidak membedakan email tak dikenal dan sandi salah.
+      if (e.message.contains('Invalid login credentials')) {
+        final terdaftar = await emailTerdaftar(_emailCtrl.text);
+        if (terdaftar == false) {
+          pesan = 'Email ini belum terdaftar. Periksa ejaannya, atau daftar dulu.';
+        } else if (terdaftar == true) {
+          pesan = 'Kata sandi salah. Coba lagi atau pakai Lupa Kata Sandi.';
+        }
+      }
       if (!mounted) return;
       setState(() {
-        _errorMessage = _mapAuthError(e.message);
+        _errorMessage = pesan;
         _isLoading = false;
       });
     } catch (_) {
@@ -178,6 +189,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         isResetLoading = true;
                         resetError = null;
                       });
+
+                      // Supabase diam saja bila email tidak terdaftar;
+                      // beri tahu pengguna alih-alih menunggu kode yang
+                      // tidak akan datang.
+                      if (await emailTerdaftar(email) == false) {
+                        setDialogState(() {
+                          isResetLoading = false;
+                          resetError =
+                              'Email ini belum terdaftar di Kuisin. Periksa ejaannya, atau daftar dulu.';
+                        });
+                        return;
+                      }
 
                       try {
                         await Supabase.instance.client.auth
