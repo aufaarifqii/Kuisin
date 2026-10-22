@@ -85,11 +85,14 @@ flutter run \
 ### 5. Rilis APK ke situs
 
 ```bash
-flutter build apk --release
-copy build\app\outputs\flutter-apk\app-release.apk situs-konfirmasi\unduh\kuisin.apk
+bash tool/rilis_apk.sh
 ```
 
-Lalu commit & push; Vercel menayangkannya di `https://www.kuisinku.my.id/unduh/kuisin.apk`. APK rilis berisi ARM 32-bit + 64-bit (x86 dibuang di `android/app/build.gradle.kts`). **Jangan** build dengan `--target-platform` satu ABI: HP Android 32-bit akan memasang APK itu lalu layar hitam.
+Skrip ini membuat APK rilis (nama versi dari `pubspec.yaml`, nomor build = jumlah commit Git sehingga selalu naik), menyalinnya ke `situs-konfirmasi/unduh/kuisin.apk`, dan memperbarui tulisan versi di halaman utama. Uji dulu di HP sungguhan (`adb install -r …`), lalu commit & push; Vercel menayangkannya di `https://www.kuisinku.my.id/unduh/kuisin.apk`.
+
+**Kunci tanda tangan rilis.** APK ditandatangani keystore di luar repo (`C:\Users\TUF\kuisin-kunci\kuisin-rilis.jks`); lokasi dan sandinya ada di `android/key.properties` (tidak di-commit). **Cadangkan folder `kuisin-kunci` di tempat aman.** Bila kunci ini hilang, versi baru tidak bisa memperbarui aplikasi yang sudah terpasang: semua siswa harus menghapus Kuisin dulu. Build rilis sengaja gagal bila `key.properties` tidak ada.
+
+APK rilis berisi ARM 32-bit + 64-bit (x86 dibuang di `android/app/build.gradle.kts`). **Jangan** build dengan `--target-platform` satu ABI: HP Android 32-bit akan memasang APK itu lalu layar hitam.
 
 Dua hal di `android/` yang wajib tetap ada agar APK rilis tidak berhenti di layar hitam: izin `INTERNET` di `src/main/AndroidManifest.xml` (manifest debug memilikinya, jadi kekurangannya tidak terlihat saat `flutter run`), dan R8 dimatikan (`isMinifyEnabled = false`) karena `shared_preferences_android` dipanggil lewat JNI. Selalu uji APK rilis di HP sungguhan sebelum diunggah: `adb install -r` lalu buka aplikasinya.
 
