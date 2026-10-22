@@ -8,6 +8,7 @@ import '../../../core/utils/kata_sandi.dart';
 import 'app_icon.dart';
 import 'kuisin_text_field.dart';
 import 'ui_states.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 /// Panel "Akun" untuk siswa dan guru: nama & email, ubah nama, ganti kata
 /// sandi, dan keluar. [onNamaBerubah] dipanggil setelah nama tersimpan agar
@@ -22,7 +23,7 @@ Future<void> tampilkanAkun(
   return showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
-    backgroundColor: AppColors.background,
+    backgroundColor: context.warna.latar,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
     ),
@@ -37,7 +38,7 @@ Future<void> tampilkanAkun(
               children: [
                 CircleAvatar(
                   radius: 26,
-                  backgroundColor: AppColors.primaryContainer,
+                  backgroundColor: context.warna.aksenLembut,
                   child: Text(
                     nama.isNotEmpty ? nama.characters.first.toUpperCase() : '?',
                     style: const TextStyle(
@@ -62,7 +63,7 @@ Future<void> tampilkanAkun(
                         email,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 13, color: AppColors.onSurfaceVariant),
+                        style: TextStyle(fontSize: 13, color: context.warna.teksKedua),
                       ),
                     ],
                   ),
@@ -120,12 +121,12 @@ class _Pilihan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final warna = bahaya ? AppColors.error : AppColors.onSurface;
+    final warna = bahaya ? AppColors.error : context.warna.teks;
     return Material(
-      color: Colors.white,
+      color: context.warna.permukaan,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: Color(0xFFF6E3CC), width: 2),
+        side: BorderSide(color: context.warna.tepi, width: 2),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
@@ -143,7 +144,7 @@ class _Pilihan extends StatelessWidget {
                 ),
               ),
               if (!bahaya)
-                const AppIcon(Icons.chevron_right_rounded, color: AppColors.onSurfaceVariant),
+                AppIcon(Icons.chevron_right_rounded, color: context.warna.teksKedua),
             ],
           ),
         ),
@@ -299,7 +300,7 @@ Future<void> _gantiSandi(BuildContext context, String email) async {
         Widget mata() => IconButton(
               icon: AppIcon(
                 sembunyi ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                color: AppColors.onSurfaceVariant,
+                color: context.warna.teksKedua,
               ),
               onPressed: () => setDialog(() => sembunyi = !sembunyi),
             );

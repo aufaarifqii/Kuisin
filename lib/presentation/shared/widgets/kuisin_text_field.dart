@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
 import 'app_icon.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class KuisinTextField extends StatelessWidget {
   const KuisinTextField({
@@ -56,7 +56,7 @@ class KuisinTextField extends StatelessWidget {
         labelText: label,
         hintText: hint,
         prefixIcon: prefixIcon != null
-            ? AppIcon(prefixIcon, color: AppColors.onSurfaceVariant, size: 20)
+            ? AppIcon(prefixIcon, color: context.warna.teksKedua, size: 20)
             : null,
         suffixIcon: suffixIcon,
       ),

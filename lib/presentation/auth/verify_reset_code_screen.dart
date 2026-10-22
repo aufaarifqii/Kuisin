@@ -14,6 +14,7 @@ import '../../../core/router/app_router.dart';
 import '../shared/widgets/app_icon.dart';
 import '../shared/widgets/kiko_view.dart';
 import '../shared/widgets/kuisin_button.dart';
+import '../../core/theme/warna_kuisin.dart';
 
 /// Langkah 2 lupa kata sandi: pengguna mengetik kode dari email.
 /// Bila kode benar, Supabase membuat sesi pemulihan lalu router membawa
@@ -147,13 +148,13 @@ class _VerifyResetCodeScreenState extends State<VerifyResetCodeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: DecoratedBox(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFEBDC), Color(0xFFFDF8EE)],
+            colors: [context.warna.aksenLembut, context.warna.latar],
             stops: [0, 0.3],
           ),
         ),
@@ -167,11 +168,11 @@ class _VerifyResetCodeScreenState extends State<VerifyResetCodeScreen> {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Material(
-                    color: Colors.white,
+                    color: context.warna.permukaan,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
-                      side: const BorderSide(
-                          color: Color(0xFFF6E3CC), width: 2),
+                      side: BorderSide(
+                          color: context.warna.tepi, width: 2),
                     ),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(16),
@@ -201,19 +202,19 @@ class _VerifyResetCodeScreenState extends State<VerifyResetCodeScreen> {
                     children: [
                       TextSpan(
                         text: widget.email,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w800,
-                          color: AppColors.onSurface,
+                          color: context.warna.teks,
                         ),
                       ),
                       const TextSpan(text: '. Cek juga folder spam, ya.'),
                     ],
                   ),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     height: 1.45,
-                    color: AppColors.onSurfaceVariant,
+                    color: context.warna.teksKedua,
                   ),
                 ),
                 const Gap(24),
@@ -222,24 +223,24 @@ class _VerifyResetCodeScreenState extends State<VerifyResetCodeScreen> {
                 Container(
                   padding: const EdgeInsets.fromLTRB(12, 14, 12, 6),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFF5EA),
+                    color: context.warna.permukaanLembut,
                     borderRadius: BorderRadius.circular(22),
                     border: Border.all(
                       color: _errorMessage != null
                           ? AppColors.error
-                          : const Color(0xFFFFD2AE),
+                          : context.warna.tepiAksen,
                       width: 2,
                     ),
                   ),
                   child: Column(
                     children: [
-                      const Text(
+                      Text(
                         'KODE DARI EMAIL',
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.5,
-                          color: Color(0xFFD95200),
+                          color: context.warna.aksenTeks,
                         ),
                       ),
                       TextField(
@@ -259,18 +260,18 @@ class _VerifyResetCodeScreenState extends State<VerifyResetCodeScreen> {
                           }
                         },
                         onSubmitted: (_) => _verify(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 32,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 8,
-                          color: AppColors.onSurface,
+                          color: context.warna.teks,
                         ),
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           hintText: '••••••',
                           hintStyle: TextStyle(
                             fontSize: 32,
                             letterSpacing: 8,
-                            color: Color(0xFFE5D8CB),
+                            color: context.warna.teksKedua.withAlpha(90),
                           ),
                           counterText: '',
                           border: InputBorder.none,
@@ -325,10 +326,10 @@ class _VerifyResetCodeScreenState extends State<VerifyResetCodeScreen> {
                   child: _wait > 0
                       ? Text(
                           'Kirim ulang kode dalam $_wait detik',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.onSurfaceVariant,
+                            color: context.warna.teksKedua,
                           ),
                         )
                       : TextButton(

@@ -98,6 +98,20 @@ Dua hal di `android/` yang wajib tetap ada agar APK rilis tidak berhenti di laya
 
 ---
 
+## 🌙 Dark Mode (dikerjakan bertahap)
+
+Warna yang berubah antar mode diambil lewat `context.warna` ([`lib/core/theme/warna_kuisin.dart`](lib/core/theme/warna_kuisin.dart)), bukan `AppColors` langsung. Selama `temaGelapSiap = false` di [`mode_tema.dart`](lib/core/theme/mode_tema.dart), aplikasi selalu terang dan pilihan Tampilan disembunyikan. Untuk mengecek layar saat pengerjaan: `flutter run --dart-define=KUISIN_TEMA=gelap`.
+
+Memindahkan satu layar: `python tool/pindah_warna.py <file.dart>`, lalu perbaiki `const` yang tidak valid dengan bantuan `flutter analyze`, dan periksa sisa `Colors.white` (latar kartu → `context.warna.permukaan`; teks di atas oranye tetap putih).
+
+- [x] Tema dasar (tombol, kolom isian, dialog, menu bawah, snackbar)
+- [x] Masuk, Daftar, Masukkan Kode, Buat Kata Sandi Baru, panel Akun
+- [ ] Splash, dashboard siswa, kelas, kuis tersedia, pengerjaan kuis, hasil
+- [ ] Dashboard guru, kuis & soal, kelas, penilaian, analitik, rekap & prediksi
+- [ ] Widget bersama lainnya (`PuffyCard`, `ui_states`, dst.)
+
+---
+
 ## 👥 Manajemen Peran Pengguna (Guru, Siswa, Admin)
 
 Setiap akun baru yang mendaftar lewat aplikasi berperan **Siswa (`student`)**. Siswa hanya bisa membuka halaman siswa, dan guru hanya halaman guru.

@@ -11,6 +11,7 @@ import '../shared/widgets/kuisin_text_field.dart';
 import '../shared/widgets/kuisin_button.dart';
 import '../shared/widgets/kiko_view.dart';
 import '../shared/widgets/app_icon.dart';
+import '../../core/theme/warna_kuisin.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -112,7 +113,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         context.go(AppRoutes.login);
       },
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.warna.latar,
       body: SingleChildScrollView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         child: Column(
@@ -193,8 +194,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
             // Lembar form
             Container(
-              decoration: const BoxDecoration(
-                color: AppColors.background,
+              decoration: BoxDecoration(
+                color: context.warna.latar,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(36)),
               ),
               padding: const EdgeInsets.fromLTRB(24, 30, 24, 16),
@@ -242,7 +243,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           _obscurePassword
                               ? Icons.visibility_outlined
                               : Icons.visibility_off_outlined,
-                          color: AppColors.onSurfaceVariant,
+                          color: context.warna.teksKedua,
                         ),
                         onPressed: () =>
                             setState(() => _obscurePassword = !_obscurePassword),
@@ -262,7 +263,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           _obscureConfirm
                               ? Icons.visibility_outlined
                               : Icons.visibility_off_outlined,
-                          color: AppColors.onSurfaceVariant,
+                          color: context.warna.teksKedua,
                         ),
                         onPressed: () =>
                             setState(() => _obscureConfirm = !_obscureConfirm),
@@ -284,7 +285,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16, vertical: 10),
                       decoration: BoxDecoration(
-                        color: AppColors.infoContainer,
+                        color: context.warna.infoLembut,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
                             color: AppColors.info.withAlpha(70), width: 2),
@@ -338,10 +339,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         ),
                         TextButton(
                           onPressed: () => context.go(AppRoutes.login),
-                          child: const Text(
+                          child: Text(
                             AppStrings.loginHere,
                             style: TextStyle(
-                              color: AppColors.primaryDark,
+                              color: context.warna.aksenTeks,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
@@ -371,7 +372,7 @@ class _Banner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: isError ? AppColors.errorContainer : AppColors.successContainer,
+        color: isError ? context.warna.galatLembut : context.warna.suksesLembut,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: (isError ? AppColors.error : AppColors.success).withAlpha(90),

@@ -14,6 +14,7 @@ import '../shared/widgets/kuisin_text_field.dart';
 import '../shared/widgets/kuisin_button.dart';
 import '../shared/widgets/app_icon.dart';
 import 'verify_reset_code_screen.dart';
+import '../../core/theme/warna_kuisin.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -133,7 +134,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryContainer,
+                  color: context.warna.aksenLembut,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const AppIcon(Icons.lock_reset_rounded,
@@ -147,9 +148,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Masukkan email terdaftar Anda. Kami akan mengirimkan kode untuk membuat kata sandi baru.',
-                style: TextStyle(fontSize: 13, color: AppColors.onSurfaceVariant),
+                style: TextStyle(fontSize: 13, color: context.warna.teksKedua),
               ),
               const SizedBox(height: 16),
               KuisinTextField(
@@ -260,9 +261,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Row(
+          content: Row(
             children: [
-              AppIcon(Icons.info_outline_rounded, color: AppColors.white, size: 18),
+              AppIcon(Icons.info_outline_rounded,
+                  color: Theme.of(context).snackBarTheme.contentTextStyle?.color,
+                  size: 18),
               SizedBox(width: 10),
               Text('Ketuk lagi untuk keluar'),
             ],
@@ -270,7 +273,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           duration: const Duration(seconds: 2),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          backgroundColor: AppColors.onSurface.withAlpha(230),
         ),
       );
       return false;
@@ -295,7 +297,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         }
       },
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.warna.latar,
         body: SingleChildScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           child: Column(
@@ -390,8 +392,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
               // Lembar form
               Container(
-                decoration: const BoxDecoration(
-                  color: AppColors.background,
+                decoration: BoxDecoration(
+                  color: context.warna.latar,
                   borderRadius:
                       BorderRadius.vertical(top: Radius.circular(36)),
                 ),
@@ -411,7 +413,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       Text(
                         'Masuk ke akun Anda untuk melanjutkan.',
                         style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(color: AppColors.onSurfaceVariant),
+                            ?.copyWith(color: context.warna.teksKedua),
                       ),
                       const SizedBox(height: 26),
                       KuisinTextField(
@@ -449,7 +451,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             _obscurePassword
                                 ? Icons.visibility_outlined
                                 : Icons.visibility_off_outlined,
-                            color: AppColors.primaryDark,
+                            color: context.warna.aksenTeks,
                           ),
                           onPressed: () {
                             setState(() => _obscurePassword = !_obscurePassword);
@@ -469,10 +471,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         alignment: Alignment.centerRight,
                         child: TextButton(
                           onPressed: _showForgotPasswordDialog,
-                          child: const Text(
+                          child: Text(
                             AppStrings.forgotPassword,
                             style: TextStyle(
-                              color: AppColors.primaryDark,
+                              color: context.warna.aksenTeks,
                               fontSize: 13,
                             ),
                           ),
@@ -496,14 +498,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           Text(
                             AppStrings.dontHaveAccount,
                             style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(color: AppColors.onSurfaceVariant),
+                                ?.copyWith(color: context.warna.teksKedua),
                           ),
                           TextButton(
                             onPressed: () => context.go(AppRoutes.register),
-                            child: const Text(
+                            child: Text(
                               AppStrings.registerHere,
                               style: TextStyle(
-                                color: AppColors.primaryDark,
+                                color: context.warna.aksenTeks,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
@@ -683,7 +685,7 @@ class _ErrorBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.errorContainer,
+        color: context.warna.galatLembut,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppColors.error.withAlpha(90), width: 2),
       ),

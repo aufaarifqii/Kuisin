@@ -1,72 +1,82 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../constants/app_colors.dart';
+import 'warna_kuisin.dart';
 
 class AppTheme {
   AppTheme._();
 
-  static ThemeData get lightTheme {
+  static ThemeData get lightTheme => _bangun(WarnaKuisin.terang, Brightness.light);
+
+  /// Mode gelap (PRD §3.2). Hanya layar yang sudah memakai `context.warna`
+  /// yang ikut gelap; lihat `temaGelapSiap` di mode_tema.dart.
+  static ThemeData get darkTheme => _bangun(WarnaKuisin.gelap, Brightness.dark);
+
+  static ThemeData _bangun(WarnaKuisin w, Brightness kecerahan) {
+    final gelap = kecerahan == Brightness.dark;
     final colorScheme = ColorScheme(
-      brightness: Brightness.light,
+      brightness: kecerahan,
       primary: AppColors.primary,
       onPrimary: AppColors.onPrimary,
-      primaryContainer: AppColors.primaryContainer,
-      onPrimaryContainer: AppColors.onPrimaryContainer,
+      primaryContainer: w.aksenLembut,
+      onPrimaryContainer: gelap ? w.teks : AppColors.onPrimaryContainer,
       secondary: AppColors.secondary,
       onSecondary: AppColors.onSecondary,
-      secondaryContainer: AppColors.secondaryContainer,
-      onSecondaryContainer: AppColors.onSecondaryContainer,
+      secondaryContainer: gelap ? const Color(0xFF3A2F14) : AppColors.secondaryContainer,
+      onSecondaryContainer: gelap ? const Color(0xFFF3DFA6) : AppColors.onSecondaryContainer,
       tertiary: AppColors.tertiary,
       onTertiary: AppColors.white,
-      tertiaryContainer: AppColors.tertiaryContainer,
-      onTertiaryContainer: AppColors.onSurface,
+      tertiaryContainer: gelap ? w.permukaanLembut : AppColors.tertiaryContainer,
+      onTertiaryContainer: w.teks,
       error: AppColors.error,
       onError: AppColors.onError,
-      errorContainer: AppColors.errorContainer,
-      onErrorContainer: AppColors.onErrorContainer,
-      surface: AppColors.surface,
-      onSurface: AppColors.onSurface,
-      surfaceContainerHighest: AppColors.surfaceVariant,
-      onSurfaceVariant: AppColors.onSurfaceVariant,
-      outline: AppColors.outline,
-      outlineVariant: AppColors.outlineVariant,
+      errorContainer: w.galatLembut,
+      onErrorContainer: gelap ? const Color(0xFFF5B4B4) : AppColors.onErrorContainer,
+      surface: w.permukaan,
+      onSurface: w.teks,
+      surfaceContainerHighest: w.permukaanLembut,
+      onSurfaceVariant: w.teksKedua,
+      outline: gelap ? w.tepi : AppColors.outline,
+      outlineVariant: gelap ? const Color(0xFF3A2C22) : AppColors.outlineVariant,
       shadow: AppColors.shadow,
       scrim: AppColors.shadow,
-      inverseSurface: AppColors.onSurface,
-      onInverseSurface: AppColors.surface,
+      inverseSurface: w.teks,
+      onInverseSurface: w.permukaan,
       inversePrimary: AppColors.primaryLight,
     );
 
-    final textTheme = _buildTextTheme();
+    final textTheme = _buildTextTheme(w.teks);
 
     return ThemeData(
       useMaterial3: true,
+      brightness: kecerahan,
       colorScheme: colorScheme,
       textTheme: textTheme,
-      scaffoldBackgroundColor: AppColors.background,
+      scaffoldBackgroundColor: w.latar,
+      extensions: [w],
 
       // AppBar
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.onSurface,
+        backgroundColor: w.latar,
+        foregroundColor: w.teks,
         elevation: 0,
         scrolledUnderElevation: 0,
         shadowColor: Colors.transparent,
         centerTitle: false,
         titleTextStyle: textTheme.titleLarge?.copyWith(
-          color: AppColors.onSurface,
+          color: w.teks,
           fontWeight: FontWeight.w700,
         ),
-        iconTheme: const IconThemeData(color: AppColors.onSurface),
+        iconTheme: IconThemeData(color: w.teks),
       ),
 
       // Card
       cardTheme: CardThemeData(
-        color: AppColors.surface,
+        color: w.permukaan,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(26),
-          side: const BorderSide(color: Color(0xFFF6E3CC), width: 2),
+          side: BorderSide(color: w.tepi, width: 2),
         ),
         margin: EdgeInsets.zero,
       ),
@@ -108,7 +118,7 @@ class AppTheme {
       // TextButton
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.primary,
+          foregroundColor: gelap ? w.aksenTeks : AppColors.primary,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           textStyle: textTheme.labelLarge?.copyWith(
             fontWeight: FontWeight.w800,
@@ -136,16 +146,16 @@ class AppTheme {
       // InputDecoration
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: w.permukaan,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20),
-          borderSide: const BorderSide(color: Color(0xFFF6E3CC), width: 2),
+          borderSide: BorderSide(color: w.tepi, width: 2),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20),
-          borderSide: const BorderSide(color: Color(0xFFF6E3CC), width: 2),
+          borderSide: BorderSide(color: w.tepi, width: 2),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20),
@@ -160,30 +170,30 @@ class AppTheme {
           borderSide: const BorderSide(color: AppColors.error, width: 2),
         ),
         labelStyle: textTheme.bodyMedium?.copyWith(
-          color: AppColors.onSurfaceVariant,
+          color: w.teksKedua,
         ),
         hintStyle: textTheme.bodyMedium?.copyWith(
-          color: AppColors.onSurfaceVariant.withAlpha(140),
+          color: w.teksKedua.withAlpha(140),
         ),
         errorStyle: textTheme.bodySmall?.copyWith(color: AppColors.error),
       ),
 
       // BottomNav
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: Colors.white,
-        indicatorColor: const Color(0xFFFFEBDC),
+        backgroundColor: w.permukaan,
+        indicatorColor: w.aksenLembut,
         indicatorShape: const StadiumBorder(),
         surfaceTintColor: Colors.transparent,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return textTheme.labelMedium?.copyWith(
-              color: const Color(0xFF4A1C00),
+              color: gelap ? w.teks : AppColors.onPrimaryContainer,
               fontSize: 12,
               fontWeight: FontWeight.w800,
             );
           }
           return textTheme.labelMedium?.copyWith(
-            color: const Color(0xFF756055),
+            color: w.teksKedua,
             fontSize: 12,
             fontWeight: FontWeight.w600,
           );
@@ -192,7 +202,7 @@ class AppTheme {
           if (states.contains(WidgetState.selected)) {
             return const IconThemeData(color: AppColors.primary, size: 26);
           }
-          return const IconThemeData(color: AppColors.onSurfaceVariant, size: 24);
+          return IconThemeData(color: w.teksKedua, size: 24);
         }),
         elevation: 0,
         height: 72,
@@ -208,8 +218,8 @@ class AppTheme {
       ),
 
       // Divider
-      dividerTheme: const DividerThemeData(
-        color: AppColors.outlineVariant,
+      dividerTheme: DividerThemeData(
+        color: colorScheme.outlineVariant,
         thickness: 1,
         space: 1,
       ),
@@ -218,23 +228,23 @@ class AppTheme {
       dialogTheme: DialogThemeData(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(28),
-          side: const BorderSide(color: Color(0xFFF6E3CC), width: 2),
+          side: BorderSide(color: w.tepi, width: 2),
         ),
-        backgroundColor: AppColors.surface,
+        backgroundColor: w.permukaan,
         titleTextStyle: textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w800,
-          color: AppColors.onSurface,
+          color: w.teks,
         ),
         contentTextStyle: textTheme.bodyMedium?.copyWith(
-          color: AppColors.onSurfaceVariant,
+          color: w.teksKedua,
         ),
       ),
 
       // Chip
       chipTheme: ChipThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: w.permukaan,
         selectedColor: AppColors.primary,
-        side: const BorderSide(color: Color(0xFFF6E3CC), width: 2),
+        side: BorderSide(color: w.tepi, width: 2),
         shape: const StadiumBorder(),
         labelStyle: textTheme.labelLarge,
       ),
@@ -242,58 +252,52 @@ class AppTheme {
       // Snackbar
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.onSurface,
+        backgroundColor: gelap ? w.permukaanLembut : AppColors.onSurface,
         contentTextStyle: textTheme.bodyMedium?.copyWith(
-          color: AppColors.white,
+          color: gelap ? w.teks : AppColors.white,
           fontWeight: FontWeight.w600,
         ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
 
       // Bottom sheet
-      bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.background,
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: w.latar,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(
+        shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
         ),
       ),
 
       // Progress Indicator
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
+      progressIndicatorTheme: ProgressIndicatorThemeData(
         color: AppColors.primary,
-        linearTrackColor: AppColors.primaryContainer,
-        circularTrackColor: AppColors.primaryContainer,
+        linearTrackColor: w.aksenLembut,
+        circularTrackColor: w.aksenLembut,
       ),
     );
   }
 
   /// TextTheme berbasis Poppins (Sesuai Poppins Rounded pada Brand Guide Kuisin)
-  static TextTheme _buildTextTheme() {
+  static TextTheme _buildTextTheme(Color warna) {
+    TextStyle p(double size, FontWeight weight) =>
+        GoogleFonts.poppins(fontSize: size, fontWeight: weight, color: warna);
     return TextTheme(
-      displayLarge: _poppins(52, FontWeight.w800),
-      displayMedium: _poppins(42, FontWeight.w800),
-      displaySmall: _poppins(34, FontWeight.w800),
-      headlineLarge: _poppins(30, FontWeight.w800),
-      headlineMedium: _poppins(26, FontWeight.w700),
-      headlineSmall: _poppins(22, FontWeight.w700),
-      titleLarge: _poppins(20, FontWeight.w700),
-      titleMedium: _poppins(16, FontWeight.w600),
-      titleSmall: _poppins(14, FontWeight.w600),
-      bodyLarge: _poppins(16, FontWeight.w400),
-      bodyMedium: _poppins(14, FontWeight.w400),
-      bodySmall: _poppins(12, FontWeight.w400),
-      labelLarge: _poppins(14, FontWeight.w700),
-      labelMedium: _poppins(12, FontWeight.w600),
-      labelSmall: _poppins(10, FontWeight.w600),
-    );
-  }
-
-  static TextStyle _poppins(double size, FontWeight weight) {
-    return GoogleFonts.poppins(
-      fontSize: size,
-      fontWeight: weight,
-      color: AppColors.onSurface,
+      displayLarge: p(52, FontWeight.w800),
+      displayMedium: p(42, FontWeight.w800),
+      displaySmall: p(34, FontWeight.w800),
+      headlineLarge: p(30, FontWeight.w800),
+      headlineMedium: p(26, FontWeight.w700),
+      headlineSmall: p(22, FontWeight.w700),
+      titleLarge: p(20, FontWeight.w700),
+      titleMedium: p(16, FontWeight.w600),
+      titleSmall: p(14, FontWeight.w600),
+      bodyLarge: p(16, FontWeight.w400),
+      bodyMedium: p(14, FontWeight.w400),
+      bodySmall: p(12, FontWeight.w400),
+      labelLarge: p(14, FontWeight.w700),
+      labelMedium: p(12, FontWeight.w600),
+      labelSmall: p(10, FontWeight.w600),
     );
   }
 }

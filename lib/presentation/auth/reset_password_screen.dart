@@ -11,6 +11,7 @@ import '../shared/widgets/app_icon.dart';
 import '../shared/widgets/kiko_view.dart';
 import '../shared/widgets/kuisin_button.dart';
 import '../shared/widgets/kuisin_text_field.dart';
+import '../../core/theme/warna_kuisin.dart';
 
 /// Dibuka setelah kode "Lupa Kata Sandi" dari email terverifikasi. Supabase sudah memasukkan
 /// pengguna dengan sesi pemulihan; di sini ia wajib membuat sandi baru
@@ -94,7 +95,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
         if (!didPop) _batal();
       },
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.warna.latar,
         body: SafeArea(
           child: SingleChildScrollView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -116,9 +117,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     'Masukkan kata sandi baru untuk akun '
                     '${Supabase.instance.client.auth.currentUser?.email ?? 'Anda'}.',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
-                      color: AppColors.onSurfaceVariant,
+                      color: context.warna.teksKedua,
                     ),
                   ),
                   const Gap(24),
@@ -134,7 +135,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         _obscure
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
-                        color: AppColors.onSurfaceVariant,
+                        color: context.warna.teksKedua,
                       ),
                       onPressed: () => setState(() => _obscure = !_obscure),
                     ),
@@ -163,7 +164,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16, vertical: 12),
                       decoration: BoxDecoration(
-                        color: AppColors.errorContainer,
+                        color: context.warna.galatLembut,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
                             color: AppColors.error.withAlpha(90), width: 2),
