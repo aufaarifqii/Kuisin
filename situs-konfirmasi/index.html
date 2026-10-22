@@ -176,6 +176,17 @@
 
     footer { padding: 28px 0 40px; text-align: center; color: var(--muted); font-size: 14px; }
     footer b { color: var(--primary); }
+    /* Hubungi kami */
+    .kontak { display: grid; gap: 20px; grid-template-columns: .8fr 1.2fr; align-items: center; }
+    .kontak .maskot { max-width: 220px; }
+    @media (max-width: 760px) { .kontak { grid-template-columns: 1fr; text-align: center; } }
+    .kontak h2 { text-align: left; }
+    @media (max-width: 760px) { .kontak h2 { text-align: center; } }
+    .kontak p { color: var(--muted); margin: 4px 0 14px; }
+    .kontak ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); display: grid; gap: 4px; text-align: left; }
+    .surel { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .alamat { font-weight: 900; color: var(--primary-dark); word-break: break-all; }
+    @media (max-width: 760px) { .surel { justify-content: center; } }
   </style>
 </head>
 <body>
@@ -186,6 +197,7 @@
         <a class="tautan" href="#fitur">Fitur</a>
         <a class="tautan" href="#cara-pakai">Cara pakai</a>
         <a class="tautan" href="#tanya-jawab">Tanya jawab</a>
+        <a class="tautan" href="#kontak">Kontak</a>
         <a class="tombol kecil" href="/unduh/kuisin.apk" download>Unduh</a>
       </nav>
     </div>
@@ -337,6 +349,28 @@
       </div>
     </section>
 
+    <section class="bagian" id="kontak">
+      <div class="wadah">
+        <div class="kartu kontak">
+          <div class="maskot"><img src="/aset/kiko_kagum.png" alt="Kiko siap membantu" width="220" height="220"></div>
+          <div>
+            <h2>Hubungi Kami</h2>
+            <p>Ada kendala atau pertanyaan? Kirim email, kami bantu secepatnya.</p>
+            <ul>
+              <li>Tidak bisa masuk, daftar, atau email tidak datang</li>
+              <li>Aplikasi tidak mau terpasang atau terbuka</li>
+              <li>Permintaan akun guru untuk sekolahmu</li>
+              <li>Saran dan masukan untuk Kuisin</li>
+            </ul>
+            <div class="surel">
+              <a class="tombol" data-surel href="#kontak">✉ Kirim Email</a>
+              <span class="alamat" data-surel-teks>kuisin.noreply [at] gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="bagian ajakan">
       <div class="wadah">
         <div class="kartu">
@@ -351,8 +385,17 @@
   <footer>
     <div class="wadah">
       <b>Kuisin</b> · Belajar seru, progres terukur.<br>
+      Butuh bantuan? <a href="#kontak">Hubungi kami</a><br>
       © 2026 Kuisin
     </div>
   </footer>
+  <script>
+    (function () {
+      var alamat = ['kuisin.noreply', 'gmail.com'].join('@');
+      var tautan = 'mailto:' + alamat + '?subject=' + encodeURIComponent('Bantuan Kuisin');
+      document.querySelectorAll('[data-surel]').forEach(function (a) { a.href = tautan; });
+      document.querySelectorAll('[data-surel-teks]').forEach(function (el) { el.textContent = alamat; });
+    })();
+  </script>
 </body>
 </html>
