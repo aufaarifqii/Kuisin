@@ -38,6 +38,16 @@ android {
     }
 }
 
+// APK rilis untuk HP siswa: ARM 32-bit dan 64-bit saja (x86 hanya untuk
+// emulator). Jangan build rilis dengan --target-platform satu ABI: folder ABI
+// lain yang hanya berisi pustaka plugin membuat Android memilihnya, lalu
+// aplikasi layar hitam karena libflutter/libapp tidak ada di sana.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.packaging.jniLibs.excludes.addAll(listOf("lib/x86/**", "lib/x86_64/**"))
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
