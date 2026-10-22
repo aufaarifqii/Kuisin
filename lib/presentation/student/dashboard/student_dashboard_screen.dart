@@ -12,6 +12,7 @@ import '../../../domain/entities/class_room.dart';
 import '../../../domain/entities/quiz.dart';
 import '../../../domain/entities/quiz_attempt.dart';
 import '../../shared/widgets/empty_state_widget.dart';
+import '../../shared/widgets/akun_sheet.dart';
 import '../../shared/widgets/button_3d.dart';
 import '../../shared/widgets/kiko_view.dart';
 import '../../shared/widgets/puffy_card.dart';
@@ -385,7 +386,12 @@ class __AvailableQuizzesTabState
           Align(
             alignment: Alignment.centerRight,
             child: GestureDetector(
-              onTap: widget.onLogout,
+              onTap: () => tampilkanAkun(
+                context,
+                nama: widget.studentName,
+                onKeluar: widget.onLogout,
+                onNamaBerubah: widget.onRefreshProfile,
+              ),
               child: Container(
                 height: 36,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -397,10 +403,10 @@ class __AvailableQuizzesTabState
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    AppIcon(Icons.logout_outlined,
+                    AppIcon(Icons.person_outline_rounded,
                         size: 16, color: AppColors.onSurfaceVariant),
                     Gap(6),
-                    Text('Keluar',
+                    Text('Akun',
                         style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,

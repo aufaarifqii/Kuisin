@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/router/app_router.dart';
 import '../../shared/widgets/kiko_view.dart';
+import '../../shared/widgets/akun_sheet.dart';
 import '../../shared/widgets/motion.dart';
 import '../../shared/widgets/puffy_card.dart';
 import '../class_management/class_providers.dart';
@@ -125,6 +126,7 @@ class _TeacherDashboardScreenState
       _DashboardTab(
         teacherName: _teacherName,
         onLogout: _logout,
+        onRefreshProfile: _loadProfile,
         onSwitchTab: (idx) => setState(() => _selectedIndex = idx),
       ),
       const TeacherQuizListScreen(),
@@ -196,11 +198,13 @@ class _DashboardTab extends ConsumerWidget {
   const _DashboardTab({
     required this.teacherName,
     required this.onLogout,
+    required this.onRefreshProfile,
     required this.onSwitchTab,
   });
 
   final String teacherName;
   final VoidCallback onLogout;
+  final Future<void> Function() onRefreshProfile;
   final ValueChanged<int> onSwitchTab;
 
   static const _days = [
@@ -227,7 +231,8 @@ class _DashboardTab extends ConsumerWidget {
     'Desember',
   ];
 
-  Widget _buildHero({
+  Widget _buildHero(
+    BuildContext context, {
     required double topInset,
     required String dateText,
     required String displayName,
@@ -311,9 +316,14 @@ class _DashboardTab extends ConsumerWidget {
                         top: topInset + 14,
                         child: Semantics(
                           button: true,
-                          label: 'Keluar dari akun',
+                          label: 'Akun saya',
                           child: GestureDetector(
-                            onTap: onLogout,
+                            onTap: () => tampilkanAkun(
+                              context,
+                              nama: teacherName,
+                              onKeluar: onLogout,
+                              onNamaBerubah: onRefreshProfile,
+                            ),
                             child: Container(
                               height: 36,
                               padding:
@@ -327,11 +337,11 @@ class _DashboardTab extends ConsumerWidget {
                               child: const Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  AppIcon(Icons.logout_outlined,
+                                  AppIcon(Icons.person_outline_rounded,
                                       size: 16, color: Colors.white),
                                   Gap(6),
                                   Text(
-                                    'Keluar',
+                                    'Akun',
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w800,
@@ -387,6 +397,7 @@ class _DashboardTab extends ConsumerWidget {
                       top: 0,
                       height: heroHeight + topInset,
                       child: _buildHero(
+                        context,
                         topInset: topInset,
                         dateText: dateText,
                         displayName: displayName,
