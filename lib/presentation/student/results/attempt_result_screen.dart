@@ -16,6 +16,7 @@ import '../../shared/widgets/motion.dart';
 import '../../shared/widgets/puffy_card.dart';
 import '../../shared/widgets/ui_states.dart';
 import '../student_quiz_providers.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 /// Batas lulus yang dipakai di seluruh aplikasi siswa.
 const _kkm = 75;
@@ -30,7 +31,7 @@ class AttemptResultScreen extends ConsumerWidget {
     final history = ref.watch(studentAttemptsHistoryProvider).value ?? [];
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: attemptAsync.when(
         data: (attempt) => _buildResult(context, attempt, history),
         loading: () => const FullLoading(
@@ -249,10 +250,10 @@ class AttemptResultScreen extends ConsumerWidget {
                           icon: Icons.repeat_rounded,
                           value: '${attempt.attemptNumber}',
                           label: 'Percobaan',
-                          bg: const Color(0xFFD1FAE5),
-                          border: const Color(0xFFA7F0CC),
-                          shadow: const Color(0xFF86E6B8),
-                          fg: const Color(0xFF065F46),
+                          bg: context.latarNada(const Color(0xFFD1FAE5)),
+                          border: context.tepiNada(const Color(0xFFA7F0CC)),
+                          shadow: context.tepiNada(const Color(0xFF86E6B8)),
+                          fg: context.teksNada(const Color(0xFF065F46)),
                         ),
                       ),
                     ),
@@ -264,10 +265,10 @@ class AttemptResultScreen extends ConsumerWidget {
                           icon: Icons.timer_outlined,
                           value: duration == null ? '-' : _mmss(duration),
                           label: 'Durasi',
-                          bg: const Color(0xFFFFF3CD),
-                          border: const Color(0xFFFFE08A),
-                          shadow: const Color(0xFFFFD35A),
-                          fg: const Color(0xFF4A3200),
+                          bg: context.latarNada(const Color(0xFFFFF3CD)),
+                          border: context.tepiNada(const Color(0xFFFFE08A)),
+                          shadow: context.tepiNada(const Color(0xFFFFD35A)),
+                          fg: context.teksNada(const Color(0xFF4A3200)),
                         ),
                       ),
                     ),
@@ -281,10 +282,10 @@ class AttemptResultScreen extends ConsumerWidget {
                               ? '-'
                               : '${attempt.score!.round()}/${(attempt.maxScore ?? 100).round()}',
                           label: 'Poin',
-                          bg: const Color(0xFFFFEBDC),
-                          border: const Color(0xFFFFD2AE),
-                          shadow: const Color(0xFFFFC79B),
-                          fg: const Color(0xFF4A1C00),
+                          bg: context.warna.aksenLembut,
+                          border: context.warna.tepiAksen,
+                          shadow: context.tepiNada(const Color(0xFFFFC79B)),
+                          fg: context.teksNada(const Color(0xFF4A1C00)),
                         ),
                       ),
                     ),
@@ -301,9 +302,9 @@ class AttemptResultScreen extends ConsumerWidget {
                       _Chip(
                         icon: Icons.info_outline_rounded,
                         label: attempt.status.label,
-                        bg: Colors.white,
-                        fg: const Color(0xFF2E1E17),
-                        border: const Color(0xFFF3E8DD),
+                        bg: context.warna.permukaan,
+                        fg: context.warna.teks,
+                        border: context.latarNada(const Color(0xFFF3E8DD)),
                       ),
                       if (delta != null)
                         _Chip(
@@ -314,18 +315,18 @@ class AttemptResultScreen extends ConsumerWidget {
                               ? 'Naik $delta poin dari percobaan ${previous!.attemptNumber}'
                               : 'Turun ${-delta} poin dari percobaan ${previous!.attemptNumber}',
                           bg: delta >= 0
-                              ? const Color(0xFFD1FAE5)
-                              : const Color(0xFFFEF3C7),
+                              ? context.latarNada(const Color(0xFFD1FAE5))
+                              : context.latarNada(const Color(0xFFFEF3C7)),
                           fg: delta >= 0
-                              ? const Color(0xFF0B8A5F)
-                              : const Color(0xFFD97706),
+                              ? context.teksNada(const Color(0xFF0B8A5F))
+                              : context.teksNada(const Color(0xFFD97706)),
                         ),
                       if (attempt.hasViolations)
                         _Chip(
                           icon: Icons.warning_amber_rounded,
                           label: '${attempt.violationCount} pelanggaran',
-                          bg: const Color(0xFFFEE2E2),
-                          fg: const Color(0xFF991B1B),
+                          bg: context.latarNada(const Color(0xFFFEE2E2)),
+                          fg: context.teksNada(const Color(0xFF991B1B)),
                         ),
                     ],
                   ),
@@ -505,7 +506,9 @@ class _ScoreCard extends StatelessWidget {
                 children: [
                   CustomPaint(
                     size: const Size(92, 92),
-                    painter: _RingPainter(progress: v / 100, color: ringColor),
+                    painter: _RingPainter(
+                  trackColor: context.warna.aksenLembut,
+                  progress: v / 100, color: ringColor),
                   ),
                   Column(
                     mainAxisSize: MainAxisSize.min,
@@ -518,12 +521,12 @@ class _ScoreCard extends StatelessWidget {
                           height: 1,
                         ),
                       ),
-                      const Text(
+                      Text(
                         'dari 100',
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.onSurfaceVariant,
+                          color: context.warna.teksKedua,
                         ),
                       ),
                     ],
@@ -547,7 +550,7 @@ class _ScoreCard extends StatelessWidget {
                           size: 20,
                           color: i < stars
                               ? const Color(0xFFFFB800)
-                              : const Color(0xFFE5D8CB),
+                              : context.tepiNada(const Color(0xFFE5D8CB)),
                         ),
                       ),
                   ],
@@ -561,11 +564,11 @@ class _ScoreCard extends StatelessWidget {
                         : Icons.close_rounded,
                     label: passed ? 'Lulus KKM $_kkm' : 'Belum lulus KKM $_kkm',
                     bg: passed
-                        ? const Color(0xFFD1FAE5)
-                        : const Color(0xFFFEE2E2),
+                        ? context.latarNada(const Color(0xFFD1FAE5))
+                        : context.latarNada(const Color(0xFFFEE2E2)),
                     fg: passed
-                        ? const Color(0xFF0B8A5F)
-                        : const Color(0xFF991B1B),
+                        ? context.teksNada(const Color(0xFF0B8A5F))
+                        : context.teksNada(const Color(0xFF991B1B)),
                   ),
                 ),
                 const Gap(8),
@@ -593,9 +596,9 @@ class _PendingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PuffyCard(
-      color: AppColors.secondaryContainer,
-      borderColor: const Color(0xFFFFE08A),
-      shadowColor: const Color(0xFFFFD35A),
+      color: context.latarNada(AppColors.secondaryContainer),
+      borderColor: context.tepiNada(const Color(0xFFFFE08A)),
+      shadowColor: context.tepiNada(const Color(0xFFFFD35A)),
       padding: const EdgeInsets.all(20),
       child: Row(
         children: [
@@ -615,11 +618,11 @@ class _PendingCard extends StatelessWidget {
               isPending
                   ? 'Jawaban pilihan ganda telah disimpan. Nilai akhir akan muncul setelah guru memeriksa jawaban esaimu.'
                   : 'Jawabanmu sudah tersimpan dengan aman.',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 height: 1.45,
-                color: AppColors.onSecondaryContainer,
+                color: context.teksNada(AppColors.onSecondaryContainer),
               ),
             ),
           ),
@@ -678,6 +681,7 @@ class _ConfettiPainter extends CustomPainter {
   final double t;
 
   // left, w, h, warna, bulat?, fase
+  // pindah_warna: lewati
   static const _pieces = <List<Object>>[
     [34.0, 12.0, 6.0, Color(0xFFFFE082), false, 0.06],
     [78.0, 9.0, 9.0, Colors.white, true, 0.30],
@@ -692,6 +696,7 @@ class _ConfettiPainter extends CustomPainter {
     [182.0, 10.0, 10.0, Colors.white, true, 0.76],
     [304.0, 12.0, 6.0, Colors.white, false, 0.41],
   ];
+  // pindah_warna: selesai
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -729,9 +734,10 @@ class _ConfettiPainter extends CustomPainter {
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter({required this.progress, required this.color});
+  _RingPainter({required this.progress, required this.color, required this.trackColor});
   final double progress;
   final Color color;
+  final Color trackColor;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -741,7 +747,7 @@ class _RingPainter extends CustomPainter {
     final radius = (size.width - stroke) / 2;
 
     final track = Paint()
-      ..color = AppColors.primaryContainer
+      ..color = trackColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke;
     canvas.drawCircle(center, radius, track);
@@ -762,5 +768,5 @@ class _RingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _RingPainter old) =>
-      old.progress != progress || old.color != color;
+      old.progress != progress || old.trackColor != trackColor || old.color != color;
 }

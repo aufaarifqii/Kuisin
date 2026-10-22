@@ -9,6 +9,7 @@ import '../../shared/widgets/button_3d.dart';
 import '../../shared/widgets/kiko_view.dart';
 import '../student_quiz_providers.dart';
 import '../../shared/widgets/app_icon.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 /// Hasil dari layar masukkan kode.
 /// - [quiz] + [code] terisi bila siswa memilih mengerjakan kuis.
@@ -33,7 +34,6 @@ class CodeEntryScreen extends ConsumerStatefulWidget {
 }
 
 class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
-  static const _cream = Color(0xFFF6E3CC);
   static const _classCodeLength = 6;
 
   final _controller = TextEditingController();
@@ -174,13 +174,13 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
     final isOk = _state == _EntryState.ok;
     final borderColor = isErr
         ? AppColors.error
-        : (isOk ? AppColors.success : _cream);
+        : (isOk ? AppColors.success : context.warna.tepi);
     final shadowColor = isErr
-        ? const Color(0xFFFCA5A5)
-        : (isOk ? const Color(0xFFA7EBCB) : const Color(0xFFF3DEC4));
+        ? context.tepiNada(const Color(0xFFFCA5A5))
+        : (isOk ? context.tepiNada(const Color(0xFFA7EBCB)) : context.warna.bayanganKartu);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: Column(
         children: [
           // Header
@@ -230,9 +230,9 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
                 Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
+                    color: context.warna.permukaan,
                     borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: _cream, width: 2),
+                    border: Border.all(color: context.warna.tepi, width: 2),
                   ),
                   child: Row(
                     children: [
@@ -265,7 +265,7 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
                                   fontWeight: FontWeight.w800,
                                   color: _tab == i
                                       ? Colors.white
-                                      : AppColors.onSurfaceVariant,
+                                      : context.warna.teksKedua,
                                 ),
                               ),
                             ),
@@ -292,10 +292,10 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
                       ? 'Minta kode $_classCodeLength karakter ke gurumu, lalu ketik di sini untuk bergabung.'
                       : 'Kode akses dari gurumu akan membuka kuis yang siap dikerjakan.',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     height: 1.4,
-                    color: AppColors.onSurfaceVariant,
+                    color: context.warna.teksKedua,
                   ),
                 ),
                 const Gap(22),
@@ -304,7 +304,7 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 150),
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
+                    color: context.warna.permukaan,
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(color: borderColor, width: 3),
                     boxShadow: [
@@ -333,11 +333,11 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
                     ),
                     decoration: InputDecoration(
                       hintText: _isClass ? 'A8K9X2' : 'BI0LOG1',
-                      hintStyle: const TextStyle(
+                      hintStyle: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 6,
-                        color: Color(0xFFD9C9BA),
+                        color: context.tepiNada(const Color(0xFFD9C9BA)),
                       ),
                       filled: false,
                       border: InputBorder.none,
@@ -365,7 +365,7 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppColors.errorContainer,
+                      color: context.warna.galatLembut,
                       borderRadius: BorderRadius.circular(18),
                     ),
                     child: Row(
@@ -376,10 +376,10 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
                         Expanded(
                           child: Text(
                             _error!,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.onErrorContainer,
+                              color: context.teksNada(AppColors.onErrorContainer),
                             ),
                           ),
                         ),
@@ -394,25 +394,25 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: AppColors.successContainer,
+                      color: context.warna.suksesLembut,
                       borderRadius: BorderRadius.circular(22),
                       border: Border.all(
-                          color: const Color(0xFFA7EBCB), width: 2),
+                          color: context.tepiNada(const Color(0xFFA7EBCB)), width: 2),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Row(
+                        Row(
                           children: [
                             AppIcon(Icons.check_circle_rounded,
-                                size: 18, color: Color(0xFF065F46)),
+                                size: 18, color: context.teksNada(const Color(0xFF065F46))),
                             Gap(6),
                             Text(
                               'Kode ditemukan',
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF065F46),
+                                color: context.teksNada(const Color(0xFF065F46)),
                               ),
                             ),
                           ],
@@ -459,9 +459,9 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
               20,
               14 + MediaQuery.of(context).padding.bottom,
             ),
-            decoration: const BoxDecoration(
-              color: AppColors.background,
-              border: Border(top: BorderSide(color: _cream, width: 2)),
+            decoration: BoxDecoration(
+              color: context.warna.latar,
+              border: Border(top: BorderSide(color: context.warna.tepi, width: 2)),
             ),
             child: Button3D(
               label: _buttonLabel,
@@ -470,7 +470,7 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
                   : (_isClass ? Icons.groups_rounded : Icons.search_rounded),
               color: isOk ? AppColors.success : AppColors.primary,
               shadowColor:
-                  isOk ? const Color(0xFF059669) : const Color(0xFFC24A00),
+                  isOk ? context.teksNada(const Color(0xFF059669)) : const Color(0xFFC24A00),
               onPressed: _state == _EntryState.loading ? null : _submit,
             ),
           ),
@@ -489,15 +489,15 @@ class _Chip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.warna.permukaan,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w800,
-          color: Color(0xFF065F46),
+          color: context.teksNada(const Color(0xFF065F46)),
         ),
       ),
     );

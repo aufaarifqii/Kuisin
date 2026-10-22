@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/router/app_router.dart';
 import 'kiko_view.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 /// Splash Screen resmi Kuisin sesuai Brand Guide
 class SplashScreen extends StatefulWidget {
@@ -97,8 +98,8 @@ class _SplashScreenState extends State<SplashScreen>
             bottom: 0,
             child: Container(
               height: 120,
-              decoration: const BoxDecoration(
-                color: AppColors.background,
+              decoration: BoxDecoration(
+                color: context.warna.latar,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(40)),
               ),
             ),
@@ -216,7 +217,7 @@ class _BouncingDotsState extends State<_BouncingDots>
         height: 14,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: i == 1 ? const Color(0xFFFFE082) : Colors.white,
+          color: i == 1 ? context.tepiNada(const Color(0xFFFFE082)) : Colors.white,
         ),
       ),
     );

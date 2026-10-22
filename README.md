@@ -102,13 +102,14 @@ Dua hal di `android/` yang wajib tetap ada agar APK rilis tidak berhenti di laya
 
 Warna yang berubah antar mode diambil lewat `context.warna` ([`lib/core/theme/warna_kuisin.dart`](lib/core/theme/warna_kuisin.dart)), bukan `AppColors` langsung. Selama `temaGelapSiap = false` di [`mode_tema.dart`](lib/core/theme/mode_tema.dart), aplikasi selalu terang dan pilihan Tampilan disembunyikan. Untuk mengecek layar saat pengerjaan: `flutter run --dart-define=KUISIN_TEMA=gelap`.
 
-Memindahkan satu layar: `python tool/pindah_warna.py <file.dart>`, lalu perbaiki `const` yang tidak valid dengan bantuan `flutter analyze`, dan periksa sisa `Colors.white` (latar kartu → `context.warna.permukaan`; teks di atas oranye tetap putih).
+Memindahkan satu layar: `python tool/pindah_warna.py <file.dart>` lalu `python tool/pindah_warna.py --nada <file.dart>` (palet pastel → `context.latarNada/tepiNada/teksNada`; aman dijalankan ulang, blok bertanda `// pindah_warna: lewati … selesai` tidak disentuh), lalu perbaiki `const` yang tidak valid dengan bantuan `flutter analyze`, dan periksa sisa `Colors.white` (latar kartu → `context.warna.permukaan`; teks di atas oranye tetap putih).
 
 - [x] Tema dasar (tombol, kolom isian, dialog, menu bawah, snackbar)
 - [x] Masuk, Daftar, Masukkan Kode, Buat Kata Sandi Baru, panel Akun
-- [ ] Splash, dashboard siswa, kelas, kuis tersedia, pengerjaan kuis, hasil
+- [x] Splash, dashboard siswa, kelas, kode/konfirmasi kuis, pengerjaan kuis, hasil
 - [ ] Dashboard guru, kuis & soal, kelas, penilaian, analitik, rekap & prediksi
-- [ ] Widget bersama lainnya (`PuffyCard`, `ui_states`, dst.)
+- [x] Widget bersama: `PuffyCard`, `ui_states`, `KuisinIconBox`, `KesulitanChip`, empty state, pratinjau gambar
+- [ ] Cek akhir di HP (terutama halaman hasil kuis), lalu `temaGelapSiap = true` dan pilihan Tampilan di panel Akun
 
 ---
 

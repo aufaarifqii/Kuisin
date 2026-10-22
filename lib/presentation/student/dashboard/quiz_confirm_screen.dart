@@ -8,6 +8,7 @@ import '../../shared/widgets/kiko_view.dart';
 import '../../shared/widgets/motion.dart';
 import '../../shared/widgets/puffy_card.dart';
 import '../../shared/widgets/app_icon.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 /// Layar konfirmasi sebelum mulai kuis.
 /// Menutup dengan `true` bila siswa menekan tombol mulai.
@@ -31,7 +32,7 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
     final hasDesc = quiz.description != null && quiz.description!.isNotEmpty;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: Column(
         children: [
           Expanded(
@@ -131,26 +132,26 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
                           child: Row(
                             children: [
                               _stat('${quiz.questionCount}', 'Soal',
-                                  const Color(0xFFFFEBDC),
-                                  const Color(0xFFFFD2AE),
-                                  const Color(0xFFFFC79B),
-                                  const Color(0xFF4A1C00)),
+                                  context.warna.aksenLembut,
+                                  context.warna.tepiAksen,
+                                  context.tepiNada(const Color(0xFFFFC79B)),
+                                  context.teksNada(const Color(0xFF4A1C00))),
                               const Gap(12),
                               _stat(
                                   quiz.hasTimeLimit
                                       ? '${quiz.timeLimitMinutes}'
                                       : '∞',
                                   quiz.hasTimeLimit ? 'Menit' : 'Tanpa batas',
-                                  const Color(0xFFFFF3CD),
-                                  const Color(0xFFFFE08A),
-                                  const Color(0xFFFFD35A),
-                                  const Color(0xFF4A3200)),
+                                  context.latarNada(const Color(0xFFFFF3CD)),
+                                  context.tepiNada(const Color(0xFFFFE08A)),
+                                  context.tepiNada(const Color(0xFFFFD35A)),
+                                  context.teksNada(const Color(0xFF4A3200))),
                               const Gap(12),
                               _stat('${quiz.maxAttempts}x', 'Maks. coba',
-                                  const Color(0xFFD1FAE5),
-                                  const Color(0xFFA7F0CC),
-                                  const Color(0xFF86E6B8),
-                                  const Color(0xFF065F46)),
+                                  context.latarNada(const Color(0xFFD1FAE5)),
+                                  context.tepiNada(const Color(0xFFA7F0CC)),
+                                  context.tepiNada(const Color(0xFF86E6B8)),
+                                  context.teksNada(const Color(0xFF065F46))),
                             ],
                           ),
                         ),
@@ -174,10 +175,10 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
                                 const Gap(8),
                                 Text(
                                   quiz.description!,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 14,
                                     height: 1.5,
-                                    color: AppColors.onSurfaceVariant,
+                                    color: context.warna.teksKedua,
                                   ),
                                 ),
                               ],
@@ -215,13 +216,13 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
                             padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
                               color: _agreed
-                                  ? AppColors.successContainer
-                                  : Colors.white,
+                                  ? context.warna.suksesLembut
+                                  : context.warna.permukaan,
                               borderRadius: BorderRadius.circular(22),
                               border: Border.all(
                                 color: _agreed
-                                    ? const Color(0xFFA7F0CC)
-                                    : const Color(0xFFF6E3CC),
+                                    ? context.tepiNada(const Color(0xFFA7F0CC))
+                                    : context.warna.tepi,
                                 width: 2,
                               ),
                             ),
@@ -234,12 +235,12 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
                                   decoration: BoxDecoration(
                                     color: _agreed
                                         ? AppColors.success
-                                        : Colors.white,
+                                        : context.warna.permukaan,
                                     borderRadius: BorderRadius.circular(8),
                                     border: Border.all(
                                       color: _agreed
                                           ? AppColors.success
-                                          : const Color(0xFFD9C9BA),
+                                          : context.tepiNada(const Color(0xFFD9C9BA)),
                                       width: 2,
                                     ),
                                   ),
@@ -274,10 +275,10 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
           Container(
             padding: EdgeInsets.fromLTRB(
                 20, 14, 20, 14 + MediaQuery.of(context).padding.bottom),
-            decoration: const BoxDecoration(
-              color: AppColors.background,
+            decoration: BoxDecoration(
+              color: context.warna.latar,
               border: Border(
-                  top: BorderSide(color: Color(0xFFF6E3CC), width: 2)),
+                  top: BorderSide(color: context.warna.tepi, width: 2)),
             ),
             child: Row(
               children: [
@@ -286,9 +287,9 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
                   child: Button3D(
                     label: 'Batal',
                     height: 56,
-                    color: Colors.white,
-                    shadowColor: const Color(0xFFF3DEC4),
-                    textColor: AppColors.onSurface,
+                    color: context.warna.permukaan,
+                    shadowColor: context.warna.bayanganKartu,
+                    textColor: context.warna.teks,
                     onPressed: () => Navigator.pop(context, false),
                   ),
                 ),
@@ -313,11 +314,11 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
 
   Widget _label(String text) => Text(
         text.toUpperCase(),
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w800,
           letterSpacing: 0.8,
-          color: AppColors.onSurfaceVariant,
+          color: context.warna.teksKedua,
         ),
       );
 
@@ -329,10 +330,10 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
           width: 36,
           height: 36,
           decoration: BoxDecoration(
-            color: AppColors.primaryContainer,
+            color: context.warna.aksenLembut,
             borderRadius: BorderRadius.circular(12),
           ),
-          child: AppIcon(icon, size: 20, color: AppColors.primaryDark),
+          child: AppIcon(icon, size: 20, color: context.warna.aksenTeks),
         ),
         const Gap(12),
         Expanded(

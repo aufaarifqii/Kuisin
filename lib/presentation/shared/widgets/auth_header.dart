@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import 'kiko_mascot.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class AuthHeader extends StatelessWidget {
   const AuthHeader({
@@ -25,7 +26,7 @@ class AuthHeader extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: AppColors.outlineVariant, width: 1.5),
+            border: Border.all(color: context.tepiNada(AppColors.outlineVariant), width: 1.5),
             boxShadow: const [
               BoxShadow(
                 color: AppColors.shadow,
@@ -44,14 +45,14 @@ class AuthHeader extends StatelessWidget {
           title,
           style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                 fontWeight: FontWeight.w800,
-                color: AppColors.onSurface,
+                color: context.warna.teks,
               ),
         ),
         const SizedBox(height: 6),
         Text(
           subtitle,
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: AppColors.onSurfaceVariant,
+                color: context.warna.teksKedua,
               ),
         ),
       ],

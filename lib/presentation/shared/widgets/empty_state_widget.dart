@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import 'app_icon.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 /// Empty state widget used when no data is available.
 /// Shows an icon, title, subtitle, and an optional debug label.
@@ -38,8 +39,8 @@ class EmptyStateWidget extends StatelessWidget {
             Container(
               width: 88,
               height: 88,
-              decoration: const BoxDecoration(
-                color: AppColors.primaryContainer,
+              decoration: BoxDecoration(
+                color: context.warna.aksenLembut,
                 shape: BoxShape.circle,
               ),
               child: AppIcon(icon, size: 44, color: AppColors.primary),
@@ -56,7 +57,7 @@ class EmptyStateWidget extends StatelessWidget {
             Text(
               subtitle,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.onSurfaceVariant,
+                    color: context.warna.teksKedua,
                   ),
               textAlign: TextAlign.center,
             ),
@@ -66,7 +67,7 @@ class EmptyStateWidget extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: AppColors.warningContainer,
+                  color: context.latarNada(AppColors.warningContainer),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(

@@ -5,9 +5,8 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/kuisin_icons.dart';
 import 'app_icon.dart';
 import 'button_3d.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
-const _cream = Color(0xFFF6E3CC);
-const _creamShadow = Color(0xFFF3DEC4);
 
 /// Kotak ikon bundar-persegi (dipakai di kartu kuis, kelas, dan mapel).
 class KuisinIconBox extends StatelessWidget {
@@ -15,15 +14,17 @@ class KuisinIconBox extends StatelessWidget {
     super.key,
     required this.iconKey,
     this.size = 48,
-    this.bg = const Color(0xFFFFEBDC),
-    this.fg = const Color(0xFFD95200),
+    this.bg,
+    this.fg,
     this.radius = 16,
   });
 
   final String iconKey;
   final double size;
-  final Color bg;
-  final Color fg;
+  /// Null = warna aksen lembut tema.
+  final Color? bg;
+  /// Null = warna teks aksen tema.
+  final Color? fg;
   final double radius;
 
   @override
@@ -32,11 +33,11 @@ class KuisinIconBox extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: bg,
+        color: bg ?? context.warna.aksenLembut,
         borderRadius: BorderRadius.circular(radius),
       ),
       child: Center(
-        child: AppIcon.named(iconKey, size: size * 0.5, color: fg),
+        child: AppIcon.named(iconKey, size: size * 0.5, color: fg ?? context.warna.aksenTeks),
       ),
     );
   }
@@ -78,8 +79,8 @@ class _IconPickerSheetState extends State<_IconPickerSheet> {
       constraints: BoxConstraints(
         maxHeight: MediaQuery.sizeOf(context).height * 0.85,
       ),
-      decoration: const BoxDecoration(
-        color: AppColors.background,
+      decoration: BoxDecoration(
+        color: context.warna.latar,
         borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
       ),
       padding: EdgeInsets.fromLTRB(20, 12, 20, 16 + bottom),
@@ -92,7 +93,7 @@ class _IconPickerSheetState extends State<_IconPickerSheet> {
               width: 44,
               height: 5,
               decoration: BoxDecoration(
-                color: _cream,
+                color: context.warna.tepi,
                 borderRadius: BorderRadius.circular(3),
               ),
             ),
@@ -103,11 +104,11 @@ class _IconPickerSheetState extends State<_IconPickerSheet> {
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
           ),
           const Gap(2),
-          const Text(
+          Text(
             'Ikon ini tampil di kartu agar siswa mudah mengenalinya.',
             style: TextStyle(
               fontSize: 12,
-              color: AppColors.onSurfaceVariant,
+              color: context.warna.teksKedua,
             ),
           ),
           const Gap(16),
@@ -133,17 +134,17 @@ class _IconPickerSheetState extends State<_IconPickerSheet> {
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 150),
                       decoration: BoxDecoration(
-                        color: on ? const Color(0xFFFFEBDC) : Colors.white,
+                        color: on ? context.warna.aksenLembut : context.warna.permukaan,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: on ? AppColors.primary : _cream,
+                          color: on ? AppColors.primary : context.warna.tepi,
                           width: on ? 2.5 : 2,
                         ),
                         boxShadow: [
                           BoxShadow(
                             color: on
-                                ? const Color(0xFFFFC79B)
-                                : _creamShadow,
+                                ? context.tepiNada(const Color(0xFFFFC79B))
+                                : context.warna.bayanganKartu,
                             offset: const Offset(0, 3),
                           ),
                         ],
@@ -155,8 +156,8 @@ class _IconPickerSheetState extends State<_IconPickerSheet> {
                             o.key,
                             size: 26,
                             color: on
-                                ? const Color(0xFFD95200)
-                                : AppColors.onSurface,
+                                ? context.warna.aksenTeks
+                                : context.warna.teks,
                           ),
                           const Gap(6),
                           Padding(
@@ -171,8 +172,8 @@ class _IconPickerSheetState extends State<_IconPickerSheet> {
                                 fontWeight:
                                     on ? FontWeight.w800 : FontWeight.w600,
                                 color: on
-                                    ? const Color(0xFF4A1C00)
-                                    : AppColors.onSurfaceVariant,
+                                    ? context.teksNada(const Color(0xFF4A1C00))
+                                    : context.warna.teksKedua,
                               ),
                             ),
                           ),
@@ -228,11 +229,11 @@ class IconPickerField extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.warna.permukaan,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: _cream, width: 2),
-          boxShadow: const [
-            BoxShadow(color: _creamShadow, offset: Offset(0, 3)),
+          border: Border.all(color: context.warna.tepi, width: 2),
+          boxShadow: [
+            BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 3)),
           ],
         ),
         child: Row(
@@ -245,11 +246,11 @@ class IconPickerField extends StatelessWidget {
                 children: [
                   Text(
                     label.toUpperCase(),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
                       letterSpacing: .6,
-                      color: AppColors.onSurfaceVariant,
+                      color: context.warna.teksKedua,
                     ),
                   ),
                   const Gap(2),
@@ -267,21 +268,21 @@ class IconPickerField extends StatelessWidget {
               height: 36,
               padding: const EdgeInsets.symmetric(horizontal: 12),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFEBDC),
+                color: context.warna.aksenLembut,
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: const Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AppIcon(Icons.edit_outlined,
-                      size: 16, color: Color(0xFFD95200)),
+                      size: 16, color: context.warna.aksenTeks),
                   Gap(4),
                   Text(
                     'Ganti',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFFD95200),
+                      color: context.warna.aksenTeks,
                     ),
                   ),
                 ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_icon.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 /// Pratinjau gambar layar penuh yang bisa dicubit untuk zoom.
 ///
@@ -47,7 +48,7 @@ class ImagePreview extends StatelessWidget {
                           ),
                     errorBuilder: (_, __, ___) => Container(
                       padding: const EdgeInsets.all(20),
-                      color: Colors.white,
+                      color: context.warna.permukaan,
                       child: const Text('Gagal memuat gambar.'),
                     ),
                   ),

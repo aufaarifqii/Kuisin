@@ -7,8 +7,8 @@ import 'package:gap/gap.dart';
 import '../../../core/constants/app_colors.dart';
 import 'button_3d.dart';
 import 'kiko_view.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
-const _cream = Color(0xFFF6E3CC);
 
 /// Tebak apakah error berasal dari koneksi (bukan dari server/logic).
 bool isNetworkError(Object error) {
@@ -79,10 +79,10 @@ class _SkeletonBoxState extends State<SkeletonBox>
             gradient: LinearGradient(
               begin: Alignment(x - 1, 0),
               end: Alignment(x + 1, 0),
-              colors: const [
-                Color(0xFFF6EBDD),
-                Color(0xFFFFF8EF),
-                Color(0xFFF6EBDD),
+              colors: [
+                context.latarNada(const Color(0xFFF6EBDD)),
+                context.latarNada(const Color(0xFFFFF8EF)),
+                context.latarNada(const Color(0xFFF6EBDD)),
               ],
             ),
           ),
@@ -101,11 +101,11 @@ class SkeletonCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.warna.permukaan,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: _cream, width: 2),
-        boxShadow: const [
-          BoxShadow(color: Color(0xFFF3DEC4), offset: Offset(0, 4)),
+        border: Border.all(color: context.warna.tepi, width: 2),
+        boxShadow: [
+          BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 4)),
         ],
       ),
       child: const Row(
@@ -163,10 +163,10 @@ class SkeletonList extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.onSurfaceVariant,
+                    color: context.warna.teksKedua,
                   ),
                 ),
               ),
@@ -232,10 +232,10 @@ class _FullLoadingState extends State<FullLoading>
             Text(
               widget.subtitle,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: AppColors.onSurfaceVariant,
+                color: context.warna.teksKedua,
               ),
             ),
             const Gap(20),
@@ -342,18 +342,18 @@ class _ErrorStateState extends State<ErrorState> {
         (off
             ? 'Server tidak bisa dijangkau. Periksa Wi-Fi atau kuota datamu, lalu coba lagi.'
             : 'Server sedang tidak merespons. Ini bukan salahmu, coba lagi sebentar lagi.');
-    const red = Color(0xFFFCA5A5);
+    final red = context.tepiNada(const Color(0xFFFCA5A5));
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.warna.permukaan,
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: off ? _cream : red, width: 2),
+        border: Border.all(color: off ? context.warna.tepi : red, width: 2),
         boxShadow: [
           BoxShadow(
-            color: off ? const Color(0xFFF3DEC4) : red,
+            color: off ? context.warna.bayanganKartu : red,
             offset: const Offset(0, 6),
           ),
         ],
@@ -374,11 +374,11 @@ class _ErrorStateState extends State<ErrorState> {
           Text(
             message,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               height: 1.5,
               fontWeight: FontWeight.w600,
-              color: AppColors.onSurfaceVariant,
+              color: context.warna.teksKedua,
             ),
           ),
           const Gap(16),
@@ -392,10 +392,10 @@ class _ErrorStateState extends State<ErrorState> {
             const Gap(10),
             Text(
               'Percobaan ke-$_tries belum berhasil.',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: AppColors.onSurfaceVariant,
+                color: context.warna.teksKedua,
               ),
             ),
           ],

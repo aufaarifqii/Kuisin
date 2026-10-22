@@ -18,6 +18,7 @@ class WarnaKuisin extends ThemeExtension<WarnaKuisin> {
     required this.permukaanLembut,
     required this.tepi,
     required this.tepiAksen,
+    required this.bayanganKartu,
     required this.teks,
     required this.teksKedua,
     required this.aksenLembut,
@@ -42,6 +43,9 @@ class WarnaKuisin extends ThemeExtension<WarnaKuisin> {
   /// Tepi oranye pucat, mis. kotak kode verifikasi (#FFD2AE).
   final Color tepiAksen;
 
+  /// Bayangan solid di bawah kartu "puffy" (#F3DEC4).
+  final Color bayanganKartu;
+
   final Color teks;
   final Color teksKedua;
 
@@ -62,6 +66,7 @@ class WarnaKuisin extends ThemeExtension<WarnaKuisin> {
     permukaanLembut: AppColors.surfaceVariant,
     tepi: Color(0xFFF6E3CC),
     tepiAksen: Color(0xFFFFD2AE),
+    bayanganKartu: Color(0xFFF3DEC4),
     teks: AppColors.onSurface,
     teksKedua: AppColors.onSurfaceVariant,
     aksenLembut: AppColors.primaryContainer,
@@ -77,6 +82,7 @@ class WarnaKuisin extends ThemeExtension<WarnaKuisin> {
     permukaanLembut: Color(0xFF2F231B),
     tepi: Color(0xFF4A382C),
     tepiAksen: Color(0xFF7A4A26),
+    bayanganKartu: Color(0xFF0F0A07),
     teks: Color(0xFFF6EADF),
     teksKedua: Color(0xFFC4AE9F),
     aksenLembut: Color(0xFF3A2619),
@@ -93,6 +99,7 @@ class WarnaKuisin extends ThemeExtension<WarnaKuisin> {
     Color? permukaanLembut,
     Color? tepi,
     Color? tepiAksen,
+    Color? bayanganKartu,
     Color? teks,
     Color? teksKedua,
     Color? aksenLembut,
@@ -107,6 +114,7 @@ class WarnaKuisin extends ThemeExtension<WarnaKuisin> {
       permukaanLembut: permukaanLembut ?? this.permukaanLembut,
       tepi: tepi ?? this.tepi,
       tepiAksen: tepiAksen ?? this.tepiAksen,
+      bayanganKartu: bayanganKartu ?? this.bayanganKartu,
       teks: teks ?? this.teks,
       teksKedua: teksKedua ?? this.teksKedua,
       aksenLembut: aksenLembut ?? this.aksenLembut,
@@ -127,6 +135,7 @@ class WarnaKuisin extends ThemeExtension<WarnaKuisin> {
       permukaanLembut: l(permukaanLembut, other.permukaanLembut),
       tepi: l(tepi, other.tepi),
       tepiAksen: l(tepiAksen, other.tepiAksen),
+      bayanganKartu: l(bayanganKartu, other.bayanganKartu),
       teks: l(teks, other.teks),
       teksKedua: l(teksKedua, other.teksKedua),
       aksenLembut: l(aksenLembut, other.aksenLembut),
@@ -142,4 +151,31 @@ extension WarnaKuisinContext on BuildContext {
   /// Warna Kuisin untuk mode yang sedang aktif.
   WarnaKuisin get warna =>
       Theme.of(this).extension<WarnaKuisin>() ?? WarnaKuisin.terang;
+
+  bool get modeGelap => Theme.of(this).brightness == Brightness.dark;
+
+  // Palet pastel (kotak kuis/kelas/status hijau, kuning, oranye muda).
+  // Di mode terang semuanya mengembalikan warna asli, jadi tampilan terang
+  // tidak berubah; di mode gelap warnanya diturunkan dari warna aslinya.
+
+  /// Latar pastel, mis. #D1FAE5 -> rona hijau redup di atas kartu gelap.
+  Color latarNada(Color pastel) => modeGelap
+      ? Color.alphaBlend(pastel.withAlpha(40), warna.permukaan)
+      : pastel;
+
+  /// Tepi atau bayangan berwarna, mis. #A7F0CC.
+  Color tepiNada(Color warnaTepi) => modeGelap
+      ? Color.alphaBlend(warnaTepi.withAlpha(95), warna.permukaan)
+      : warnaTepi;
+
+  /// Teks/ikon gelap yang ditaruh di atas pastel, mis. hijau tua #065F46
+  /// -> hijau muda yang terbaca di atas latar gelap.
+  Color teksNada(Color warnaTeks) {
+    if (!modeGelap) return warnaTeks;
+    final hsl = HSLColor.fromColor(warnaTeks);
+    return hsl
+        .withLightness(0.76)
+        .withSaturation((hsl.saturation * 0.85).clamp(0.0, 1.0))
+        .toColor();
+  }
 }

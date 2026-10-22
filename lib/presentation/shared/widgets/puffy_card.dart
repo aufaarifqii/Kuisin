@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 /// Kartu "puffy": sudut besar, border krem, bayangan solid di bawah.
 class PuffyCard extends StatelessWidget {
@@ -8,18 +8,19 @@ class PuffyCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(20),
     this.radius = 26,
-    this.color = AppColors.white,
-    this.borderColor = const Color(0xFFF6E3CC),
-    this.shadowColor = const Color(0xFFF3DEC4),
+    this.color,
+    this.borderColor,
+    this.shadowColor,
     this.onTap,
   });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
   final double radius;
-  final Color color;
-  final Color borderColor;
-  final Color shadowColor;
+  /// Null = warna tema (permukaan, tepi, bayangan kartu).
+  final Color? color;
+  final Color? borderColor;
+  final Color? shadowColor;
   final VoidCallback? onTap;
 
   @override
@@ -27,10 +28,15 @@ class PuffyCard extends StatelessWidget {
     final r = BorderRadius.circular(radius);
     return Container(
       decoration: BoxDecoration(
-        color: color,
+        color: color ?? context.warna.permukaan,
         borderRadius: r,
-        border: Border.all(color: borderColor, width: 2),
-        boxShadow: [BoxShadow(color: shadowColor, offset: const Offset(0, 4))],
+        border: Border.all(color: borderColor ?? context.warna.tepi, width: 2),
+        boxShadow: [
+          BoxShadow(
+            color: shadowColor ?? context.warna.bayanganKartu,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Material(
         type: MaterialType.transparency,

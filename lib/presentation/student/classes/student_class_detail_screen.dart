@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/constants/app_colors.dart';
 import '../../../domain/entities/quiz.dart';
 import '../../../domain/entities/subject.dart';
 import '../../shared/widgets/ui_states.dart';
@@ -16,6 +15,7 @@ import '../../teacher/class_management/class_providers.dart';
 import '../student_quiz_providers.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../../core/constants/kuisin_icons.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class _Tone {
   const _Tone(this.card, this.border, this.shadow, this.fg);
@@ -23,8 +23,17 @@ class _Tone {
   final Color border;
   final Color shadow;
   final Color fg;
+
+  /// Versi untuk mode yang aktif (sama persis di mode terang).
+  _Tone sesuai(BuildContext context) => _Tone(
+        context.latarNada(card),
+        context.tepiNada(border),
+        context.tepiNada(shadow),
+        fg == context.warna.aksenTeks ? context.warna.aksenTeks : context.teksNada(fg),
+      );
 }
 
+// pindah_warna: lewati
 const _tones = [
   _Tone(Color(0xFFFFF9F2), Color(0xFFFFD2AE), Color(0xFFFFC79B),
       Color(0xFFD95200)),
@@ -33,12 +42,15 @@ const _tones = [
   _Tone(Color(0xFFFFFDF2), Color(0xFFFFE08A), Color(0xFFFFD35A),
       Color(0xFFB45309)),
 ];
+// pindah_warna: selesai
 
+// pindah_warna: lewati
 const _tileColors = [
   Color(0xFFFFEBDC),
   Color(0xFFD1FAE5),
   Color(0xFFFFF3CD),
 ];
+// pindah_warna: selesai
 
 class StudentClassDetailScreen extends ConsumerWidget {
   const StudentClassDetailScreen({super.key, required this.classId});
@@ -51,13 +63,13 @@ class StudentClassDetailScreen extends ConsumerWidget {
     final classRoom = classAsync.valueOrNull;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFEBDC), Color(0xFFFDF8EE)],
+            colors: [context.warna.aksenLembut, context.warna.latar],
             stops: [0, 0.32],
           ),
         ),
@@ -171,7 +183,7 @@ class StudentClassDetailScreen extends ConsumerWidget {
               data: (_) => subjectsAsync.when(
                 data: (subjects) {
                   if (subjects.isEmpty) {
-                    return const Center(
+                    return Center(
                       child: Padding(
                         padding: EdgeInsets.all(32),
                         child: Column(
@@ -192,7 +204,7 @@ class StudentClassDetailScreen extends ConsumerWidget {
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 13,
-                                color: AppColors.onSurfaceVariant,
+                                color: context.warna.teksKedua,
                               ),
                             ),
                           ],
@@ -312,8 +324,8 @@ class _SubjectCardState extends ConsumerState<_SubjectCard> {
   Widget build(BuildContext context) {
     final quizzesAsync =
         ref.watch(studentSubjectQuizzesProvider(widget.subject.id));
-    final tone = _tones[widget.toneIndex % _tones.length];
-    final tile = _tileColors[widget.toneIndex % _tileColors.length];
+    final tone = _tones[widget.toneIndex % _tones.length].sesuai(context);
+    final tile = context.latarNada(_tileColors[widget.toneIndex % _tileColors.length]);
     final count = quizzesAsync.valueOrNull?.length;
 
     return PuffyCard(
@@ -358,9 +370,9 @@ class _SubjectCardState extends ConsumerState<_SubjectCard> {
                           'Pengampu: ${widget.subject.teacherName ?? 'Guru Mapel'}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
-                            color: AppColors.onSurfaceVariant,
+                            color: context.warna.teksKedua,
                           ),
                         ),
                       ],
@@ -400,13 +412,13 @@ class _SubjectCardState extends ConsumerState<_SubjectCard> {
             quizzesAsync.when(
               data: (quizzes) {
                 if (quizzes.isEmpty) {
-                  return const Padding(
+                  return Padding(
                     padding: EdgeInsets.fromLTRB(16, 0, 16, 18),
                     child: Text(
                       'Belum ada kuis yang tersedia untuk mata pelajaran ini.',
                       style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.onSurfaceVariant,
+                        color: context.warna.teksKedua,
                       ),
                     ),
                   );
@@ -421,10 +433,10 @@ class _SubjectCardState extends ConsumerState<_SubjectCard> {
                           margin: const EdgeInsets.only(bottom: 8),
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: context.warna.permukaan,
                             borderRadius: BorderRadius.circular(18),
                             border: Border.all(
-                                color: const Color(0xFFF6E3CC), width: 2),
+                                color: context.warna.tepi, width: 2),
                           ),
                           child: Row(
                             children: [
@@ -447,9 +459,9 @@ class _SubjectCardState extends ConsumerState<_SubjectCard> {
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       '${quiz.questionCount} soal · ${quiz.hasTimeLimit ? '${quiz.timeLimitMinutes} menit' : 'tanpa batas waktu'}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 11,
-                                        color: AppColors.onSurfaceVariant,
+                                        color: context.warna.teksKedua,
                                       ),
                                     ),
                                   ],
@@ -486,10 +498,10 @@ class _SubjectCardState extends ConsumerState<_SubjectCard> {
                   isNetworkError(err)
                       ? 'Koneksi bermasalah. Tarik ke bawah untuk mencoba lagi.'
                       : 'Kuis belum bisa dimuat.',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.onSurfaceVariant,
+                    color: context.warna.teksKedua,
                   ),
                 ),
               ),

@@ -16,6 +16,7 @@ import '../../shared/widgets/motion.dart';
 import 'quiz_taking_controller.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/image_preview.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class QuizTakingScreen extends ConsumerStatefulWidget {
   const QuizTakingScreen({super.key, required this.attemptId});
@@ -56,8 +57,8 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
     // Makin banyak pelanggaran, makin "panas" warna dialog dan makin kesal Kiko.
     final level = isFinal ? 2 : (count - 1).clamp(0, 2);
     const accents = [Color(0xFFF59E0B), Color(0xFFF97316), Color(0xFFEF4444)];
-    const darks = [Color(0xFFB45309), Color(0xFFC2410C), Color(0xFFB91C1C)];
-    const softs = [Color(0xFFFEF3C7), Color(0xFFFFEDD5), Color(0xFFFEE2E2)];
+    final darks = [context.teksNada(const Color(0xFFB45309)), context.teksNada(const Color(0xFFC2410C)), context.teksNada(const Color(0xFFB91C1C))];
+    final softs = [context.latarNada(const Color(0xFFFEF3C7)), context.latarNada(const Color(0xFFFFEDD5)), context.latarNada(const Color(0xFFFEE2E2))];
     const edges = [Color(0xFFFBBF24), Color(0xFFFB923C), Color(0xFFF87171)];
     const shadows = [Color(0xFFF5B400), Color(0xFFEA580C), Color(0xFFDC2626)];
     final shown = count.clamp(1, 4);
@@ -100,11 +101,11 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                 Text(
                   content,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     height: 1.45,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.onSurface,
+                    color: context.warna.teks,
                   ),
                 ),
                 const Gap(16),
@@ -117,7 +118,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                       height: 10,
                       margin: const EdgeInsets.symmetric(horizontal: 3),
                       decoration: BoxDecoration(
-                        color: on ? accents[level] : Colors.white,
+                        color: on ? accents[level] : context.warna.permukaan,
                         borderRadius: BorderRadius.circular(6),
                       ),
                     );
@@ -135,12 +136,12 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                   ),
                 ),
                 const Gap(2),
-                const Text(
+                Text(
                   'Setiap pelanggaran dicatat dan dapat dilihat gurumu.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 11,
-                    color: AppColors.onSurfaceVariant,
+                    color: context.warna.teksKedua,
                   ),
                 ),
                 const Gap(18),
@@ -263,10 +264,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                   ),
                   Text(
                     'Terjawab: ${state.answeredCount}/${state.totalQuestions}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.primaryDark,
+                      color: context.warna.aksenTeks,
                     ),
                   ),
                 ],
@@ -298,15 +299,15 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                         color: isCurrent
                             ? AppColors.primary
                             : isAnswered
-                                ? AppColors.successContainer
-                                : AppColors.surfaceVariant,
+                                ? context.warna.suksesLembut
+                                : context.warna.permukaanLembut,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
                           color: isCurrent
-                              ? AppColors.primaryDark
+                              ? context.warna.aksenTeks
                               : isAnswered
                                   ? AppColors.success
-                                  : AppColors.outline,
+                                  : context.tepiNada(AppColors.outline),
                           width: isCurrent ? 2 : 1,
                         ),
                       ),
@@ -320,7 +321,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                 ? AppColors.white
                                 : isAnswered
                                     ? AppColors.success
-                                    : AppColors.onSurface,
+                                    : context.warna.teks,
                           ),
                         ),
                       ),
@@ -361,11 +362,11 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                 margin: const EdgeInsets.only(top: 52),
                 padding: const EdgeInsets.fromLTRB(20, 60, 20, 20),
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
+                  color: context.warna.permukaan,
                   borderRadius: BorderRadius.circular(32),
-                  border: Border.all(color: const Color(0xFFF6E3CC), width: 2),
-                  boxShadow: const [
-                    BoxShadow(color: Color(0xFFF3DEC4), offset: Offset(0, 7)),
+                  border: Border.all(color: context.warna.tepi, width: 2),
+                  boxShadow: [
+                    BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 7)),
                   ],
                 ),
                 child: SingleChildScrollView(
@@ -381,12 +382,12 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                             height: 1.3),
                       ),
                       const Gap(2),
-                      const Text(
+                      Text(
                         'Setelah dikirim, jawabanmu tidak bisa diubah lagi.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13,
-                          color: AppColors.onSurfaceVariant,
+                          color: context.warna.teksKedua,
                         ),
                       ),
                       const Gap(14),
@@ -394,7 +395,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                         width: double.infinity,
                         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFF5EA),
+                          color: context.warna.permukaanLembut,
                           borderRadius: BorderRadius.circular(22),
                         ),
                         child: Column(
@@ -406,29 +407,29 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                               children: [
                                 Text(
                                   '$answered',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 44,
                                     height: 1,
                                     fontWeight: FontWeight.w900,
-                                    color: Color(0xFFD95200),
+                                    color: context.warna.aksenTeks,
                                   ),
                                 ),
                                 const Gap(6),
                                 Text(
                                   '/ $total',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.w800,
-                                    color: AppColors.onSurfaceVariant,
+                                    color: context.warna.teksKedua,
                                   ),
                                 ),
                                 const Gap(8),
-                                const Text(
+                                Text(
                                   'soal terjawab',
                                   style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
-                                    color: AppColors.onSurfaceVariant,
+                                    color: context.warna.teksKedua,
                                   ),
                                 ),
                               ],
@@ -445,7 +446,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(5),
                                         color: unanswered.contains(i)
-                                            ? const Color(0xFFF3E3D0)
+                                            ? context.latarNada(const Color(0xFFF3E3D0))
                                             : const Color(0xFFFF6B00),
                                       ),
                                     ),
@@ -460,15 +461,15 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const AppIcon(Icons.warning_amber_rounded,
-                                size: 18, color: Color(0xFF92400E)),
+                            AppIcon(Icons.warning_amber_rounded,
+                                size: 18, color: context.teksNada(const Color(0xFF92400E))),
                             const Gap(6),
                             Text(
                               '${unanswered.length} soal belum kamu jawab',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF92400E),
+                                color: context.teksNada(const Color(0xFF92400E)),
                               ),
                             ),
                           ],
@@ -494,7 +495,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                         horizontal: 16),
                                     alignment: Alignment.center,
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFFEF3C7),
+                                      color: context.latarNada(const Color(0xFFFEF3C7)),
                                       borderRadius: BorderRadius.circular(16),
                                       border: Border.all(
                                           color: const Color(0xFFFBBF24),
@@ -507,10 +508,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                     ),
                                     child: Text(
                                       '${unanswered[k] + 1}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 15,
                                         fontWeight: FontWeight.w800,
-                                        color: Color(0xFF7C2D12),
+                                        color: context.teksNada(const Color(0xFF7C2D12)),
                                       ),
                                     ),
                                   ),
@@ -524,30 +525,30 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                 alignment: Alignment.center,
                                 child: Text(
                                   '+${unanswered.length - shown} lagi',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w800,
-                                    color: Color(0xFF92400E),
+                                    color: context.teksNada(const Color(0xFF92400E)),
                                   ),
                                 ),
                               ),
                           ],
                         ),
                         const Gap(8),
-                        const Text(
+                        Text(
                           'Ketuk nomor untuk loncat ke soalnya.',
                           style: TextStyle(
                             fontSize: 12,
-                            color: AppColors.onSurfaceVariant,
+                            color: context.warna.teksKedua,
                           ),
                         ),
                       ],
                       const Gap(16),
                       Button3D(
                         label: 'Periksa Kembali',
-                        color: AppColors.surface,
-                        shadowColor: const Color(0xFFF3DEC4),
-                        textColor: AppColors.onSurface,
+                        color: context.warna.permukaan,
+                        shadowColor: context.warna.bayanganKartu,
+                        textColor: context.warna.teks,
                         onPressed: () => Navigator.pop(ctx, false),
                       ),
                       const Gap(10),
@@ -684,8 +685,8 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
     });
 
     if (state.isLoading) {
-      return const Scaffold(
-        backgroundColor: AppColors.background,
+      return Scaffold(
+        backgroundColor: context.warna.latar,
         body: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -785,15 +786,15 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
       child: Stack(
         children: [
           Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.warna.latar,
         body: currentQ == null
             ? const Center(child: Text('Tidak ada butir soal.'))
             : Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0xFFFFEBDC), Color(0xFFFDF8EE)],
+                  colors: [context.warna.aksenLembut, context.warna.latar],
                   stops: [0, 0.3],
                 ),
               ),
@@ -806,11 +807,11 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                     child: Row(
                       children: [
                         Material(
-                          color: Colors.white,
+                          color: context.warna.permukaan,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
-                            side: const BorderSide(
-                                color: Color(0xFFF6E3CC), width: 2),
+                            side: BorderSide(
+                                color: context.warna.tepi, width: 2),
                           ),
                           child: InkWell(
                             borderRadius: BorderRadius.circular(16),
@@ -838,9 +839,9 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                               ),
                               Row(
                                 children: [
-                                  const AppIcon(Icons.shield_outlined,
+                                  AppIcon(Icons.shield_outlined,
                                       size: 14,
-                                      color: AppColors.onSurfaceVariant),
+                                      color: context.warna.teksKedua),
                                   const Gap(4),
                                   Flexible(
                                     child: Text(
@@ -851,10 +852,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                               : 'Mode Aman aktif',
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
-                                        color: AppColors.onSurfaceVariant,
+                                        color: context.warna.teksKedua,
                                       ),
                                     ),
                                   ),
@@ -869,13 +870,13 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                               horizontal: 12, vertical: 8),
                           decoration: BoxDecoration(
                             color: isUrgentTime
-                                ? AppColors.errorContainer
-                                : const Color(0xFFFFEBDC),
+                                ? context.warna.galatLembut
+                                : context.warna.aksenLembut,
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
                               color: isUrgentTime
                                   ? AppColors.error
-                                  : const Color(0xFFFFD2AE),
+                                  : context.warna.tepiAksen,
                               width: 2,
                             ),
                           ),
@@ -887,7 +888,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                 size: 16,
                                 color: isUrgentTime
                                     ? AppColors.error
-                                    : const Color(0xFFD95200),
+                                    : context.warna.aksenTeks,
                               ),
                               const Gap(6),
                               Text(
@@ -897,7 +898,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                   fontWeight: FontWeight.w800,
                                   color: isUrgentTime
                                       ? AppColors.error
-                                      : const Color(0xFF4A1C00),
+                                      : context.teksNada(const Color(0xFF4A1C00)),
                                 ),
                               ),
                             ],
@@ -922,10 +923,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                             ),
                             Text(
                               '${state.answeredCount} terjawab',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFFD95200),
+                                color: context.warna.aksenTeks,
                               ),
                             ),
                           ],
@@ -948,8 +949,8 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                             state.questions[i].id)
                                         ? const Color(0xFFFF6B00)
                                         : (i == state.currentIndex
-                                            ? const Color(0xFFFFB27A)
-                                            : const Color(0xFFF3E3D0)),
+                                            ? context.tepiNada(const Color(0xFFFFB27A))
+                                            : context.latarNada(const Color(0xFFF3E3D0))),
                                   ),
                                 ),
                               ),
@@ -1000,11 +1001,11 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                 currentQ.isMultipleChoice
                                     ? 'Pilihan Ganda'
                                     : 'Esai',
-                                const Color(0xFFFFEBDC),
-                                const Color(0xFF4A1C00)),
+                                context.warna.aksenLembut,
+                                context.teksNada(const Color(0xFF4A1C00))),
                             _qChip('${currentQ.points} poin',
-                                const Color(0xFFFFF3CD),
-                                const Color(0xFF4A3200)),
+                                context.latarNada(const Color(0xFFFFF3CD)),
+                                context.teksNada(const Color(0xFF4A3200))),
                           ],
                         ),
                         const Gap(12),
@@ -1048,20 +1049,20 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                       horizontal: 16, vertical: 14),
                                   decoration: BoxDecoration(
                                     color: isSelected
-                                        ? AppColors.primaryContainer
-                                        : AppColors.surface,
+                                        ? context.warna.aksenLembut
+                                        : context.warna.permukaan,
                                     borderRadius: BorderRadius.circular(20),
                                     border: Border.all(
                                       color: isSelected
                                           ? AppColors.primary
-                                          : const Color(0xFFF6E3CC),
+                                          : context.warna.tepi,
                                       width: 2,
                                     ),
                                     boxShadow: [
                                       BoxShadow(
                                         color: isSelected
-                                            ? const Color(0xFFFFB98A)
-                                            : const Color(0xFFF3DEC4),
+                                            ? context.tepiNada(const Color(0xFFFFB98A))
+                                            : context.warna.bayanganKartu,
                                         offset: const Offset(0, 4),
                                       ),
                                     ],
@@ -1074,7 +1075,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                             : Icons.radio_button_unchecked_rounded,
                                         color: isSelected
                                             ? AppColors.primary
-                                            : AppColors.outline,
+                                            : context.tepiNada(AppColors.outline),
                                       ),
                                       const Gap(12),
                                       Expanded(
@@ -1086,8 +1087,8 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                                 ? FontWeight.w800
                                                 : FontWeight.w600,
                                             color: isSelected
-                                                ? AppColors.onPrimaryContainer
-                                                : AppColors.onSurface,
+                                                ? context.teksNada(AppColors.onPrimaryContainer)
+                                                : context.warna.teks,
                                           ),
                                         ),
                                       ),
@@ -1104,36 +1105,36 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
+                                Text(
                                   'JAWABANMU',
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: 0.7,
-                                    color: AppColors.onSurfaceVariant,
+                                    color: context.warna.teksKedua,
                                   ),
                                 ),
                                 const Gap(8),
                                 SizedBox(
                                   height: 28.0 * 6,
                                   child: CustomPaint(
-                                    painter: _LinedPaperPainter(),
+                                    painter: _LinedPaperPainter(context.tepiNada(const Color(0xFFF3E3D0))),
                                     child: TextField(
                                       controller: _essayController,
                                       maxLines: null,
                                       expands: true,
                                       textAlignVertical: TextAlignVertical.top,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 15,
                                         height: 28 / 15,
                                         fontWeight: FontWeight.w600,
-                                        color: AppColors.onSurface,
+                                        color: context.warna.teks,
                                       ),
-                                      decoration: const InputDecoration(
+                                      decoration: InputDecoration(
                                         hintText:
                                             'Ketik jawaban lengkapmu di sini...',
                                         hintStyle: TextStyle(
-                                          color: Color(0xFFB8A79A),
+                                          color: context.tepiNada(const Color(0xFFB8A79A)),
                                           fontWeight: FontWeight.w600,
                                         ),
                                         isCollapsed: true,
@@ -1151,10 +1152,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                 const Gap(8),
                                 Container(
                                   padding: const EdgeInsets.only(top: 8),
-                                  decoration: const BoxDecoration(
+                                  decoration: BoxDecoration(
                                     border: Border(
                                       top: BorderSide(
-                                          color: Color(0xFFF3E3D0), width: 2),
+                                          color: context.latarNada(const Color(0xFFF3E3D0)), width: 2),
                                     ),
                                   ),
                                   child: Row(
@@ -1194,10 +1195,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                         valueListenable: _essayController,
                                         builder: (_, v, __) => Text(
                                           '${v.text.length} karakter',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w700,
-                                            color: AppColors.onSurfaceVariant,
+                                            color: context.warna.teksKedua,
                                           ),
                                         ),
                                       ),
@@ -1224,13 +1225,13 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                         16, 0, 16, 16 + MediaQuery.viewPaddingOf(context).bottom),
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: context.warna.permukaan,
                       borderRadius: BorderRadius.circular(30),
                       border: Border.all(
-                          color: const Color(0xFFF6E3CC), width: 2),
-                      boxShadow: const [
+                          color: context.warna.tepi, width: 2),
+                      boxShadow: [
                         BoxShadow(
-                            color: Color(0xFFF3DEC4), offset: Offset(0, 4)),
+                            color: context.warna.bayanganKartu, offset: Offset(0, 4)),
                       ],
                     ),
                     child: Row(
@@ -1241,16 +1242,16 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                           state.currentIndex > 0
                               ? notifier.previousQuestion
                               : null,
-                          bg: const Color(0xFFFDF8EE),
-                          fg: const Color(0xFF2E1E17),
+                          bg: context.warna.latar,
+                          fg: context.warna.teks,
                         ),
                         const Gap(8),
                         _dockBtn(
                           Icons.grid_view_rounded,
                           'Daftar nomor soal',
                           () => _showQuestionPalette(context, state, notifier),
-                          bg: const Color(0xFFFFEBDC),
-                          fg: const Color(0xFFD95200),
+                          bg: context.warna.aksenLembut,
+                          fg: context.warna.aksenTeks,
                         ),
                         const Gap(8),
                         Expanded(
@@ -1266,7 +1267,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                   fontSize: 15,
                                   icon: Icons.send_rounded,
                                   color: AppColors.success,
-                                  shadowColor: const Color(0xFF0B8A60),
+                                  shadowColor: context.teksNada(const Color(0xFF0B8A60)),
                                   onPressed: () =>
                                       _confirmSubmit(state, notifier),
                                 ),
@@ -1296,21 +1297,21 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                         child: CircularProgressIndicator(strokeWidth: 4),
                       ),
                       const Gap(16),
-                      const Text(
+                      Text(
                         'Mengirim jawabanmu...',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w900,
-                          color: AppColors.onSurface,
+                          color: context.warna.teks,
                         ),
                       ),
                       const Gap(4),
-                      const Text(
+                      Text(
                         'Jangan tutup aplikasinya ya.',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.onSurfaceVariant,
+                          color: context.warna.teksKedua,
                         ),
                       ),
                     ],
@@ -1336,13 +1337,13 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (currentAttachments.isNotEmpty) ...[
-          const Text(
+          Text(
             'FILE TERLAMPIR',
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.7,
-              color: AppColors.onSurfaceVariant,
+              color: context.warna.teksKedua,
             ),
           ),
           const Gap(8),
@@ -1385,10 +1386,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                 child: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFF5EA),
+                    color: context.warna.permukaanLembut,
                     borderRadius: BorderRadius.circular(18),
                     border:
-                        Border.all(color: const Color(0xFFFFE0C2), width: 2),
+                        Border.all(color: context.latarNada(const Color(0xFFFFE0C2)), width: 2),
                   ),
                   child: Row(
                     children: [
@@ -1396,14 +1397,14 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                         width: 44,
                         height: 44,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFEBDC),
+                          color: context.warna.aksenLembut,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: AppIcon(
                           url.toLowerCase().contains('.pdf')
                               ? Icons.picture_as_pdf_rounded
                               : Icons.image_rounded,
-                          color: const Color(0xFFD95200),
+                          color: context.warna.aksenTeks,
                           size: 22,
                         ),
                       ),
@@ -1411,10 +1412,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                       Expanded(
                         child: Text(
                           displayName,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.onSurface,
+                            color: context.warna.teks,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -1451,13 +1452,13 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
         ],
 
         if (currentAttachments.length < 10) ...[
-          const Text(
+          Text(
             'LAMPIRAN (OPSIONAL)',
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.7,
-              color: AppColors.onSurfaceVariant,
+              color: context.warna.teksKedua,
             ),
           ),
           const Gap(8),
@@ -1500,10 +1501,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
           const Gap(6),
           Text(
             'Sisa ${10 - currentAttachments.length} file \u00b7 maks. 10 MB per file',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: AppColors.onSurfaceVariant,
+              color: context.warna.teksKedua,
             ),
           ),
         ],
@@ -1607,10 +1608,13 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
 }
 
 class _LinedPaperPainter extends CustomPainter {
+  _LinedPaperPainter(this.garis);
+  final Color garis;
+
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFFF3E3D0)
+      ..color = garis
       ..strokeWidth = 1;
     for (double y = 27; y < size.height; y += 28) {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
@@ -1618,7 +1622,8 @@ class _LinedPaperPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _LinedPaperPainter oldDelegate) =>
+      oldDelegate.garis != garis;
 }
 
 class _AttachBtn extends StatelessWidget {
@@ -1637,11 +1642,11 @@ class _AttachBtn extends StatelessWidget {
         child: Container(
           height: 48,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.warna.permukaan,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFF6E3CC), width: 2),
-            boxShadow: const [
-              BoxShadow(color: Color(0xFFF3DEC4), offset: Offset(0, 3)),
+            border: Border.all(color: context.warna.tepi, width: 2),
+            boxShadow: [
+              BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 3)),
             ],
           ),
           child: Row(
@@ -1654,10 +1659,10 @@ class _AttachBtn extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.onSurface,
+                    color: context.warna.teks,
                   ),
                 ),
               ),

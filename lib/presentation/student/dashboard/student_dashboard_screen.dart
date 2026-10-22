@@ -25,6 +25,7 @@ import '../student_quiz_providers.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/icon_picker.dart';
 import '../../../core/constants/kuisin_icons.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class StudentDashboardScreen extends ConsumerStatefulWidget {
   const StudentDashboardScreen({super.key});
@@ -200,7 +201,7 @@ class _StudentDashboardScreenState
           duration: const Duration(seconds: 2),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          backgroundColor: AppColors.onSurface.withAlpha(230),
+          backgroundColor: context.warna.teks.withAlpha(230),
         ),
       );
       return false;
@@ -222,11 +223,11 @@ class _StudentDashboardScreenState
       },
       child: Scaffold(
         body: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFFFFEBDC), Color(0xFFFDF8EE)],
+              colors: [context.warna.aksenLembut, context.warna.latar],
               stops: [0, 0.3],
             ),
           ),
@@ -396,21 +397,21 @@ class __AvailableQuizzesTabState
                 height: 36,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.warna.permukaan,
                   borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: const Color(0xFFF6E3CC), width: 2),
+                  border: Border.all(color: context.warna.tepi, width: 2),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     AppIcon(Icons.person_outline_rounded,
-                        size: 16, color: AppColors.onSurfaceVariant),
+                        size: 16, color: context.warna.teksKedua),
                     Gap(6),
                     Text('Akun',
                         style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.onSurfaceVariant)),
+                            color: context.warna.teksKedua)),
                   ],
                 ),
               ),
@@ -419,9 +420,9 @@ class __AvailableQuizzesTabState
           const Gap(10),
           FadeUp(
             child: PuffyCard(
-              color: const Color(0xFFFFEBDC),
-              borderColor: const Color(0xFFFFD2AE),
-              shadowColor: const Color(0xFFFFC79B),
+              color: context.warna.aksenLembut,
+              borderColor: context.warna.tepiAksen,
+              shadowColor: context.tepiNada(const Color(0xFFFFC79B)),
               radius: 28,
               padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
               child: Row(
@@ -431,7 +432,7 @@ class __AvailableQuizzesTabState
                     height: 52,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: context.warna.permukaan,
                       shape: BoxShape.circle,
                       border: Border.all(
                           color: const Color(0xFFFF914D), width: 1.5),
@@ -440,10 +441,10 @@ class __AvailableQuizzesTabState
                       widget.studentName.isNotEmpty
                           ? widget.studentName[0].toUpperCase()
                           : 'S',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF4A1C00),
+                        color: context.teksNada(const Color(0xFF4A1C00)),
                       ),
                     ),
                   ),
@@ -456,23 +457,23 @@ class __AvailableQuizzesTabState
                           'Halo, ${widget.studentName.isNotEmpty ? widget.studentName : 'Siswa'}!',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w900,
-                            color: Color(0xFF2E1E17),
+                            color: context.warna.teks,
                           ),
                         ),
                         const Gap(4),
                         Container(
                           padding: const EdgeInsets.fromLTRB(6, 2, 10, 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFFF3CD),
+                            color: context.latarNada(const Color(0xFFFFF3CD)),
                             borderRadius: BorderRadius.circular(999),
                             border: Border.all(
-                                color: const Color(0xFFFFE08A), width: 2),
-                            boxShadow: const [
+                                color: context.tepiNada(const Color(0xFFFFE08A)), width: 2),
+                            boxShadow: [
                               BoxShadow(
-                                  color: Color(0xFFFFD35A),
+                                  color: context.tepiNada(const Color(0xFFFFD35A)),
                                   offset: Offset(0, 2)),
                             ],
                           ),
@@ -484,10 +485,10 @@ class __AvailableQuizzesTabState
                               const Gap(4),
                               Text(
                                 'Level $level',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF4A3200),
+                                  color: context.teksNada(const Color(0xFF4A3200)),
                                 ),
                               ),
                             ],
@@ -521,7 +522,7 @@ class __AvailableQuizzesTabState
                 child: _QuickAction(
                   label: 'Gabung Kelas',
                   icon: Icons.groups_rounded,
-                  tileColor: AppColors.primaryContainer,
+                  tileColor: context.warna.aksenLembut,
                   iconColor: AppColors.primary,
                   onTap: widget.onJoinClass,
                 ),
@@ -531,8 +532,8 @@ class __AvailableQuizzesTabState
                 child: _QuickAction(
                   label: 'Kuis via Kode',
                   icon: Icons.key_rounded,
-                  tileColor: AppColors.secondaryContainer,
-                  iconColor: const Color(0xFFB45309),
+                  tileColor: context.latarNada(AppColors.secondaryContainer),
+                  iconColor: context.teksNada(const Color(0xFFB45309)),
                   onTap: widget.onEnterCode,
                 ),
               ),
@@ -644,15 +645,14 @@ class __AvailableQuizzesTabState
                         separatorBuilder: (_, __) => const Gap(10),
                         itemBuilder: (ctx, i) {
                           final c = classes[i];
-                          final tone = _ClassesTab._tones[
-                              i % _ClassesTab._tones.length];
+                          final tone = _ClassesTab.nada(context, i);
                           final n = quizzes
                               .where((q) => q.assignedClassIds.contains(c.id))
                               .length;
                           final fgs = [
-                            const Color(0xFFD95200),
-                            const Color(0xFFB45309),
-                            const Color(0xFF065F46),
+                            context.warna.aksenTeks,
+                            context.teksNada(const Color(0xFFB45309)),
+                            context.teksNada(const Color(0xFF065F46)),
                           ];
                           return SizedBox(
                             width: 150,
@@ -677,7 +677,7 @@ class __AvailableQuizzesTabState
                                         KuisinIcons.resolve(c.icon, 'users'),
                                     size: 40,
                                     radius: 14,
-                                    bg: Colors.white,
+                                    bg: context.warna.permukaan,
                                     fg: fgs[i % fgs.length],
                                   ),
                                   const Gap(6),
@@ -685,11 +685,11 @@ class __AvailableQuizzesTabState
                                     c.name,
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w800,
                                       height: 1.3,
-                                      color: Color(0xFF2E1E17),
+                                      color: context.warna.teks,
                                     ),
                                   ),
                                   const Spacer(),
@@ -775,10 +775,10 @@ class _SectionHeader extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Text(
                 action!,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFFD95200),
+                  color: context.warna.aksenTeks,
                 ),
               ),
             ),
@@ -798,15 +798,18 @@ class _QuizRow extends StatelessWidget {
   final int index;
   final VoidCallback onOpen;
 
+  // pindah_warna: lewati
   static const _tiles = [
     [Color(0xFFFFEBDC), Color(0xFFD95200)],
     [Color(0xFFD1FAE5), Color(0xFF065F46)],
     [Color(0xFFFFF3CD), Color(0xFFB45309)],
   ];
+  // pindah_warna: selesai
 
   @override
   Widget build(BuildContext context) {
-    final t = _tiles[index % _tiles.length];
+    final mentah = _tiles[index % _tiles.length];
+    final t = [context.latarNada(mentah[0]), context.teksNada(mentah[1])];
     final meta =
         '${quiz.questionCount} soal \u00b7 ${quiz.hasTimeLimit ? '${quiz.timeLimitMinutes} menit' : 'tanpa batas waktu'}';
     return PuffyCard(
@@ -837,9 +840,9 @@ class _QuizRow extends StatelessWidget {
                   meta,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.onSurfaceVariant,
+                    color: context.warna.teksKedua,
                   ),
                 ),
               ],
@@ -877,14 +880,14 @@ class _RecentAttemptRow extends StatelessWidget {
     final isGraded = attempt.status == AttemptStatus.graded;
     final isPending = attempt.status == AttemptStatus.pendingGrading;
     final bg = isGraded
-        ? const Color(0xFFD1FAE5)
+        ? context.latarNada(const Color(0xFFD1FAE5))
         : isPending
-            ? const Color(0xFFFEF3C7)
-            : AppColors.statusExpiredBg;
+            ? context.latarNada(const Color(0xFFFEF3C7))
+            : context.latarNada(AppColors.statusExpiredBg);
     final fg = isGraded
-        ? const Color(0xFF0B8A5F)
+        ? context.teksNada(const Color(0xFF0B8A5F))
         : isPending
-            ? const Color(0xFFD97706)
+            ? context.teksNada(const Color(0xFFD97706))
             : AppColors.statusExpired;
     final d = attempt.startedAt;
     final pct = attempt.scorePercentage;
@@ -893,9 +896,9 @@ class _RecentAttemptRow extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.warna.permukaan,
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: const Color(0xFFF3E8DD), width: 1.5),
+          border: Border.all(color: context.latarNada(const Color(0xFFF3E8DD)), width: 1.5),
         ),
         child: Row(
           children: [
@@ -912,9 +915,9 @@ class _RecentAttemptRow extends StatelessWidget {
                   ),
                   Text(
                     '${d.day} ${_bulan[d.month - 1]} ${d.year}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: AppColors.onSurfaceVariant,
+                      color: context.warna.teksKedua,
                     ),
                   ),
                 ],
@@ -1027,11 +1030,19 @@ class _ClassesTab extends ConsumerWidget {
 
   final VoidCallback onJoinClass;
 
+  /// Warna kartu kelas ke-[i] untuk mode yang aktif: [latar, tepi, bayangan].
+  static List<Color> nada(BuildContext context, int i) {
+    final t = _tones[i % _tones.length];
+    return [context.latarNada(t[0]), context.tepiNada(t[1]), context.tepiNada(t[2])];
+  }
+
+  // pindah_warna: lewati
   static const _tones = [
     [Color(0xFFFFEBDC), Color(0xFFFFD2AE), Color(0xFFFFC79B)],
     [Color(0xFFFFF3CD), Color(0xFFFFE08A), Color(0xFFFFD35A)],
     [Color(0xFFD1FAE5), Color(0xFFA7F0CC), Color(0xFF86E6B8)],
   ];
+  // pindah_warna: selesai
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1054,9 +1065,9 @@ class _ClassesTab extends ConsumerWidget {
               height: 44,
               radius: 16,
               fontSize: 14,
-              color: Colors.white,
-              shadowColor: const Color(0xFFFFD2AE),
-              textColor: const Color(0xFFD95200),
+              color: context.warna.permukaan,
+              shadowColor: context.warna.tepiAksen,
+              textColor: context.warna.aksenTeks,
               onPressed: onJoinClass,
             ),
           ),
@@ -1088,7 +1099,7 @@ class _ClassesTab extends ConsumerWidget {
                   separatorBuilder: (_, __) => const Gap(14),
                   itemBuilder: (ctx, i) {
                     final c = classes[i];
-                    final tone = _tones[i % _tones.length];
+                    final tone = nada(context, i);
                     final n = quizzes
                         .where((q) => q.assignedClassIds.contains(c.id))
                         .length;
@@ -1113,7 +1124,7 @@ class _ClassesTab extends ConsumerWidget {
                               iconKey: KuisinIcons.resolve(c.icon, 'users'),
                               size: 56,
                               radius: 18,
-                              bg: Colors.white,
+                              bg: context.warna.permukaan,
                             ),
                             const Gap(12),
                             Expanded(
@@ -1124,10 +1135,10 @@ class _ClassesTab extends ConsumerWidget {
                                     c.name,
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.w900,
-                                      color: Color(0xFF2E1E17),
+                                      color: context.warna.teks,
                                     ),
                                   ),
                                   const Gap(3),
@@ -1135,10 +1146,10 @@ class _ClassesTab extends ConsumerWidget {
                                     'Wali Kelas: ${c.teacherName ?? 'Guru'}',
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
-                                      color: AppColors.onSurfaceVariant,
+                                      color: context.warna.teksKedua,
                                     ),
                                   ),
                                   const Gap(8),
@@ -1148,7 +1159,7 @@ class _ClassesTab extends ConsumerWidget {
                                     decoration: BoxDecoration(
                                       color: n > 0
                                           ? AppColors.primary
-                                          : Colors.white,
+                                          : context.warna.permukaan,
                                       borderRadius:
                                           BorderRadius.circular(999),
                                     ),
@@ -1161,15 +1172,15 @@ class _ClassesTab extends ConsumerWidget {
                                         fontWeight: FontWeight.w800,
                                         color: n > 0
                                             ? Colors.white
-                                            : AppColors.onSurfaceVariant,
+                                            : context.warna.teksKedua,
                                       ),
                                     ),
                                   ),
                                 ],
                               ),
                             ),
-                            const AppIcon(Icons.chevron_right_rounded,
-                                color: AppColors.onSurfaceVariant),
+                            AppIcon(Icons.chevron_right_rounded,
+                                color: context.warna.teksKedua),
                           ],
                         ),
                       ),
@@ -1251,14 +1262,14 @@ class _AttemptsHistoryTabState extends ConsumerState<_AttemptsHistoryTab> {
         padding: const EdgeInsets.symmetric(horizontal: 14),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: on ? AppColors.primary : Colors.white,
+          color: on ? AppColors.primary : context.warna.permukaan,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(
-              color: on ? const Color(0xFFD95200) : const Color(0xFFF6E3CC),
+              color: on ? context.warna.aksenTeks : context.warna.tepi,
               width: 2),
           boxShadow: [
             BoxShadow(
-                color: on ? const Color(0xFFC24A00) : const Color(0xFFF3DEC4),
+                color: on ? const Color(0xFFC24A00) : context.warna.bayanganKartu,
                 offset: const Offset(0, 3)),
           ],
         ),
@@ -1266,7 +1277,7 @@ class _AttemptsHistoryTabState extends ConsumerState<_AttemptsHistoryTab> {
             style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
-                color: on ? Colors.white : AppColors.onSurface)),
+                color: on ? Colors.white : context.warna.teks)),
       ),
     );
   }
@@ -1315,16 +1326,16 @@ class _AttemptsHistoryTabState extends ConsumerState<_AttemptsHistoryTab> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _summaryTile('$finished', 'Percobaan',
-                        const Color(0xFFFFEBDC), const Color(0xFFFFD2AE),
-                        const Color(0xFFFFC79B), const Color(0xFF4A1C00)),
+                        context.warna.aksenLembut, context.warna.tepiAksen,
+                        context.tepiNada(const Color(0xFFFFC79B)), context.teksNada(const Color(0xFF4A1C00))),
                     const Gap(10),
-                    _summaryTile(avg, 'Rata-rata', const Color(0xFFD1FAE5),
-                        const Color(0xFFA7F0CC), const Color(0xFF86E6B8),
-                        const Color(0xFF065F46)),
+                    _summaryTile(avg, 'Rata-rata', context.latarNada(const Color(0xFFD1FAE5)),
+                        context.tepiNada(const Color(0xFFA7F0CC)), context.tepiNada(const Color(0xFF86E6B8)),
+                        context.teksNada(const Color(0xFF065F46))),
                     const Gap(10),
                     _summaryTile('$pending', 'Menunggu nilai',
-                        const Color(0xFFFFF3CD), const Color(0xFFFFE08A),
-                        const Color(0xFFFFD35A), const Color(0xFF4A3200)),
+                        context.latarNada(const Color(0xFFFFF3CD)), context.tepiNada(const Color(0xFFFFE08A)),
+                        context.tepiNada(const Color(0xFFFFD35A)), context.teksNada(const Color(0xFF4A3200))),
                   ],
                 ),
               ),
@@ -1400,13 +1411,13 @@ class _AttemptsHistoryTabState extends ConsumerState<_AttemptsHistoryTab> {
               padding: EdgeInsets.zero,
               children: [
                 _header(attempts),
-                const Center(
+                Center(
                   child: Text(
                     'Belum ada kuis dengan status ini.',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.onSurfaceVariant,
+                      color: context.warna.teksKedua,
                     ),
                   ),
                 ),
@@ -1451,13 +1462,13 @@ class _AttemptsHistoryTabState extends ConsumerState<_AttemptsHistoryTab> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppColors.primaryContainer,
+                        color: context.warna.aksenLembut,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: AppColors.primary.withAlpha(50), width: 2),
                       ),
                       child: Row(
                         children: [
-                          AppIcon(classId == null ? Icons.public_rounded : Icons.school_rounded, color: AppColors.primaryDark),
+                          AppIcon(classId == null ? Icons.public_rounded : Icons.school_rounded, color: context.warna.aksenTeks),
                           const Gap(8),
                           Expanded(
                             child: Column(
@@ -1465,12 +1476,12 @@ class _AttemptsHistoryTabState extends ConsumerState<_AttemptsHistoryTab> {
                               children: [
                                 Text(
                                   title,
-                                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.primaryDark),
+                                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: context.warna.aksenTeks),
                                 ),
                                 if (classRoom?.teacherName != null)
                                   Text(
                                     'Wali Kelas: ${classRoom!.teacherName}',
-                                    style: const TextStyle(fontSize: 12, color: AppColors.primaryDark),
+                                    style: TextStyle(fontSize: 12, color: context.warna.aksenTeks),
                                   ),
                               ],
                             ),
@@ -1510,17 +1521,17 @@ class _AttemptsHistoryTabState extends ConsumerState<_AttemptsHistoryTab> {
                                 attempt.scorePercentage as double?;
                             final tileBg = isGraded
                                 ? ((pct ?? 0) >= 75
-                                    ? AppColors.successContainer
-                                    : AppColors.warningContainer)
+                                    ? context.warna.suksesLembut
+                                    : context.latarNada(AppColors.warningContainer))
                                 : isPending
-                                    ? AppColors.secondaryContainer
-                                    : AppColors.statusExpiredBg;
+                                    ? context.latarNada(AppColors.secondaryContainer)
+                                    : context.latarNada(AppColors.statusExpiredBg);
                             final tileFg = isGraded
                                 ? ((pct ?? 0) >= 75
-                                    ? const Color(0xFF065F46)
-                                    : const Color(0xFF92400E))
+                                    ? context.teksNada(const Color(0xFF065F46))
+                                    : context.teksNada(const Color(0xFF92400E)))
                                 : isPending
-                                    ? const Color(0xFFB45309)
+                                    ? context.teksNada(const Color(0xFFB45309))
                                     : AppColors.statusExpired;
                             final dt = attempt.startedAt as DateTime;
 
@@ -1578,9 +1589,9 @@ class _AttemptsHistoryTabState extends ConsumerState<_AttemptsHistoryTab> {
                                           const Gap(3),
                                           Text(
                                             'Percobaan ke-${attempt.attemptNumber} \u00b7 ${dt.day}/${dt.month}/${dt.year}',
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                               fontSize: 12,
-                                              color: AppColors.onSurfaceVariant,
+                                              color: context.warna.teksKedua,
                                             ),
                                           ),
                                           const Gap(8),
@@ -1604,9 +1615,9 @@ class _AttemptsHistoryTabState extends ConsumerState<_AttemptsHistoryTab> {
                                         ],
                                       ),
                                     ),
-                                    const AppIcon(
+                                    AppIcon(
                                       Icons.chevron_right_rounded,
-                                      color: AppColors.onSurfaceVariant,
+                                      color: context.warna.teksKedua,
                                     ),
                                   ],
                                 ),
