@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -8,6 +9,7 @@ import '../../../core/utils/kata_sandi.dart';
 import 'app_icon.dart';
 import 'kuisin_text_field.dart';
 import 'ui_states.dart';
+import '../../../core/theme/mode_tema.dart';
 import '../../../core/theme/warna_kuisin.dart';
 
 /// Panel "Akun" untuk siswa dan guru: nama & email, ubah nama, ganti kata
@@ -89,6 +91,17 @@ Future<void> tampilkanAkun(
                 _gantiSandi(context, email);
               },
             ),
+            if (temaGelapSiap) ...[
+              const Gap(8),
+              _Pilihan(
+                ikon: Icons.dark_mode_outlined,
+                judul: 'Tampilan',
+                onTap: () {
+                  Navigator.pop(sheetCtx);
+                  _pilihTampilan(context);
+                },
+              ),
+            ],
             const Gap(8),
             _Pilihan(
               ikon: Icons.logout_rounded,
@@ -106,18 +119,66 @@ Future<void> tampilkanAkun(
   );
 }
 
+/// Terang / Gelap / Ikuti sistem; pilihan tersimpan di HP.
+Future<void> _pilihTampilan(BuildContext context) {
+  final container = ProviderScope.containerOf(context, listen: false);
+  const pilihan = [
+    (ThemeMode.light, Icons.light_mode_outlined, 'Terang'),
+    (ThemeMode.dark, Icons.dark_mode_outlined, 'Gelap'),
+    (ThemeMode.system, Icons.brightness_auto_outlined, 'Ikuti sistem HP'),
+  ];
+  return showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    builder: (sheetCtx) => Consumer(
+      builder: (ctx, ref, _) {
+        final aktif = ref.watch(modeTemaProvider);
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'Tampilan',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+                ),
+                const Gap(12),
+                for (final (mode, ikon, label) in pilihan) ...[
+                  _Pilihan(
+                    ikon: ikon,
+                    judul: label,
+                    terpilih: mode == aktif,
+                    onTap: () => container.read(modeTemaProvider.notifier).atur(mode),
+                  ),
+                  const Gap(8),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}
+
 class _Pilihan extends StatelessWidget {
   const _Pilihan({
     required this.ikon,
     required this.judul,
     required this.onTap,
     this.bahaya = false,
+    this.terpilih,
   });
 
   final IconData ikon;
   final String judul;
   final VoidCallback onTap;
   final bool bahaya;
+
+  /// Untuk daftar pilihan (mis. Tampilan): null = baris menu biasa.
+  final bool? terpilih;
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +187,10 @@ class _Pilihan extends StatelessWidget {
       color: context.warna.permukaan,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: context.warna.tepi, width: 2),
+        side: BorderSide(
+          color: terpilih == true ? AppColors.primary : context.warna.tepi,
+          width: 2,
+        ),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
@@ -143,7 +207,9 @@ class _Pilihan extends StatelessWidget {
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: warna),
                 ),
               ),
-              if (!bahaya)
+              if (terpilih == true)
+                const AppIcon(Icons.check_circle_rounded, color: AppColors.primary)
+              else if (terpilih == null && !bahaya)
                 AppIcon(Icons.chevron_right_rounded, color: context.warna.teksKedua),
             ],
           ),

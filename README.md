@@ -100,7 +100,7 @@ Dua hal di `android/` yang wajib tetap ada agar APK rilis tidak berhenti di laya
 
 ## 🌙 Dark Mode (dikerjakan bertahap)
 
-Warna yang berubah antar mode diambil lewat `context.warna` ([`lib/core/theme/warna_kuisin.dart`](lib/core/theme/warna_kuisin.dart)), bukan `AppColors` langsung. Selama `temaGelapSiap = false` di [`mode_tema.dart`](lib/core/theme/mode_tema.dart), aplikasi selalu terang dan pilihan Tampilan disembunyikan. Untuk mengecek layar saat pengerjaan: `flutter run --dart-define=KUISIN_TEMA=gelap`.
+Warna yang berubah antar mode diambil lewat `context.warna` ([`lib/core/theme/warna_kuisin.dart`](lib/core/theme/warna_kuisin.dart)), bukan `AppColors` langsung. Saklar `temaGelapSiap` di [`mode_tema.dart`](lib/core/theme/mode_tema.dart) mengaktifkan pilihan Tampilan di panel Akun (bawaan: ikuti sistem HP). Untuk mengecek layar saat pengerjaan: `flutter run --dart-define=KUISIN_TEMA=gelap`.
 
 Memindahkan satu layar: `python tool/pindah_warna.py <file.dart>` lalu `python tool/pindah_warna.py --nada <file.dart>` (palet pastel → `context.latarNada/tepiNada/teksNada`; aman dijalankan ulang, blok bertanda `// pindah_warna: lewati … selesai` tidak disentuh), lalu perbaiki `const` yang tidak valid dengan bantuan `flutter analyze`, dan periksa sisa `Colors.white` (latar kartu → `context.warna.permukaan`; teks di atas oranye tetap putih).
 
@@ -109,7 +109,8 @@ Memindahkan satu layar: `python tool/pindah_warna.py <file.dart>` lalu `python t
 - [x] Splash, dashboard siswa, kelas, kode/konfirmasi kuis, pengerjaan kuis, hasil
 - [x] Dashboard guru, kuis & soal (termasuk generator AI), kelas, penilaian, analitik, rekap & prediksi
 - [x] Widget bersama: `PuffyCard`, `ui_states`, `KuisinIconBox`, `KesulitanChip`, empty state, pratinjau gambar
-- [ ] Cek akhir di HP (terutama halaman hasil kuis), lalu `temaGelapSiap = true` dan pilihan Tampilan di panel Akun
+- [x] `temaGelapSiap = true`; pilihan Tampilan (Terang/Gelap/Ikuti sistem) di panel Akun
+- [ ] Cek akhir di HP sebelum rilis (terutama halaman hasil kuis dan daftar kelas guru)
 
 ---
 

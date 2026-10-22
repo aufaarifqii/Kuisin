@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// dan pilihan "Tampilan" di panel Akun disembunyikan, supaya siswa tidak
 /// melihat layar yang belum dipindahkan (belang terang-gelap).
 /// Ubah ke true setelah semua layar memakai `context.warna`.
-const temaGelapSiap = false;
+const temaGelapSiap = true;
 
 /// Untuk mengecek layar saat pengerjaan dark mode:
 /// `flutter run --dart-define=KUISIN_TEMA=gelap` (atau `terang`).
