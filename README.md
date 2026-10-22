@@ -66,7 +66,7 @@ Email reset berisi **kode** (diketik di layar *Masukkan Kode*, bisa dari perangk
 | Reset Password | `reset_password.html` | `{{ .Token }} adalah kode verifikasi Kuisin-mu` |
 | Confirm signup | `confirmation.html` | `Aktifkan akun Kuisin-mu` |
 
-Folder [`situs-konfirmasi/`](situs-konfirmasi/) di-deploy otomatis ke Vercel (`https://kuisin-konfirmasi-email.vercel.app`, Root Directory = `situs-konfirmasi`) setiap kali `main` di-push. Halaman utamanya dipakai sebagai **Site URL** Supabase (konfirmasi email), dan `/salin/` dipakai tombol **Salin Kode** di email reset.
+Folder [`situs-konfirmasi/`](situs-konfirmasi/) di-deploy otomatis ke Vercel di domain `https://www.kuisinku.my.id` (Root Directory = `situs-konfirmasi`; DNS di IDCloudHost) setiap kali `main` di-push. Halaman utamanya dipakai sebagai **Site URL** Supabase (konfirmasi email), dan `/salin/` dipakai tombol **Salin Kode** di email reset.
 
 Pengaturan yang harus cocok dengan teks template (**Authentication → Sign In / Providers → Email**): **Email OTP length = 6**, **Email OTP expiration = 900** detik (15 menit). Email dikirim lewat SMTP sendiri (Gmail + App Password) di **Authentication → Emails → SMTP Settings**.
 
