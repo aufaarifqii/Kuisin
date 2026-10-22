@@ -107,7 +107,7 @@ Memindahkan satu layar: `python tool/pindah_warna.py <file.dart>` lalu `python t
 - [x] Tema dasar (tombol, kolom isian, dialog, menu bawah, snackbar)
 - [x] Masuk, Daftar, Masukkan Kode, Buat Kata Sandi Baru, panel Akun
 - [x] Splash, dashboard siswa, kelas, kode/konfirmasi kuis, pengerjaan kuis, hasil
-- [ ] Dashboard guru, kuis & soal, kelas, penilaian, analitik, rekap & prediksi
+- [x] Dashboard guru, kuis & soal (termasuk generator AI), kelas, penilaian, analitik, rekap & prediksi
 - [x] Widget bersama: `PuffyCard`, `ui_states`, `KuisinIconBox`, `KesulitanChip`, empty state, pratinjau gambar
 - [ ] Cek akhir di HP (terutama halaman hasil kuis), lalu `temaGelapSiap = true` dan pilihan Tampilan di panel Akun
 

@@ -16,6 +16,7 @@ import 'question_ui.dart';
 import 'question_providers.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/ui_states.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class AiQuestionGeneratorSheet extends ConsumerStatefulWidget {
   const AiQuestionGeneratorSheet({super.key, required this.quizId});
@@ -326,8 +327,6 @@ class _AiQuestionGeneratorSheetState
     }
   }
 
-  static const _gold = Color(0xFF4A3200);
-
   void _decide(bool keep) {
     if (_generatedQuestions == null || _deckPos >= _decisions.length) return;
     setState(() {
@@ -369,7 +368,7 @@ class _AiQuestionGeneratorSheetState
   Widget _errorBox() => Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: AppColors.errorContainer,
+          color: context.warna.galatLembut,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: AppColors.error.withAlpha(120), width: 2),
         ),
@@ -382,10 +381,10 @@ class _AiQuestionGeneratorSheetState
             Expanded(
               child: Text(
                 _errorMessage!,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.onErrorContainer,
+                  color: context.teksNada(AppColors.onErrorContainer),
                 ),
               ),
             ),
@@ -410,7 +409,7 @@ class _AiQuestionGeneratorSheetState
           subtitle: done
               ? 'Ringkasan hasil sortir'
               : 'Simpan yang bagus, buang yang kurang pas',
-          gradientTop: const Color(0xFFFFF3C4),
+          gradientTop: context.latarNada(const Color(0xFFFFF3C4)),
           trailing: Opacity(
             opacity: _history.isEmpty ? 0.4 : 1,
             child: RoundIconBtn(
@@ -442,7 +441,7 @@ class _AiQuestionGeneratorSheetState
                                         ? const Color(0xFFEF4444)
                                         : (i == _deckPos
                                             ? const Color(0xFFFFC107)
-                                            : const Color(0xFFF3E3D0)),
+                                            : context.latarNada(const Color(0xFFF3E3D0))),
                               ),
                             ),
                           ),
@@ -453,15 +452,15 @@ class _AiQuestionGeneratorSheetState
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('$dropped dibuang',
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFFB91C1C))),
+                                color: context.teksNada(const Color(0xFFB91C1C)))),
                         Text('$kept disimpan',
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF065F46))),
+                                color: context.teksNada(const Color(0xFF065F46)))),
                       ],
                     ),
                   ],
@@ -481,10 +480,10 @@ class _AiQuestionGeneratorSheetState
                         width: 60,
                         child: _actBtn(
                           icon: Icons.repeat_rounded,
-                          bg: Colors.white,
-                          border: kCreamBorder,
-                          shadow: kCreamShadow,
-                          fg: AppColors.onSurface,
+                          bg: context.warna.permukaan,
+                          border: context.warna.tepi,
+                          shadow: context.warna.bayanganKartu,
+                          fg: context.warna.teks,
                           onTap: _isSaving ? null : _resort,
                         ),
                       ),
@@ -507,10 +506,10 @@ class _AiQuestionGeneratorSheetState
                         child: _actBtn(
                           icon: Icons.close_rounded,
                           label: 'Buang',
-                          bg: const Color(0xFFFEE2E2),
-                          border: const Color(0xFFFCA5A5),
-                          shadow: const Color(0xFFF2B8B8),
-                          fg: const Color(0xFFB91C1C),
+                          bg: context.latarNada(const Color(0xFFFEE2E2)),
+                          border: context.tepiNada(const Color(0xFFFCA5A5)),
+                          shadow: context.tepiNada(const Color(0xFFF2B8B8)),
+                          fg: context.teksNada(const Color(0xFFB91C1C)),
                           onTap: () => _decide(false),
                         ),
                       ),
@@ -520,8 +519,8 @@ class _AiQuestionGeneratorSheetState
                           icon: Icons.check_rounded,
                           label: 'Simpan',
                           bg: AppColors.success,
-                          border: const Color(0xFF0B8A60),
-                          shadow: const Color(0xFF0B8A60),
+                          border: context.teksNada(const Color(0xFF0B8A60)),
+                          shadow: context.teksNada(const Color(0xFF0B8A60)),
                           fg: Colors.white,
                           onTap: () => _decide(true),
                         ),
@@ -540,9 +539,9 @@ class _AiQuestionGeneratorSheetState
         subtitle: _isGenerating
             ? 'AI sedang merancang soal'
             : 'Rancang soal otomatis dari materi',
-        gradientTop: const Color(0xFFFFF3C4),
-        trailing: const TagChip('AI',
-            bg: Color(0xFFFFF3CD), fg: _gold),
+        gradientTop: context.latarNada(const Color(0xFFFFF3C4)),
+        trailing: TagChip('AI',
+            bg: context.latarNada(const Color(0xFFFFF3CD)), fg: context.teksNada(const Color(0xFF4A3200))),
         body: _isGenerating ? _buildGeneratingView() : _buildInputForm(),
         bottom: _isGenerating
             ? null
@@ -561,24 +560,24 @@ class _AiQuestionGeneratorSheetState
         height: 56,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(26),
-          border: Border.all(color: const Color(0xFFE0A400), width: 2),
-          gradient: const LinearGradient(
+          border: Border.all(color: context.teksNada(const Color(0xFFE0A400)), width: 2),
+          gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFD84D), Color(0xFFFFC107)],
+            colors: [context.tepiNada(const Color(0xFFFFD84D)), Color(0xFFFFC107)],
           ),
-          boxShadow: const [
-            BoxShadow(color: Color(0xFFC98F00), offset: Offset(0, 5)),
+          boxShadow: [
+            BoxShadow(color: context.teksNada(const Color(0xFFC98F00)), offset: Offset(0, 5)),
           ],
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const AppIcon(Icons.auto_awesome_rounded, size: 20, color: _gold),
+            AppIcon(Icons.auto_awesome_rounded, size: 20, color: context.teksNada(const Color(0xFF4A3200))),
             const Gap(8),
             Text('Buat $_questionCount Soal',
-                style: const TextStyle(
-                    fontSize: 15, fontWeight: FontWeight.w800, color: _gold)),
+                style: TextStyle(
+                    fontSize: 15, fontWeight: FontWeight.w800, color: context.teksNada(const Color(0xFF4A3200)))),
           ],
         ),
       ),
@@ -635,11 +634,11 @@ class _AiQuestionGeneratorSheetState
           child: Container(
             padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.warna.permukaan,
               borderRadius: BorderRadius.circular(32),
-              border: Border.all(color: kCreamBorder, width: 2),
-              boxShadow: const [
-                BoxShadow(color: kCreamShadow, offset: Offset(0, 6)),
+              border: Border.all(color: context.warna.tepi, width: 2),
+              boxShadow: [
+                BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 6)),
               ],
             ),
             child: Column(
@@ -649,18 +648,18 @@ class _AiQuestionGeneratorSheetState
                   children: [
                     q.isMultipleChoice
                         ? const TagChip('Pilihan Ganda')
-                        : const TagChip('Esai',
-                            bg: Color(0xFFFFF3CD), fg: _gold),
+                        : TagChip('Esai',
+                            bg: context.latarNada(const Color(0xFFFFF3CD)), fg: context.teksNada(const Color(0xFF4A3200))),
                     const Gap(8),
                     TagChip('$pts poin',
-                        bg: const Color(0xFFD1FAE5),
-                        fg: const Color(0xFF065F46)),
+                        bg: context.latarNada(const Color(0xFFD1FAE5)),
+                        fg: context.teksNada(const Color(0xFF065F46))),
                     const Spacer(),
                     Text('${_deckPos + 1} / ${_generatedQuestions!.length}',
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.onSurfaceVariant)),
+                            color: context.warna.teksKedua)),
                   ],
                 ),
                 const Gap(14),
@@ -679,8 +678,8 @@ class _AiQuestionGeneratorSheetState
                           horizontal: 14, vertical: 12),
                       decoration: BoxDecoration(
                         color: ok
-                            ? const Color(0xFFD1FAE5)
-                            : const Color(0xFFFFF5EA),
+                            ? context.latarNada(const Color(0xFFD1FAE5))
+                            : context.warna.permukaanLembut,
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(
@@ -690,7 +689,7 @@ class _AiQuestionGeneratorSheetState
                             height: 28,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: ok ? AppColors.success : Colors.white,
+                              color: ok ? AppColors.success : context.warna.permukaan,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
@@ -700,7 +699,7 @@ class _AiQuestionGeneratorSheetState
                                   fontWeight: FontWeight.w900,
                                   color: ok
                                       ? Colors.white
-                                      : const Color(0xFFD95200)),
+                                      : context.warna.aksenTeks),
                             ),
                           ),
                           const Gap(12),
@@ -711,8 +710,8 @@ class _AiQuestionGeneratorSheetState
                                     fontWeight:
                                         ok ? FontWeight.w800 : FontWeight.w600,
                                     color: ok
-                                        ? const Color(0xFF065F46)
-                                        : AppColors.onSurface,
+                                        ? context.teksNada(const Color(0xFF065F46))
+                                        : context.warna.teks,
                                     height: 1.4)),
                           ),
                         ],
@@ -725,31 +724,31 @@ class _AiQuestionGeneratorSheetState
                     padding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFF8DC),
+                      color: context.latarNada(const Color(0xFFFFF8DC)),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Text(q.explanation!,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
-                            color: _gold,
+                            color: context.teksNada(const Color(0xFF4A3200)),
                             height: 1.4)),
                   ),
                 const Gap(8),
                 Row(
                   children: [
-                    const AppIcon(Icons.check_rounded,
-                        size: 16, color: AppColors.onSurfaceVariant),
+                    AppIcon(Icons.check_rounded,
+                        size: 16, color: context.warna.teksKedua),
                     const Gap(8),
                     Expanded(
                       child: Text(
                         q.isMultipleChoice
                             ? 'Kunci: ${q.correctOptionIndex != null && q.correctOptionIndex! < letters.length ? letters[q.correctOptionIndex!] : '-'}'
                             : 'Esai dinilai manual olehmu',
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.onSurfaceVariant),
+                            color: context.warna.teksKedua),
                       ),
                     ),
                   ],
@@ -783,10 +782,10 @@ class _AiQuestionGeneratorSheetState
                         style: TextStyle(
                             fontSize: 21, fontWeight: FontWeight.w900)),
                     Text('$kept soal masuk, $dropped dibuang.',
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.onSurfaceVariant)),
+                            color: context.warna.teksKedua)),
                   ],
                 ),
               ),
@@ -804,9 +803,9 @@ class _AiQuestionGeneratorSheetState
               padding:
                   const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.warna.permukaan,
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: const Color(0xFFA7EBCB), width: 2),
+                border: Border.all(color: context.tepiNada(const Color(0xFFA7EBCB)), width: 2),
               ),
               child: Row(
                 children: [
@@ -874,10 +873,10 @@ class _AiQuestionGeneratorSheetState
                       '${perkiraanDetik < 60 ? '$perkiraanDetik detik' : '${(perkiraanDetik / 60).ceil()} menit'}. '
                       'Jangan tutup halaman ini ya.'
                   : 'Biasanya butuh sekitar 10 detik. Jangan tutup halaman ini ya.',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: AppColors.onSurfaceVariant,
+                color: context.warna.teksKedua,
                 height: 1.5,
               ),
               textAlign: TextAlign.center,
@@ -894,7 +893,7 @@ class _AiQuestionGeneratorSheetState
                   value: bertahap
                       ? (_progresSelesai / target).clamp(0.04, 1.0)
                       : null,
-                  backgroundColor: const Color(0xFFF3E3D0),
+                  backgroundColor: context.latarNada(const Color(0xFFF3E3D0)),
                   color: AppColors.primary,
                 ),
               ),
@@ -914,10 +913,10 @@ class _AiQuestionGeneratorSheetState
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.warna.permukaan,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: kCreamBorder, width: 2),
-        boxShadow: const [BoxShadow(color: kCreamShadow, offset: Offset(0, 4))],
+        border: Border.all(color: context.warna.tepi, width: 2),
+        boxShadow: [BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 4))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -954,7 +953,7 @@ class _AiQuestionGeneratorSheetState
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide: BorderSide(
-                        color: valid ? kCreamBorder : AppColors.error,
+                        color: valid ? context.warna.tepi : AppColors.error,
                         width: 2,
                       ),
                     ),
@@ -1015,7 +1014,7 @@ class _AiQuestionGeneratorSheetState
               fontSize: 12,
               fontWeight: FontWeight.w600,
               height: 1.4,
-              color: valid ? AppColors.onSurfaceVariant : AppColors.error,
+              color: valid ? context.warna.teksKedua : AppColors.error,
             ),
           ),
         ],
@@ -1030,11 +1029,11 @@ class _AiQuestionGeneratorSheetState
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
           decoration: BoxDecoration(
-            color: const Color(0xFFFFF8DC),
+            color: context.latarNada(const Color(0xFFFFF8DC)),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFFBEBA8), width: 2),
-            boxShadow: const [
-              BoxShadow(color: Color(0xFFF2DA8C), offset: Offset(0, 3)),
+            border: Border.all(color: context.tepiNada(const Color(0xFFFBEBA8)), width: 2),
+            boxShadow: [
+              BoxShadow(color: context.tepiNada(const Color(0xFFF2DA8C)), offset: Offset(0, 3)),
             ],
           ),
           child: Column(
@@ -1046,12 +1045,12 @@ class _AiQuestionGeneratorSheetState
                   color: const Color(0xFFFFC107),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Center(child: AppIcon(icon, size: 20, color: _gold)),
+                child: Center(child: AppIcon(icon, size: 20, color: context.teksNada(const Color(0xFF4A3200)))),
               ),
               const Gap(6),
               Text(label,
-                  style: const TextStyle(
-                      fontSize: 12, fontWeight: FontWeight.w800, color: _gold)),
+                  style: TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.w800, color: context.teksNada(const Color(0xFF4A3200)))),
             ],
           ),
         ),
@@ -1074,7 +1073,7 @@ class _AiQuestionGeneratorSheetState
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFF8DC),
+                    color: context.latarNada(const Color(0xFFFFF8DC)),
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(18),
                       topRight: Radius.circular(18),
@@ -1082,23 +1081,23 @@ class _AiQuestionGeneratorSheetState
                       bottomLeft: Radius.circular(6),
                     ),
                     border:
-                        Border.all(color: const Color(0xFFFBEBA8), width: 2),
+                        Border.all(color: context.tepiNada(const Color(0xFFFBEBA8)), width: 2),
                   ),
-                  child: const Column(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('Siapkan bahan materinya',
                           style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w800,
-                              color: _gold)),
+                              color: context.teksNada(const Color(0xFF4A3200)))),
                       Text(
                           'Foto buku, PDF, atau tulis materinya. AI akan membaca lalu membuatkan soalnya.',
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               height: 1.45,
-                              color: _gold)),
+                              color: context.teksNada(const Color(0xFF4A3200)))),
                     ],
                   ),
                 ),
@@ -1118,10 +1117,10 @@ class _AiQuestionGeneratorSheetState
                 children: [
                   const FormLabel('Bahan materi'),
                   Text('${_attachedFiles.length} dari 10 lampiran',
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.onSurfaceVariant)),
+                          color: context.warna.teksKedua)),
                 ],
               ),
               const Gap(10),
@@ -1138,11 +1137,11 @@ class _AiQuestionGeneratorSheetState
                 ],
               ),
               const Gap(8),
-              const Text('Mendukung JPG, PNG, PDF, TXT. Maks. 10 MB per file.',
+              Text('Mendukung JPG, PNG, PDF, TXT. Maks. 10 MB per file.',
                   style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.onSurfaceVariant)),
+                      color: context.warna.teksKedua)),
               ...List.generate(_attachedFiles.length, (i) {
                 return Padding(
                   padding: const EdgeInsets.only(top: 8),
@@ -1163,10 +1162,10 @@ class _AiQuestionGeneratorSheetState
                     child: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFF5EA),
+                        color: context.warna.permukaanLembut,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
-                            color: const Color(0xFFFFE0C2), width: 2),
+                            color: context.latarNada(const Color(0xFFFFE0C2)), width: 2),
                       ),
                       child: Row(
                         children: [
@@ -1174,7 +1173,7 @@ class _AiQuestionGeneratorSheetState
                             width: 44,
                             height: 44,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFFEBDC),
+                              color: context.warna.aksenLembut,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Center(
@@ -1183,7 +1182,7 @@ class _AiQuestionGeneratorSheetState
                                     ? Icons.image_outlined
                                     : Icons.description_outlined,
                                 size: 22,
-                                color: const Color(0xFFD95200),
+                                color: context.warna.aksenTeks,
                               ),
                             ),
                           ),
@@ -1198,18 +1197,18 @@ class _AiQuestionGeneratorSheetState
                                     style: const TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w800)),
-                                const Text('Siap dibaca AI',
+                                Text('Siap dibaca AI',
                                     style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
-                                        color: AppColors.onSurfaceVariant)),
+                                        color: context.warna.teksKedua)),
                               ],
                             ),
                           ),
                           IconButton(
                             tooltip: 'Hapus lampiran',
-                            icon: const AppIcon(Icons.close_rounded,
-                                size: 20, color: Color(0xFFB91C1C)),
+                            icon: AppIcon(Icons.close_rounded,
+                                size: 20, color: context.teksNada(const Color(0xFFB91C1C))),
                             onPressed: () => setState(() {
                               _attachedFiles.removeAt(i);
                               _fileNames.removeAt(i);
@@ -1238,7 +1237,7 @@ class _AiQuestionGeneratorSheetState
                 hint:
                     'Contoh: Teks prosedur, fokus ke kata penghubung. Atau tulis "Buat soal dari file terlampir".',
                 maxLines: 3,
-                focus: const Color(0xFFE0A400),
+                focus: context.teksNada(const Color(0xFFE0A400)),
               ),
             ],
           ),

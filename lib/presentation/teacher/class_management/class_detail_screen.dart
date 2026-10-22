@@ -20,6 +20,7 @@ import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/icon_picker.dart';
 import '../../../core/constants/kuisin_icons.dart';
 import '../../shared/widgets/ui_states.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class _Tone {
   const _Tone(this.card, this.border, this.shadow, this.fg);
@@ -27,8 +28,19 @@ class _Tone {
   final Color border;
   final Color shadow;
   final Color fg;
+
+  /// Versi untuk mode yang aktif (sama persis di mode terang).
+  _Tone sesuai(BuildContext context) => _Tone(
+        context.latarNada(card),
+        context.tepiNada(border),
+        context.tepiNada(shadow),
+        fg == const Color(0xFFD95200)
+            ? context.warna.aksenTeks
+            : context.teksNada(fg),
+      );
 }
 
+// pindah_warna: lewati
 const _tones = [
   _Tone(Color(0xFFFFEBDC), Color(0xFFFFD2AE), Color(0xFFFFC79B),
       Color(0xFFD95200)),
@@ -39,6 +51,7 @@ const _tones = [
   _Tone(Color(0xFFFEE2E2), Color(0xFFFBC2C2), Color(0xFFF8A9A9),
       Color(0xFF991B1B)),
 ];
+// pindah_warna: selesai
 
 class ClassDetailScreen extends ConsumerWidget {
   const ClassDetailScreen({super.key, required this.classId});
@@ -64,7 +77,7 @@ class ClassDetailScreen extends ConsumerWidget {
         return DefaultTabController(
           length: 3,
           child: Scaffold(
-            backgroundColor: AppColors.background,
+            backgroundColor: context.warna.latar,
             floatingActionButton: Builder(
               builder: (ctx) {
                 final tc = DefaultTabController.of(ctx);
@@ -112,13 +125,13 @@ class ClassDetailScreen extends ConsumerWidget {
                   child: Container(
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: context.warna.permukaan,
                       borderRadius: BorderRadius.circular(999),
                       border: Border.all(
-                          color: const Color(0xFFF6E3CC), width: 2),
-                      boxShadow: const [
+                          color: context.warna.tepi, width: 2),
+                      boxShadow: [
                         BoxShadow(
-                            color: Color(0xFFF3DEC4), offset: Offset(0, 4)),
+                            color: context.warna.bayanganKartu, offset: Offset(0, 4)),
                       ],
                     ),
                     child: TabBar(
@@ -133,7 +146,7 @@ class ClassDetailScreen extends ConsumerWidget {
                         ],
                       ),
                       labelColor: Colors.white,
-                      unselectedLabelColor: AppColors.onSurfaceVariant,
+                      unselectedLabelColor: context.warna.teksKedua,
                       labelStyle: const TextStyle(
                           fontSize: 12, fontWeight: FontWeight.w800),
                       unselectedLabelStyle: const TextStyle(
@@ -191,12 +204,12 @@ class ClassDetailScreen extends ConsumerWidget {
           ),
         );
       },
-      loading: () => const Scaffold(
-        backgroundColor: AppColors.background,
+      loading: () => Scaffold(
+        backgroundColor: context.warna.latar,
         body: Center(child: KikoView(mood: KikoMood.pikir, size: 104)),
       ),
       error: (err, _) => Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.warna.latar,
         appBar: AppBar(),
         body: Center(
           child: Padding(
@@ -360,26 +373,26 @@ class _DetailHero extends StatelessWidget {
                         child: Container(
                           height: 44,
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: context.warna.permukaan,
                             borderRadius: BorderRadius.circular(16),
-                            boxShadow: const [
+                            boxShadow: [
                               BoxShadow(
-                                  color: Color(0xFFFFC79B),
+                                  color: context.tepiNada(const Color(0xFFFFC79B)),
                                   offset: Offset(0, 4)),
                             ],
                           ),
-                          child: const Row(
+                          child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               AppIcon(Icons.share_rounded,
-                                  size: 18, color: Color(0xFFD95200)),
+                                  size: 18, color: context.warna.aksenTeks),
                               Gap(6),
                               Text(
                                 'Salin & Bagikan',
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFFD95200),
+                                  color: context.warna.aksenTeks,
                                 ),
                               ),
                             ],
@@ -401,14 +414,14 @@ class _DetailHero extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 5),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.warna.permukaan,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Text('Guru Mapel',
+                      child: Text('Guru Mapel',
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFFD95200))),
+                              color: context.warna.aksenTeks)),
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(
@@ -469,11 +482,11 @@ class _MapelCodeRow extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
       child: Row(
         children: [
-          const Text('Kode kelas',
+          Text('Kode kelas',
               style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.onSurfaceVariant)),
+                  color: context.warna.teksKedua)),
           const Gap(10),
           Expanded(
             child: Text(code,
@@ -553,9 +566,9 @@ class _Empty extends StatelessWidget {
             Text(
               subtitle,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
-                color: AppColors.onSurfaceVariant,
+                color: context.warna.teksKedua,
                 height: 1.4,
               ),
             ),
@@ -588,16 +601,16 @@ class _KickButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: const Color(0xFFFEE2E2),
+          color: context.latarNada(const Color(0xFFFEE2E2)),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFFFBC2C2), width: 2),
+          border: Border.all(color: context.tepiNada(const Color(0xFFFBC2C2)), width: 2),
         ),
-        child: const Text(
+        child: Text(
           'Keluarkan',
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF991B1B),
+            color: context.teksNada(const Color(0xFF991B1B)),
           ),
         ),
       ),
@@ -688,16 +701,16 @@ class _TeacherRow extends StatelessWidget {
                         style: const TextStyle(
                             fontSize: 14, fontWeight: FontWeight.w800)),
                     if (isMe)
-                      _chip('Anda', const Color(0xFFFFEBDC),
-                          const Color(0xFF4A1C00)),
+                      _chip('Anda', context.warna.aksenLembut,
+                          context.teksNada(const Color(0xFF4A1C00))),
                   ],
                 ),
                 const Gap(4),
                 _chip(role, roleBg, roleFg),
                 const Gap(2),
                 Text(perm,
-                    style: const TextStyle(
-                        fontSize: 12, color: AppColors.onSurfaceVariant)),
+                    style: TextStyle(
+                        fontSize: 12, color: context.warna.teksKedua)),
                 if (permToggle != null)
                   Row(
                     children: [
@@ -770,7 +783,7 @@ class _SubjectsTab extends ConsumerWidget {
           itemBuilder: (ctx, i) {
             final subject = visibleSubjects[i];
             final isOwner = subject.teacherId == currentUserId;
-            final tone = _tones[i % 3];
+            final tone = _tones[i % 3].sesuai(context);
 
             return PuffyCard(
               color: tone.card,
@@ -805,9 +818,9 @@ class _SubjectsTab extends ConsumerWidget {
                         ),
                         Text(
                           'Pengampu: ${subject.teacherName ?? (isOwner ? 'Anda' : 'Guru Mapel')}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
-                            color: AppColors.onSurfaceVariant,
+                            color: context.warna.teksKedua,
                           ),
                         ),
                       ],
@@ -910,7 +923,7 @@ class _SubjectIconButton extends StatelessWidget {
     final box = KuisinIconBox(
       iconKey: iconKey,
       size: 46,
-      bg: Colors.white,
+      bg: context.warna.permukaan,
       fg: color,
     );
     if (onTap == null) return box;
@@ -931,7 +944,7 @@ class _SubjectIconButton extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColors.primary,
                   shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 2),
+                  border: Border.all(color: context.warna.permukaan, width: 2),
                 ),
                 child: const Center(
                   child: AppIcon(Icons.edit_outlined,
@@ -968,9 +981,9 @@ class _StudentsTab extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
         children: [
           PuffyCard(
-            color: const Color(0xFFFFF3CD),
-            borderColor: const Color(0xFFFFE08A),
-            shadowColor: const Color(0xFFFFD35A),
+            color: context.latarNada(const Color(0xFFFFF3CD)),
+            borderColor: context.tepiNada(const Color(0xFFFFE08A)),
+            shadowColor: context.tepiNada(const Color(0xFFFFD35A)),
             radius: 26,
             padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
             child: Column(
@@ -978,16 +991,16 @@ class _StudentsTab extends ConsumerWidget {
                 Container(
                   width: 60,
                   height: 60,
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
+                  decoration: BoxDecoration(
+                    color: context.warna.permukaan,
                     shape: BoxShape.circle,
                     boxShadow: [
-                      BoxShadow(color: Color(0xFFFFD35A), offset: Offset(0, 3)),
+                      BoxShadow(color: context.tepiNada(const Color(0xFFFFD35A)), offset: Offset(0, 3)),
                     ],
                   ),
-                  child: const Center(
+                  child: Center(
                     child: AppIcon(Icons.lock_outline_rounded,
-                        size: 26, color: Color(0xFFB45309)),
+                        size: 26, color: context.teksNada(const Color(0xFFB45309))),
                   ),
                 ),
                 const Gap(8),
@@ -996,14 +1009,14 @@ class _StudentsTab extends ConsumerWidget {
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
                 ),
                 const Gap(4),
-                const Text(
+                Text(
                   'Wali Kelas belum memberimu izin untuk melihat dan mengelola daftar siswa. Kamu tetap bisa mengelola mata pelajaranmu.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     height: 1.5,
-                    color: Color(0xFF4A3200),
+                    color: context.teksNada(const Color(0xFF4A3200)),
                   ),
                 ),
               ],
@@ -1040,7 +1053,7 @@ class _StudentsTab extends ConsumerWidget {
                     text: student.fullName.isNotEmpty
                         ? student.fullName[0].toUpperCase()
                         : 'S',
-                    tone: _tones[i % 4],
+                    tone: _tones[i % 4].sesuai(context),
                   ),
                   const Gap(12),
                   Expanded(
@@ -1058,9 +1071,9 @@ class _StudentsTab extends ConsumerWidget {
                         ),
                         Text(
                           'Level ${student.xp ~/ 100 + 1} • ${student.xp} XP',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
-                            color: AppColors.onSurfaceVariant,
+                            color: context.warna.teksKedua,
                           ),
                         ),
                       ],
@@ -1134,24 +1147,24 @@ class _TeachersTab extends ConsumerWidget {
               initial: (classRoom.teacherName ?? 'W').isNotEmpty
                   ? (classRoom.teacherName ?? 'W')[0].toUpperCase()
                   : 'W',
-              tone: _tones[0],
+              tone: _tones[0].sesuai(context),
               name: classRoom.teacherName ?? 'Wali Kelas',
               isMe: classRoom.teacherId == currentUserId,
               role: 'Wali Kelas',
-              roleBg: const Color(0xFFFFF3CD),
-              roleFg: const Color(0xFF4A3200),
+              roleBg: context.latarNada(const Color(0xFFFFF3CD)),
+              roleFg: context.teksNada(const Color(0xFF4A3200)),
               perm: 'Pemilik kelas · akses penuh',
             ),
             const Gap(10),
             if (teachers.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 24),
                 child: Center(
                   child: Text(
                     'Belum ada Guru Mapel lain yang bergabung ke kelas ini.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: AppColors.onSurfaceVariant,
+                      color: context.warna.teksKedua,
                       fontSize: 13,
                     ),
                   ),
@@ -1160,7 +1173,7 @@ class _TeachersTab extends ConsumerWidget {
             else
               ...teachers.asMap().entries.map((entry) {
                 final teacher = entry.value;
-                final tone = _tones[(entry.key + 1) % 4];
+                final tone = _tones[(entry.key + 1) % 4].sesuai(context);
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: _TeacherRow(
@@ -1172,8 +1185,8 @@ class _TeachersTab extends ConsumerWidget {
                     name: teacher.teacherName ?? 'Guru Mapel',
                     isMe: teacher.teacherId == currentUserId,
                     role: 'Guru Mapel',
-                    roleBg: const Color(0xFFFFEBDC),
-                    roleFg: const Color(0xFF4A1C00),
+                    roleBg: context.warna.aksenLembut,
+                    roleFg: context.teksNada(const Color(0xFF4A1C00)),
                     perm: teacher.canManageStudents
                         ? 'Boleh mengelola siswa'
                         : 'Hanya melihat mapel sendiri',
@@ -1225,12 +1238,12 @@ class _TeachersTab extends ConsumerWidget {
                 );
               }),
             if (!isWaliKelas)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.fromLTRB(6, 4, 6, 0),
                 child: Row(
                   children: [
                     AppIcon(Icons.lock_outline_rounded,
-                        size: 16, color: AppColors.onSurfaceVariant),
+                        size: 16, color: context.warna.teksKedua),
                     Gap(8),
                     Expanded(
                       child: Text(
@@ -1238,7 +1251,7 @@ class _TeachersTab extends ConsumerWidget {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.onSurfaceVariant,
+                          color: context.warna.teksKedua,
                         ),
                       ),
                     ),
@@ -1271,7 +1284,7 @@ void _showCreateSubjectDialog(BuildContext context, WidgetRef ref, String classI
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: AppColors.primaryContainer,
+                color: context.warna.aksenLembut,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: const AppIcon(Icons.book_rounded, color: AppColors.primary),
@@ -1315,7 +1328,7 @@ void _showCreateSubjectDialog(BuildContext context, WidgetRef ref, String classI
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: AppColors.errorContainer,
+                      color: context.warna.galatLembut,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(

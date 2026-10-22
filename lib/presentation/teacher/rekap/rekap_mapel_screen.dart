@@ -16,8 +16,8 @@ import 'rekap_excel_sheet.dart';
 import 'rekap_format.dart';
 import 'rekap_providers.dart';
 import 'rekap_table.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
-const _cream = Color(0xFFF6E3CC);
 
 /// Sisi guru mapel: hitung rekap nilai satu mapel lalu kirim ke wali kelas.
 ///
@@ -199,7 +199,7 @@ class _BelumAdaMapel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Padding(
         padding: EdgeInsets.all(32),
         child: Column(
@@ -219,7 +219,7 @@ class _BelumAdaMapel extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 height: 1.4,
-                color: AppColors.onSurfaceVariant,
+                color: context.warna.teksKedua,
               ),
             ),
           ],
@@ -245,13 +245,13 @@ class _PilihMapel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'MATA PELAJARAN',
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w800,
             letterSpacing: .6,
-            color: AppColors.onSurfaceVariant,
+            color: context.warna.teksKedua,
           ),
         ),
         const Gap(10),
@@ -267,17 +267,17 @@ class _PilihMapel extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
                 decoration: BoxDecoration(
-                  color: on ? AppColors.primaryContainer : AppColors.surface,
+                  color: on ? context.warna.aksenLembut : context.warna.permukaan,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: on ? AppColors.primary : _cream,
+                    color: on ? AppColors.primary : context.warna.tepi,
                     width: on ? 3 : 2,
                   ),
                   boxShadow: [
                     BoxShadow(
                       color: on
-                          ? const Color(0xFFFFC79B)
-                          : const Color(0xFFF3DEC4),
+                          ? context.tepiNada(const Color(0xFFFFC79B))
+                          : context.warna.bayanganKartu,
                       offset: const Offset(0, 3),
                     ),
                   ],
@@ -288,7 +288,7 @@ class _PilihMapel extends StatelessWidget {
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
                     color:
-                        on ? AppColors.onPrimaryContainer : AppColors.onSurface,
+                        on ? context.teksNada(AppColors.onPrimaryContainer) : context.warna.teks,
                   ),
                 ),
               ),
@@ -327,12 +327,12 @@ class _TombolAksi extends StatelessWidget {
           children: [
             Expanded(
               child: terkunci
-                  ? const Button3D(
+                  ? Button3D(
                       label: 'Terkunci',
                       icon: Icons.lock_rounded,
-                      color: AppColors.surface,
-                      textColor: AppColors.onSurfaceVariant,
-                      shadowColor: Color(0xFFF3DEC4),
+                      color: context.warna.permukaan,
+                      textColor: context.warna.teksKedua,
+                      shadowColor: context.warna.bayanganKartu,
                       onPressed: null,
                     )
                   : Button3D(
@@ -350,7 +350,7 @@ class _TombolAksi extends StatelessWidget {
                   label: 'Kirim',
                   icon: Icons.send_rounded,
                   color: AppColors.success,
-                  shadowColor: const Color(0xFF0B8A5F),
+                  shadowColor: context.teksNada(const Color(0xFF0B8A5F)),
                   onPressed: sibuk ? null : onKirim,
                 ),
               ),
@@ -359,10 +359,10 @@ class _TombolAksi extends StatelessWidget {
         ),
         if (terkunci) ...[
           const Gap(8),
-          const Text(
+          Text(
             'Rekap terkunci. Hubungi wali kelas bila ada nilai yang keliru.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
+            style: TextStyle(fontSize: 12, color: context.warna.teksKedua),
           ),
         ],
       ],
@@ -380,10 +380,10 @@ class _BadgeStatus extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
-        color: terkirim ? const Color(0xFFD1FAE5) : const Color(0xFFFFF3CD),
+        color: terkirim ? context.latarNada(const Color(0xFFD1FAE5)) : context.latarNada(const Color(0xFFFFF3CD)),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: terkirim ? const Color(0xFFA7F0CC) : const Color(0xFFFFE08A),
+          color: terkirim ? context.tepiNada(const Color(0xFFA7F0CC)) : context.tepiNada(const Color(0xFFFFE08A)),
           width: 2,
         ),
       ),
@@ -393,7 +393,7 @@ class _BadgeStatus extends StatelessWidget {
           AppIcon(
             terkirim ? Icons.lock_rounded : Icons.edit_note_rounded,
             size: 18,
-            color: terkirim ? const Color(0xFF065F46) : const Color(0xFFB45309),
+            color: terkirim ? context.teksNada(const Color(0xFF065F46)) : context.teksNada(const Color(0xFFB45309)),
           ),
           const Gap(8),
           Text(
@@ -402,7 +402,7 @@ class _BadgeStatus extends StatelessWidget {
               fontSize: 13,
               fontWeight: FontWeight.w800,
               color:
-                  terkirim ? const Color(0xFF065F46) : const Color(0xFFB45309),
+                  terkirim ? context.teksNada(const Color(0xFF065F46)) : context.teksNada(const Color(0xFFB45309)),
             ),
           ),
         ],
@@ -428,9 +428,9 @@ class _PeringatanQuiz extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFF3CD),
+          color: context.latarNada(const Color(0xFFFFF3CD)),
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0xFFFFE08A), width: 2),
+          border: Border.all(color: context.tepiNada(const Color(0xFFFFE08A)), width: 2),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -442,12 +442,12 @@ class _PeringatanQuiz extends StatelessWidget {
                 style: const TextStyle(fontSize: 12.5, height: 1.45),
               ),
               const Gap(4),
-              const Text(
+              Text(
                 'Buka Edit Kuis lalu pilih Ulangan Harian / Latihan / UTS / UAS.',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.onSurfaceVariant,
+                  color: context.warna.teksKedua,
                 ),
               ),
             ],
@@ -565,10 +565,10 @@ class _TabelRekapMapel extends StatelessWidget {
               ? 'Ketuk baris siswa untuk mengisi jenis kelamin.'
               : 'Ketuk baris siswa untuk mengisi jenis kelamin. Geser tabel '
                   'ke kanan untuk melihat kolom Jumlah dan Rata-rata.',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 11.5,
             height: 1.4,
-            color: AppColors.onSurfaceVariant,
+            color: context.warna.teksKedua,
           ),
         ),
       ],
@@ -612,7 +612,7 @@ class _TanpaKolom extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const PuffyCard(
+    return PuffyCard(
       child: Column(
         children: [
           KikoView(mood: KikoMood.sedih, size: 84),
@@ -629,7 +629,7 @@ class _TanpaKolom extends StatelessWidget {
             style: TextStyle(
               fontSize: 12.5,
               height: 1.4,
-              color: AppColors.onSurfaceVariant,
+              color: context.warna.teksKedua,
             ),
           ),
         ],

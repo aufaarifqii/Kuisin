@@ -14,10 +14,9 @@ import '../class_management/class_providers.dart';
 import 'prediksi_providers.dart';
 import 'rekap_format.dart';
 import 'rekap_table.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
-const _cream = Color(0xFFF6E3CC);
 const _merah = Color(0xFFDC2626);
-const _hijau = Color(0xFF059669);
 
 const _bulan = [
   'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
@@ -49,9 +48,9 @@ class _Catatan extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF3CD),
+        color: context.latarNada(const Color(0xFFFFF3CD)),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFFFE08A), width: 2),
+        border: Border.all(color: context.tepiNada(const Color(0xFFFFE08A)), width: 2),
       ),
       child: Text(teks, style: const TextStyle(fontSize: 12, height: 1.45)),
     );
@@ -186,21 +185,21 @@ class _Judul extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 10),
       child: Text(
         teks.toUpperCase(),
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w800,
           letterSpacing: .6,
-          color: AppColors.onSurfaceVariant,
+          color: context.warna.teksKedua,
         ),
       ),
     );
   }
 }
 
-const _teksKecil = TextStyle(
+TextStyle _teksKecil(BuildContext context) => TextStyle(
   fontSize: 12,
   height: 1.45,
-  color: AppColors.onSurfaceVariant,
+  color: context.warna.teksKedua,
 );
 
 // ── Bagian sederhana ────────────────────────────────────────────
@@ -210,7 +209,7 @@ class _Pengantar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const PuffyCard(
+    return PuffyCard(
       padding: EdgeInsets.all(16),
       child: Row(
         children: [
@@ -228,7 +227,7 @@ class _Pengantar extends StatelessWidget {
                 Text(
                   'Kuisin memperkirakan nilai UTS/UAS siswa dari nilai '
                   'harian mereka, lalu menandai siapa yang mungkin belum tuntas.',
-                  style: _teksKecil,
+                  style: _teksKecil(context),
                 ),
               ],
             ),
@@ -287,9 +286,9 @@ class _Mulai extends StatelessWidget {
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900),
           ),
           const Gap(4),
-          const Text(
+          Text(
             'Isi KKM mapel Anda, lalu tekan Mulai.',
-            style: _teksKecil,
+            style: _teksKecil(context),
           ),
           const Gap(14),
           Row(
@@ -326,12 +325,12 @@ class _BagianSiswa extends ConsumerWidget {
     return mapelAsync.when(
       data: (mapel) {
         if (mapel.isEmpty) {
-          return const PuffyCard(
+          return PuffyCard(
             padding: EdgeInsets.all(16),
             child: Text(
               'Anda belum mengampu mata pelajaran, jadi belum ada siswa '
               'yang bisa ditebak.',
-              style: _teksKecil,
+              style: _teksKecil(context),
             ),
           );
         }
@@ -385,15 +384,15 @@ class _PilihMapel extends StatelessWidget {
 }
 
 /// Warna latar, garis, dan teks untuk tiap status.
-(Color, Color, Color) _warnaStatus(StatusRisiko s) => switch (s) {
+(Color, Color, Color) _warnaStatus(BuildContext context, StatusRisiko s) => switch (s) {
       StatusRisiko.perluDibantu =>
-        (const Color(0xFFFDECEC), const Color(0xFFF8C4C4), const Color(0xFF991B1B)),
+        (context.latarNada(const Color(0xFFFDECEC)), context.tepiNada(const Color(0xFFF8C4C4)), context.teksNada(const Color(0xFF991B1B))),
       StatusRisiko.perhatikan =>
-        (const Color(0xFFFFF3CD), const Color(0xFFFFE08A), const Color(0xFF92400E)),
+        (context.latarNada(const Color(0xFFFFF3CD)), context.tepiNada(const Color(0xFFFFE08A)), context.teksNada(const Color(0xFF92400E))),
       StatusRisiko.aman =>
-        (const Color(0xFFE7F8EF), const Color(0xFFA7F0CC), const Color(0xFF065F46)),
+        (context.latarNada(const Color(0xFFE7F8EF)), context.tepiNada(const Color(0xFFA7F0CC)), context.teksNada(const Color(0xFF065F46))),
       StatusRisiko.belumAdaData =>
-        (const Color(0xFFF4F1EE), const Color(0xFFE7E0D8), AppColors.onSurfaceVariant),
+        (context.latarNada(const Color(0xFFF4F1EE)), context.tepiNada(const Color(0xFFE7E0D8)), context.warna.teksKedua),
     };
 
 class _DaftarSiswa extends ConsumerWidget {
@@ -414,9 +413,9 @@ class _DaftarSiswa extends ConsumerWidget {
       data: (h) {
         if (h.alasan != null) return _BelumBisaMenebak(alasan: h.alasan!);
         if (h.siswa.isEmpty) {
-          return const PuffyCard(
+          return PuffyCard(
             padding: EdgeInsets.all(16),
-            child: Text('Belum ada siswa di kelas mapel ini.', style: _teksKecil),
+            child: Text('Belum ada siswa di kelas mapel ini.', style: _teksKecil(context)),
           );
         }
 
@@ -445,7 +444,7 @@ class _DaftarSiswa extends ConsumerWidget {
               '${_koma(h.kkm, 0)}.\n'
               'Perhatikan: ada kemungkinan di bawah KKM.\n'
               'Ini hanya perkiraan untuk membantu Anda, bukan penilaian akhir.',
-              style: _teksKecil,
+              style: _teksKecil(context),
             ),
           ],
         );
@@ -476,7 +475,7 @@ class _BelumBisaMenebak extends StatelessWidget {
             'Kuisin hanya belajar dari nilai siswa Anda sendiri. $alasan\n'
             'Setelah UTS/UAS dinilai, tekan "Perbarui tebakan".',
             textAlign: TextAlign.center,
-            style: _teksKecil,
+            style: _teksKecil(context),
           ),
         ],
       ),
@@ -489,7 +488,7 @@ class _BelumAdaNilai extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const PuffyCard(
+    return PuffyCard(
       padding: EdgeInsets.all(18),
       child: Column(
         children: [
@@ -505,7 +504,7 @@ class _BelumAdaNilai extends StatelessWidget {
             'Buat kuis berjenis Ulangan Harian atau Latihan, lalu tunggu '
             'siswa mengerjakannya.',
             textAlign: TextAlign.center,
-            style: _teksKecil,
+            style: _teksKecil(context),
           ),
         ],
       ),
@@ -520,7 +519,7 @@ class _RingkasanStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget kotak(StatusRisiko s) {
-      final (latar, garis, teks) = _warnaStatus(s);
+      final (latar, garis, teks) = _warnaStatus(context, s);
       return Expanded(
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
@@ -565,7 +564,7 @@ class _RingkasanStatus extends StatelessWidget {
           const Gap(8),
           Text(
             '$belum siswa belum punya nilai harian.',
-            style: _teksKecil,
+            style: _teksKecil(context),
           ),
         ],
       ],
@@ -581,7 +580,7 @@ class _KartuSiswa extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final status = siswa.status(kkm);
-    final (latar, garis, teks) = _warnaStatus(status);
+    final (latar, garis, teks) = _warnaStatus(context, status);
     final alasan = status == StatusRisiko.perluDibantu ||
             status == StatusRisiko.perhatikan
         ? siswa.alasan(kkm)
@@ -591,13 +590,13 @@ class _KartuSiswa extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: const TextStyle(fontSize: 11, color: AppColors.onSurfaceVariant)),
+              Text(label, style: TextStyle(fontSize: 11, color: context.warna.teksKedua)),
               Text(
                 nilai == null ? '–' : nilai.round().toString(),
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w900,
-                  color: sorot && nilai != null && nilai < kkm ? _merah : AppColors.onSurface,
+                  color: sorot && nilai != null && nilai < kkm ? _merah : context.warna.teks,
                 ),
               ),
             ],
@@ -607,7 +606,7 @@ class _KartuSiswa extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.warna.permukaan,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: garis, width: 2),
       ),
@@ -649,9 +648,9 @@ class _KartuSiswa extends StatelessWidget {
               ],
             )
           else
-            const Text(
+            Text(
               'Belum punya nilai harian.',
-              style: _teksKecil,
+              style: _teksKecil(context),
             ),
           if (alasan.isNotEmpty) ...[
             const Gap(10),
@@ -700,7 +699,7 @@ class _SeberapaTepat extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AppIcon(ikon, size: 18, color: AppColors.primaryDark),
+              AppIcon(ikon, size: 18, color: context.warna.aksenTeks),
               const Gap(10),
               Expanded(
                 child: Text(teks, style: const TextStyle(fontSize: 13, height: 1.4)),
@@ -781,17 +780,17 @@ class _Perbarui extends StatelessWidget {
           Text(
             'Tekan setelah ada nilai baru atau KKM diubah.\n'
             'Terakhir diperbarui: ${_tanggal(dilatihPada)}',
-            style: _teksKecil,
+            style: _teksKecil(context),
           ),
           if (catatan != null) ...[
             const Gap(6),
             Text(
               catatan!,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 height: 1.45,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF92400E),
+                color: context.teksNada(const Color(0xFF92400E)),
               ),
             ),
           ],
@@ -830,10 +829,10 @@ class _DetailTeknis extends StatelessWidget {
             'Detail teknis (untuk laporan)',
             style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900),
           ),
-          subtitle: const Text(
+          subtitle: Text(
             'Empat algoritma ML: kegunaan masing-masing, data latih, dan '
             'hasil evaluasinya.',
-            style: TextStyle(fontSize: 11.5, color: AppColors.onSurfaceVariant),
+            style: TextStyle(fontSize: 11.5, color: context.warna.teksKedua),
           ),
           expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -859,11 +858,11 @@ class _KartuLatih extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const _Judul('Data latih'),
-        const Text(
+        Text(
           'Hanya data siswa sungguhan dari mapel dan kuis yang Anda ampu. '
           'Model yang datanya belum cukup dilewati dan diberi keterangan '
           'apa yang masih kurang.',
-          style: _teksKecil,
+          style: _teksKecil(context),
         ),
         const Gap(12),
         Button3D(
@@ -893,10 +892,10 @@ class _Chip extends StatelessWidget {
         duration: const Duration(milliseconds: 150),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
         decoration: BoxDecoration(
-          color: aktif ? AppColors.primaryContainer : AppColors.surface,
+          color: aktif ? context.warna.aksenLembut : context.warna.permukaan,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: aktif ? AppColors.primary : _cream,
+            color: aktif ? AppColors.primary : context.warna.tepi,
             width: aktif ? 2.5 : 2,
           ),
         ),
@@ -905,7 +904,7 @@ class _Chip extends StatelessWidget {
           style: TextStyle(
             fontSize: 12.5,
             fontWeight: FontWeight.w800,
-            color: aktif ? AppColors.onPrimaryContainer : AppColors.onSurface,
+            color: aktif ? context.teksNada(AppColors.onPrimaryContainer) : context.warna.teks,
           ),
         ),
       ),
@@ -941,9 +940,9 @@ class _BagianAlgoritma extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBF6),
+        color: context.latarNada(const Color(0xFFFFFBF6)),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _cream, width: 2),
+        border: Border.all(color: context.warna.tepi, width: 2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -979,12 +978,12 @@ class _BagianAlgoritma extends StatelessWidget {
           const Gap(8),
           Text(kegunaan, style: const TextStyle(fontSize: 12.5, height: 1.4)),
           const Gap(4),
-          Text('Muncul di: $dipakaiDi', style: _teksKecil),
+          Text('Muncul di: $dipakaiDi', style: _teksKecil(context)),
           if (data.terlatih) ...[
             Text(
               'Data nyata: ${data.jumlahData} · ${data.jumlahLatih} latih / '
               '${data.jumlahUji} uji',
-              style: _teksKecil,
+              style: _teksKecil(context),
             ),
             const Gap(12),
             ...children,
@@ -1014,25 +1013,25 @@ class _BarisMetrik extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 8),
               decoration: BoxDecoration(
-                color: AppColors.white,
+                color: context.warna.permukaan,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: _cream, width: 1.5),
+                border: Border.all(color: context.warna.tepi, width: 1.5),
               ),
               child: Column(
                 children: [
                   Text(
                     _persen(v),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w900,
-                      color: AppColors.primaryDark,
+                      color: context.warna.aksenTeks,
                     ),
                   ),
                   Text(
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 10.5, color: AppColors.onSurfaceVariant),
+                    style: TextStyle(fontSize: 10.5, color: context.warna.teksKedua),
                   ),
                 ],
               ),
@@ -1058,7 +1057,7 @@ class _Matriks extends StatelessWidget {
             margin: const EdgeInsets.all(3),
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
             decoration: BoxDecoration(
-              color: benar ? const Color(0xFFE7F8EF) : const Color(0xFFFDECEC),
+              color: benar ? context.latarNada(const Color(0xFFE7F8EF)) : context.latarNada(const Color(0xFFFDECEC)),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
@@ -1068,13 +1067,13 @@ class _Matriks extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w900,
-                    color: benar ? _hijau : _merah,
+                    color: benar ? context.teksNada(const Color(0xFF059669)) : _merah,
                   ),
                 ),
                 Text(
                   '$kode · $arti',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 10, color: AppColors.onSurfaceVariant),
+                  style: TextStyle(fontSize: 10, color: context.warna.teksKedua),
                 ),
               ],
             ),
@@ -1135,7 +1134,7 @@ class _Matriks3 extends StatelessWidget {
             for (var j = 0; j < 3 && j < matriks[i].length; j++)
               sel(
                 '${matriks[i][j]}',
-                warna: i == j ? const Color(0xFFE7F8EF) : const Color(0xFFFDF1EC),
+                warna: i == j ? context.latarNada(const Color(0xFFE7F8EF)) : context.latarNada(const Color(0xFFFDF1EC)),
               ),
           ]),
       ],
@@ -1154,18 +1153,18 @@ class _KartuRegresi extends StatelessWidget {
             children: [
               Text(
                 nilai,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w900,
-                  color: AppColors.primaryDark,
+                  color: context.warna.aksenTeks,
                 ),
               ),
               Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.onSurfaceVariant,
+                  color: context.warna.teksKedua,
                 ),
               ),
             ],
@@ -1187,7 +1186,7 @@ class _KartuRegresi extends StatelessWidget {
           'Model menjelaskan ${_persen(r.r2.clamp(0, 1))} variasi nilai '
           'ujian dari nilai harian.',
           textAlign: TextAlign.center,
-          style: _teksKecil,
+          style: _teksKecil(context),
         ),
       ],
     );
@@ -1227,7 +1226,7 @@ class _BobotFitur extends StatelessWidget {
           ),
           const Gap(8),
         ],
-        Text(catatan, style: _teksKecil),
+        Text(catatan, style: _teksKecil(context)),
       ],
     );
   }
@@ -1246,7 +1245,7 @@ class _BarisBobot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final warna = bobot > 0 ? _merah : _hijau;
+    final warna = bobot > 0 ? _merah : context.teksNada(const Color(0xFF059669));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1274,7 +1273,7 @@ class _BarisBobot extends StatelessWidget {
           child: LinearProgressIndicator(
             value: rasio,
             minHeight: 8,
-            backgroundColor: const Color(0xFFF6EDE3),
+            backgroundColor: context.latarNada(const Color(0xFFF6EDE3)),
             valueColor: AlwaysStoppedAnimation(warna),
           ),
         ),
@@ -1330,7 +1329,7 @@ class _IsiDetailTeknis extends ConsumerWidget {
           'Dilatih ${_tanggal(p.dilatihPada)} · KKM ${_koma(p.kkm, 0)} · '
           'seed ${p.seed}. Setiap algoritma dipakai untuk kegunaan yang '
           'berbeda, dilatih dan diuji dengan data 80% latih / 20% uji.',
-          style: _teksKecil,
+          style: _teksKecil(context),
         ),
         const Gap(14),
         _BagianAlgoritma(
@@ -1374,7 +1373,7 @@ class _IsiDetailTeknis extends ConsumerWidget {
             Text(
               'Pembanding: menebak "aman" untuk semua siswa sudah benar '
               '${_persen(p.akurasiTebakAman)} — model harus di atas angka ini.',
-              style: _teksKecil,
+              style: _teksKecil(context),
             ),
             const Gap(12),
             _BobotFitur(
@@ -1474,7 +1473,7 @@ class _TabelPrediksi extends ConsumerWidget {
       ),
       data: (h) {
         if (h.siswa.isEmpty) {
-          return const Text('Belum ada siswa di kelas mapel ini.', style: _teksKecil);
+          return Text('Belum ada siswa di kelas mapel ini.', style: _teksKecil(context));
         }
         final urut = h.urutRisiko;
         return RekapTable(

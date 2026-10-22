@@ -31,6 +31,9 @@ PETA = [
     (r'(?<!Nada\()AppColors\.((?:secondary|tertiary|warning)Container|status\w+Bg)\b',
      r'context.latarNada(AppColors.\1)'),
     (r'(?<!Nada\()AppColors\.(outline(?:Variant)?)\b', r'context.tepiNada(AppColors.\1)'),
+    # Teks status percobaan (statusGraded, statusExpired, ...), bukan latarnya.
+    (r'(?<!Nada\()AppColors\.(status(?:InProgress|Submitted|PendingGrading|Graded|Expired))\b(?!Bg)',
+     r'context.teksNada(AppColors.\1)'),
     # Krem tepi kartu, krem latar, krem lembut, cokelat teks yang ditulis langsung.
     (r'Color\(0xFFF6E3CC\)', 'context.warna.tepi'),
     (r'Color\(0xFFFFD2AE\)', 'context.warna.tepiAksen'),

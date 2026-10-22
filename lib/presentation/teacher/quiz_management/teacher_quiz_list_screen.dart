@@ -17,6 +17,7 @@ import 'quiz_providers.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/icon_picker.dart';
 import '../../../core/constants/kuisin_icons.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class TeacherQuizListScreen extends ConsumerStatefulWidget {
   const TeacherQuizListScreen({super.key});
@@ -38,7 +39,7 @@ class _TeacherQuizListScreenState extends ConsumerState<TeacherQuizListScreen> {
     const heroHeight = 188.0;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: Column(
         children: [
           // Hero
@@ -119,9 +120,9 @@ class _TeacherQuizListScreenState extends ConsumerState<TeacherQuizListScreen> {
                 Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(22),
-                    boxShadow: const [
+                    boxShadow: [
                       BoxShadow(
-                        color: Color(0xFFF3DEC4),
+                        color: context.warna.bayanganKartu,
                         offset: Offset(0, 4),
                       ),
                     ],
@@ -251,10 +252,10 @@ class _TeacherQuizListScreenState extends ConsumerState<TeacherQuizListScreen> {
           // Dock tombol
           Container(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-            decoration: const BoxDecoration(
-              color: AppColors.background,
+            decoration: BoxDecoration(
+              color: context.warna.latar,
               border: Border(
-                top: BorderSide(color: Color(0xFFF6E3CC), width: 2),
+                top: BorderSide(color: context.warna.tepi, width: 2),
               ),
             ),
             child: Button3D(
@@ -289,17 +290,17 @@ class _FilterPill extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: selected ? AppColors.primary : Colors.white,
+          color: selected ? AppColors.primary : context.warna.permukaan,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(
-            color: selected ? AppColors.primaryDark : const Color(0xFFF6E3CC),
+            color: selected ? context.warna.aksenTeks : context.warna.tepi,
             width: 2,
           ),
           boxShadow: [
             BoxShadow(
               color: selected
                   ? const Color(0xFFC24A00)
-                  : const Color(0xFFF3DEC4),
+                  : context.warna.bayanganKartu,
               offset: const Offset(0, 3),
             ),
           ],
@@ -309,7 +310,7 @@ class _FilterPill extends StatelessWidget {
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w800,
-            color: selected ? Colors.white : AppColors.onSurface,
+            color: selected ? Colors.white : context.warna.teks,
           ),
         ),
       ),
@@ -358,16 +359,16 @@ class _QuizCard extends ConsumerWidget {
                     const Gap(3),
                     Text(
                       '${quiz.attemptCount} pengerjaan',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.onSurfaceVariant,
+                        color: context.warna.teksKedua,
                       ),
                     ),
                   ],
                 ),
               ),
-              const AppIcon(Icons.more_horiz_rounded,
-                  color: AppColors.onSurfaceVariant),
+              AppIcon(Icons.more_horiz_rounded,
+                  color: context.warna.teksKedua),
             ],
           ),
           const Gap(18),
@@ -382,20 +383,20 @@ class _QuizCard extends ConsumerWidget {
               ),
               _chip(
                 '${quiz.questionCount} soal',
-                bg: AppColors.primaryContainer,
-                fg: AppColors.onPrimaryContainer,
+                bg: context.warna.aksenLembut,
+                fg: context.teksNada(AppColors.onPrimaryContainer),
               ),
               _chip(
                 quiz.hasTimeLimit
                     ? '${quiz.timeLimitMinutes} menit'
                     : 'Tanpa batas',
-                bg: AppColors.statusExpiredBg,
-                fg: AppColors.statusExpired,
+                bg: context.latarNada(AppColors.statusExpiredBg),
+                fg: context.teksNada(AppColors.statusExpired),
               ),
               _chip(
                 'Maks. ${quiz.maxAttempts}x',
-                bg: AppColors.statusExpiredBg,
-                fg: AppColors.statusExpired,
+                bg: context.latarNada(AppColors.statusExpiredBg),
+                fg: context.teksNada(AppColors.statusExpired),
               ),
             ],
           ),
@@ -404,18 +405,18 @@ class _QuizCard extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.fromLTRB(16, 6, 6, 6),
               decoration: BoxDecoration(
-                color: AppColors.background,
+                color: context.warna.latar,
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: const Color(0xFFF6E3CC), width: 2),
+                border: Border.all(color: context.warna.tepi, width: 2),
               ),
               child: Row(
                 children: [
-                  const Text(
+                  Text(
                     'Kode',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.onSurfaceVariant,
+                      color: context.warna.teksKedua,
                     ),
                   ),
                   const Gap(10),

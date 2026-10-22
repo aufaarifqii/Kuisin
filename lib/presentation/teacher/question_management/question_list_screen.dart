@@ -17,6 +17,7 @@ import 'ai_question_generator_sheet.dart';
 import 'question_form_sheet.dart';
 import 'question_providers.dart';
 import '../../shared/widgets/app_icon.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class QuestionListScreen extends ConsumerStatefulWidget {
   const QuestionListScreen({super.key, required this.quizId});
@@ -107,7 +108,7 @@ class _QuestionListScreenState extends ConsumerState<QuestionListScreen> {
     const heroHeight = 196.0;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: Column(
         children: [
           // Hero
@@ -241,10 +242,10 @@ class _QuestionListScreenState extends ConsumerState<QuestionListScreen> {
                         const Gap(8),
                         Text(
                           'PG $mcCount · Esai $essayCount',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.onSurfaceVariant,
+                            color: context.warna.teksKedua,
                           ),
                         ),
                         if (kesulitan.isNotEmpty) ...[
@@ -253,9 +254,9 @@ class _QuestionListScreenState extends ConsumerState<QuestionListScreen> {
                             'Label Mudah/Sedang/Sulit = tebakan AI'
                             '${admin ? ' (Naive Bayes)' : ''} '
                             'dari teks soal, sebelum dijawab siswa.',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
-                              color: AppColors.onSurfaceVariant,
+                              color: context.warna.teksKedua,
                             ),
                           ),
                         ],
@@ -303,10 +304,10 @@ class _QuestionListScreenState extends ConsumerState<QuestionListScreen> {
           // Dock aksi
           Container(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-            decoration: const BoxDecoration(
-              color: AppColors.background,
+            decoration: BoxDecoration(
+              color: context.warna.latar,
               border: Border(
-                top: BorderSide(color: Color(0xFFF6E3CC), width: 2),
+                top: BorderSide(color: context.warna.tepi, width: 2),
               ),
             ),
             child: SafeArea(
@@ -317,9 +318,9 @@ class _QuestionListScreenState extends ConsumerState<QuestionListScreen> {
                     child: Button3D(
                       label: 'Buat AI',
                       icon: Icons.auto_awesome_rounded,
-                      color: AppColors.white,
-                      shadowColor: const Color(0xFFF3DEC4),
-                      textColor: AppColors.onSurface,
+                      color: context.warna.permukaan,
+                      shadowColor: context.warna.bayanganKartu,
+                      textColor: context.warna.teks,
                       onPressed: _openAiGeneratorSheet,
                     ),
                   ),
@@ -382,17 +383,17 @@ class _NumberChip extends StatelessWidget {
         height: 44,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: selected ? AppColors.primary : Colors.white,
+          color: selected ? AppColors.primary : context.warna.permukaan,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected ? AppColors.primaryDark : const Color(0xFFF6E3CC),
+            color: selected ? context.warna.aksenTeks : context.warna.tepi,
             width: 2,
           ),
           boxShadow: [
             BoxShadow(
               color: selected
                   ? const Color(0xFFC24A00)
-                  : const Color(0xFFF3DEC4),
+                  : context.warna.bayanganKartu,
               offset: const Offset(0, 3),
             ),
           ],
@@ -402,7 +403,7 @@ class _NumberChip extends StatelessWidget {
           style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w800,
-            color: selected ? Colors.white : AppColors.onSurface,
+            color: selected ? Colors.white : context.warna.teks,
           ),
         ),
       ),
@@ -452,12 +453,12 @@ class _TimelineRow extends StatelessWidget {
                   height: 36,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: active ? AppColors.primary : AppColors.white,
+                    color: active ? AppColors.primary : context.warna.permukaan,
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: active
-                          ? AppColors.primaryDark
-                          : const Color(0xFFF6E3CC),
+                          ? context.warna.aksenTeks
+                          : context.warna.tepi,
                       width: 2,
                     ),
                   ),
@@ -466,7 +467,7 @@ class _TimelineRow extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
-                      color: active ? Colors.white : AppColors.onSurface,
+                      color: active ? Colors.white : context.warna.teks,
                     ),
                   ),
                 ),
@@ -476,7 +477,7 @@ class _TimelineRow extends StatelessWidget {
                       width: 3,
                       margin: const EdgeInsets.symmetric(vertical: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF6E3CC),
+                        color: context.warna.tepi,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -494,7 +495,7 @@ class _TimelineRow extends StatelessWidget {
                 radius: 24,
                 padding: const EdgeInsets.all(18),
                 borderColor:
-                    active ? AppColors.primary : const Color(0xFFF6E3CC),
+                    active ? AppColors.primary : context.warna.tepi,
                 onTap: onToggle,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -506,8 +507,8 @@ class _TimelineRow extends StatelessWidget {
                               horizontal: 10, vertical: 3),
                           decoration: BoxDecoration(
                             color: isMC
-                                ? AppColors.infoContainer
-                                : AppColors.secondaryContainer,
+                                ? context.warna.infoLembut
+                                : context.latarNada(AppColors.secondaryContainer),
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
@@ -524,10 +525,10 @@ class _TimelineRow extends StatelessWidget {
                         const Gap(8),
                         Text(
                           '${question.points} poin',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.primaryDark,
+                            color: context.warna.aksenTeks,
                           ),
                         ),
                         if (kesulitan != null) ...[
@@ -544,11 +545,11 @@ class _TimelineRow extends StatelessWidget {
                             width: 36,
                             height: 36,
                             decoration: BoxDecoration(
-                              color: AppColors.primaryContainer,
+                              color: context.warna.aksenLembut,
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const AppIcon(Icons.edit_rounded,
-                                size: 18, color: AppColors.primaryDark),
+                            child: AppIcon(Icons.edit_rounded,
+                                size: 18, color: context.warna.aksenTeks),
                           ),
                         ),
                       ],
@@ -594,7 +595,7 @@ class _TimelineRow extends StatelessWidget {
                               width: 44,
                               height: 44,
                               decoration: BoxDecoration(
-                                color: AppColors.errorContainer,
+                                color: context.warna.galatLembut,
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               child: const AppIcon(
@@ -629,10 +630,10 @@ class _OptionRow extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: correct ? AppColors.successContainer : AppColors.background,
+          color: correct ? context.warna.suksesLembut : context.warna.latar,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: correct ? AppColors.success : const Color(0xFFF6E3CC),
+            color: correct ? AppColors.success : context.warna.tepi,
             width: 2,
           ),
         ),
@@ -643,7 +644,7 @@ class _OptionRow extends StatelessWidget {
                   ? Icons.check_circle_rounded
                   : Icons.radio_button_unchecked_rounded,
               size: 18,
-              color: correct ? AppColors.success : AppColors.outline,
+              color: correct ? AppColors.success : context.tepiNada(AppColors.outline),
             ),
             const Gap(8),
             Expanded(
@@ -653,8 +654,8 @@ class _OptionRow extends StatelessWidget {
                   fontSize: 13,
                   fontWeight: correct ? FontWeight.w800 : FontWeight.w600,
                   color: correct
-                      ? const Color(0xFF065F46)
-                      : AppColors.onSurface,
+                      ? context.teksNada(const Color(0xFF065F46))
+                      : context.warna.teks,
                 ),
               ),
             ),
@@ -685,12 +686,12 @@ class _EmptyQuestions extends StatelessWidget {
               style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
             ),
             const Gap(6),
-            const Text(
+            Text(
               'Rancang soal otomatis dengan AI atau tambahkan soal secara manual.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13,
-                color: AppColors.onSurfaceVariant,
+                color: context.warna.teksKedua,
                 height: 1.5,
               ),
             ),

@@ -12,6 +12,7 @@ import '../../../core/constants/kuisin_icons.dart';
 import '../../shared/widgets/icon_picker.dart';
 import 'quiz_form_parts.dart';
 import 'quiz_providers.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class EditQuizScreen extends ConsumerStatefulWidget {
   const EditQuizScreen({super.key, required this.quizId});
@@ -152,9 +153,9 @@ class _EditQuizScreenState extends ConsumerState<EditQuizScreen> {
     final quizAsync = ref.watch(quizDetailProvider(widget.quizId));
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: DecoratedBox(
-        decoration: quizFormBackground,
+        decoration: quizFormBackground(context),
         child: Column(
         children: [
           QuizFormHero(
@@ -238,10 +239,10 @@ class _EditQuizScreenState extends ConsumerState<EditQuizScreen> {
                                     'Mata pelajaran yang berhak')),
                             Text(
                               '${_selectedSubjectIds.length} dipilih',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
-                                color: AppColors.primaryDark,
+                                color: context.warna.aksenTeks,
                               ),
                             ),
                           ],

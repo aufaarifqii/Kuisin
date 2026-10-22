@@ -7,12 +7,8 @@
 
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/app_colors.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
-const _krem = Color(0xFFF6E3CC);
-const _kepalaBg = Color(0xFFFFEBDC);
-const _kepalaTeks = Color(0xFFD95200);
-const _kakiBg = Color(0xFFFFF6E8);
 
 const double _tinggiKepala = 27;
 const double _tinggiBaris = 44;
@@ -157,11 +153,11 @@ class _RekapTableState extends State<RekapTable> {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.warna.permukaan,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _krem, width: 2),
-        boxShadow: const [
-          BoxShadow(color: Color(0xFFF3DEC4), offset: Offset(0, 4)),
+        border: Border.all(color: context.warna.tepi, width: 2),
+        boxShadow: [
+          BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 4)),
         ],
       ),
       child: ClipRRect(
@@ -188,7 +184,7 @@ class _RekapTableState extends State<RekapTable> {
                   widget.baris.length * _tinggiBaris +
                   widget.kaki.length * _tinggiKaki,
               decoration: BoxDecoration(
-                color: _krem,
+                color: context.warna.tepi,
                 boxShadow: _tergeser
                     ? const [
                         BoxShadow(
@@ -238,7 +234,7 @@ class _RekapTableState extends State<RekapTable> {
   Widget _kepalaBeku(double tinggi) {
     return Container(
       height: tinggi,
-      color: _kepalaBg,
+      color: context.warna.aksenLembut,
       child: Row(
         children: [
           const _Teks('No', lebar: _lebarNo, kepala: true, rata: TextAlign.center),
@@ -261,27 +257,27 @@ class _RekapTableState extends State<RekapTable> {
     return Container(
       height: _tinggiKepala,
       width: lebar,
-      color: _kepalaBg,
+      color: context.warna.aksenLembut,
       child: Row(
         children: [
           for (final g in widget.grup)
             Container(
               width: g.lebar,
               alignment: Alignment.center,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(
-                  left: BorderSide(color: Color(0xFFFFD9BC), width: 1),
+                  left: BorderSide(color: context.tepiNada(const Color(0xFFFFD9BC)), width: 1),
                 ),
               ),
               child: Text(
                 g.label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w900,
                   letterSpacing: .3,
-                  color: _kepalaTeks,
+                  color: context.warna.aksenTeks,
                 ),
               ),
             ),
@@ -294,7 +290,7 @@ class _RekapTableState extends State<RekapTable> {
     return Container(
       height: _tinggiKepalaKolom,
       width: lebar,
-      color: _kepalaBg,
+      color: context.warna.aksenLembut,
       child: Row(
         children: [
           for (final k in _semuaKolom)
@@ -319,8 +315,8 @@ class _RekapTableState extends State<RekapTable> {
   // ── Baris siswa ─────────────────────────────────────────────
 
   BoxDecoration _dekorBaris(bool genap) => BoxDecoration(
-        color: genap ? AppColors.white : const Color(0xFFFFFBF5),
-        border: const Border(top: BorderSide(color: _krem, width: 1)),
+        color: genap ? context.warna.permukaan : context.latarNada(const Color(0xFFFFFBF5)),
+        border: Border(top: BorderSide(color: context.warna.tepi, width: 1)),
       );
 
   Widget _barisBeku(RekapBaris b, bool genap) {
@@ -328,11 +324,11 @@ class _RekapTableState extends State<RekapTable> {
     // sentuhan terlihat saat guru mengetuk baris untuk mengisi jenis kelamin.
     return Container(
       height: _tinggiBaris,
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: _krem, width: 1)),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: context.warna.tepi, width: 1)),
       ),
       child: Material(
-        color: genap ? AppColors.white : const Color(0xFFFFFBF5),
+        color: genap ? context.warna.permukaan : context.latarNada(const Color(0xFFFFFBF5)),
         child: InkWell(
           onTap: b.onTap,
           child: Row(
@@ -341,7 +337,7 @@ class _RekapTableState extends State<RekapTable> {
                 '${b.no}',
                 lebar: _lebarNo,
                 rata: TextAlign.center,
-                warna: AppColors.onSurfaceVariant,
+                warna: context.warna.teksKedua,
                 ukuran: 11.5,
               ),
               _Teks(b.nama, lebar: _lebarNama, tebal: true, ukuran: 12.5),
@@ -352,8 +348,8 @@ class _RekapTableState extends State<RekapTable> {
                   rata: TextAlign.center,
                   ukuran: 11,
                   warna: b.jk == null
-                      ? const Color(0xFFBFAE9E)
-                      : AppColors.onSurfaceVariant,
+                      ? context.tepiNada(const Color(0xFFBFAE9E))
+                      : context.warna.teksKedua,
                 ),
             ],
           ),
@@ -378,8 +374,8 @@ class _RekapTableState extends State<RekapTable> {
               tebal: k.tebal,
               ukuran: k.tebal ? 12.5 : 12,
               warna: b.sel[k.id] == null
-                  ? const Color(0xFFBFAE9E)
-                  : (k.tebal ? AppColors.onSurface : AppColors.onSurfaceVariant),
+                  ? context.tepiNada(const Color(0xFFBFAE9E))
+                  : (k.tebal ? context.warna.teks : context.warna.teksKedua),
             ),
         ],
       ),
@@ -391,9 +387,9 @@ class _RekapTableState extends State<RekapTable> {
   Widget _kakiBeku(RekapKaki k) {
     return Container(
       height: _tinggiKaki,
-      decoration: const BoxDecoration(
-        color: _kakiBg,
-        border: Border(top: BorderSide(color: _krem, width: 1.5)),
+      decoration: BoxDecoration(
+        color: context.latarNada(const Color(0xFFFFF6E8)),
+        border: Border(top: BorderSide(color: context.warna.tepi, width: 1.5)),
       ),
       alignment: Alignment.centerLeft,
       padding: const EdgeInsets.only(left: 8),
@@ -401,11 +397,11 @@ class _RekapTableState extends State<RekapTable> {
         k.label,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 10.5,
           fontWeight: FontWeight.w900,
           letterSpacing: .3,
-          color: _kepalaTeks,
+          color: context.warna.aksenTeks,
         ),
       ),
     );
@@ -415,9 +411,9 @@ class _RekapTableState extends State<RekapTable> {
     return Container(
       height: _tinggiKaki,
       width: lebar,
-      decoration: const BoxDecoration(
-        color: _kakiBg,
-        border: Border(top: BorderSide(color: _krem, width: 1.5)),
+      decoration: BoxDecoration(
+        color: context.latarNada(const Color(0xFFFFF6E8)),
+        border: Border(top: BorderSide(color: context.warna.tepi, width: 1.5)),
       ),
       child: Row(
         children: [
@@ -429,7 +425,7 @@ class _RekapTableState extends State<RekapTable> {
               kiriGaris: true,
               tebal: true,
               ukuran: 11,
-              warna: _kepalaTeks,
+              warna: context.warna.aksenTeks,
             ),
         ],
       ),
@@ -471,9 +467,9 @@ class _Teks extends StatelessWidget {
           : Alignment.centerLeft,
       padding: EdgeInsets.symmetric(horizontal: rata == TextAlign.center ? 2 : 6),
       decoration: kiriGaris
-          ? const BoxDecoration(
+          ? BoxDecoration(
               border: Border(
-                left: BorderSide(color: Color(0xFFF6E3CC), width: 1),
+                left: BorderSide(color: context.warna.tepi, width: 1),
               ),
             )
           : null,
@@ -487,7 +483,7 @@ class _Teks extends StatelessWidget {
           fontSize: ukuran ?? (kepala ? 11 : 12),
           fontWeight: kepala || tebal ? FontWeight.w900 : FontWeight.w600,
           letterSpacing: kepala ? .3 : 0,
-          color: warna ?? (kepala ? _kepalaTeks : AppColors.onSurface),
+          color: warna ?? (kepala ? context.warna.aksenTeks : context.warna.teks),
         ),
       ),
     );

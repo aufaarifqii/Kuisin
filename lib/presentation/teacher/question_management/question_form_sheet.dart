@@ -10,6 +10,7 @@ import 'question_ui.dart';
 import 'question_providers.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/ui_states.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class QuestionFormSheet extends ConsumerStatefulWidget {
   const QuestionFormSheet({
@@ -194,15 +195,15 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
         height: 50,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: selected ? AppColors.primary : AppColors.surface,
+          color: selected ? AppColors.primary : context.warna.permukaan,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: selected ? AppColors.primaryDark : kCreamBorder,
+            color: selected ? context.warna.aksenTeks : context.warna.tepi,
             width: 2,
           ),
           boxShadow: [
             BoxShadow(
-              color: selected ? const Color(0xFFC24A00) : kCreamShadow,
+              color: selected ? const Color(0xFFC24A00) : context.warna.bayanganKartu,
               offset: const Offset(0, 4),
             ),
           ],
@@ -211,14 +212,14 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
           mainAxisSize: MainAxisSize.min,
           children: [
             AppIcon(icon,
-                size: 18, color: selected ? Colors.white : AppColors.onSurface),
+                size: 18, color: selected ? Colors.white : context.warna.teks),
             const Gap(6),
             Text(
               label,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w800,
-                color: selected ? Colors.white : AppColors.onSurface,
+                color: selected ? Colors.white : context.warna.teks,
               ),
             ),
           ],
@@ -314,28 +315,28 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                         GestureDetector(
                           onTap:
                               _optionControllers.length < 6 ? _addOption : null,
-                          child: const Row(
+                          child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               AppIcon(Icons.add_rounded,
-                                  size: 16, color: Color(0xFFD95200)),
+                                  size: 16, color: context.warna.aksenTeks),
                               Gap(2),
                               Text('Opsi',
                                   style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w800,
-                                      color: Color(0xFFD95200))),
+                                      color: context.warna.aksenTeks)),
                             ],
                           ),
                         ),
                       ],
                     ),
                     const Gap(4),
-                    const Text('Ketuk huruf = kunci jawaban',
+                    Text('Ketuk huruf = kunci jawaban',
                         style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.onSurfaceVariant)),
+                            color: context.warna.teksKedua)),
                     const Gap(10),
                     ...List.generate(_optionControllers.length, (index) {
                       final label = _getOptionLabel(index);
@@ -360,19 +361,19 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                                   decoration: BoxDecoration(
                                     color: isCorrect
                                         ? AppColors.success
-                                        : const Color(0xFFFFF5EA),
+                                        : context.warna.permukaanLembut,
                                     borderRadius: BorderRadius.circular(14),
                                     border: Border.all(
                                       color: isCorrect
-                                          ? const Color(0xFF0B8A60)
-                                          : kCreamBorder,
+                                          ? context.teksNada(const Color(0xFF0B8A60))
+                                          : context.warna.tepi,
                                       width: 2,
                                     ),
                                     boxShadow: [
                                       BoxShadow(
                                         color: isCorrect
-                                            ? const Color(0xFF0B8A60)
-                                            : kCreamShadow,
+                                            ? context.teksNada(const Color(0xFF0B8A60))
+                                            : context.warna.bayanganKartu,
                                         offset: const Offset(0, 3),
                                       ),
                                     ],
@@ -381,10 +382,10 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                                       ? const AppIcon(Icons.check_rounded,
                                           size: 20, color: Colors.white)
                                       : Text(label,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight.w900,
-                                              color: Color(0xFFD95200))),
+                                              color: context.warna.aksenTeks)),
                                 ),
                               ),
                             ),
@@ -425,12 +426,12 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                   children: [
                     const FormLabel('Jawaban esai'),
                     const Gap(8),
-                    const Text(
+                    Text(
                       'Esai dinilai manual olehmu setelah siswa mengumpulkan.',
                       style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.onSurfaceVariant),
+                          color: context.warna.teksKedua),
                     ),
                   ],
                 ),

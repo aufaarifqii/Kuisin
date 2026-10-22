@@ -20,6 +20,7 @@ import 'periode_picker.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/icon_picker.dart';
 import '../../../core/constants/kuisin_icons.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class TeacherClassListScreen extends ConsumerWidget {
   const TeacherClassListScreen({super.key});
@@ -35,13 +36,13 @@ class TeacherClassListScreen extends ConsumerWidget {
         : '${classes.length} kelas · $totalStudents siswa';
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: DecoratedBox(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFEBDC), Color(0xFFFDF8EE)],
+            colors: [context.warna.aksenLembut, context.warna.latar],
             stops: [0, 0.3],
           ),
         ),
@@ -94,10 +95,10 @@ class TeacherClassListScreen extends ConsumerWidget {
               20,
               14 + MediaQuery.of(context).padding.bottom,
             ),
-            decoration: const BoxDecoration(
-              color: Color(0xFFFDF8EE),
+            decoration: BoxDecoration(
+              color: context.warna.latar,
               border: Border(
-                top: BorderSide(color: Color(0xFFF6E3CC), width: 2),
+                top: BorderSide(color: context.warna.tepi, width: 2),
               ),
             ),
             child: Button3D(
@@ -205,25 +206,25 @@ class _ClassHero extends StatelessWidget {
                     height: 48,
                     padding: const EdgeInsets.symmetric(horizontal: 18),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: context.warna.permukaan,
                       borderRadius: BorderRadius.circular(18),
-                      boxShadow: const [
+                      boxShadow: [
                         BoxShadow(
-                            color: Color(0xFFFFC79B), offset: Offset(0, 4)),
+                            color: context.tepiNada(const Color(0xFFFFC79B)), offset: Offset(0, 4)),
                       ],
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         AppIcon(Icons.key_rounded,
-                            size: 18, color: Color(0xFFD95200)),
+                            size: 18, color: context.warna.aksenTeks),
                         Gap(8),
                         Text(
                           'Gabung Kelas Guru',
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFFD95200),
+                            color: context.warna.aksenTeks,
                           ),
                         ),
                       ],
@@ -244,7 +245,7 @@ class _EmptyClasses extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Padding(
         padding: EdgeInsets.all(32),
         child: Column(
@@ -262,7 +263,7 @@ class _EmptyClasses extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13,
-                color: AppColors.onSurfaceVariant,
+                color: context.warna.teksKedua,
                 height: 1.4,
               ),
             ),
@@ -279,8 +280,19 @@ class _Tint {
   final Color border;
   final Color shadow;
   final Color icon;
+
+  /// Versi untuk mode yang aktif (sama persis di mode terang).
+  _Tint sesuai(BuildContext context) => _Tint(
+        context.latarNada(card),
+        context.tepiNada(border),
+        context.tepiNada(shadow),
+        icon == const Color(0xFFD95200)
+            ? context.warna.aksenTeks
+            : context.teksNada(icon),
+      );
 }
 
+// pindah_warna: lewati
 const _tints = [
   _Tint(Color(0xFFFFF1E4), Color(0xFFFFD2AE), Color(0xFFFFD9B8),
       Color(0xFFD95200)),
@@ -289,6 +301,7 @@ const _tints = [
   _Tint(Color(0xFFE8FAF1), Color(0xFFA7F3D0), Color(0xFFBFEFD9),
       Color(0xFF065F46)),
 ];
+// pindah_warna: selesai
 
 class _ClassCard extends ConsumerWidget {
   const _ClassCard({required this.classRoom, required this.tintIndex});
@@ -323,7 +336,7 @@ class _ClassCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tint = _tints[tintIndex % _tints.length];
+    final tint = _tints[tintIndex % _tints.length].sesuai(context);
     final me = Supabase.instance.client.auth.currentUser?.id;
     final isOwner = classRoom.teacherId == me;
     final hasDesc = classRoom.description != null &&
@@ -351,7 +364,7 @@ class _ClassCard extends ConsumerWidget {
             children: [
               KuisinIconBox(
                 iconKey: KuisinIcons.resolve(classRoom.icon, 'users'),
-                bg: Colors.white,
+                bg: context.warna.permukaan,
                 fg: tint.icon,
               ),
               const Gap(12),
@@ -373,9 +386,9 @@ class _ClassCard extends ConsumerWidget {
                       hasDesc
                           ? classRoom.description!.trim()
                           : 'Wali Kelas: ${classRoom.teacherName ?? 'Guru'}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF4A3A30),
+                        color: context.teksNada(const Color(0xFF4A3A30)),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -410,31 +423,31 @@ class _ClassCard extends ConsumerWidget {
             children: [
               _chip(
                 isOwner ? 'Wali Kelas' : 'Guru Mapel',
-                isOwner ? const Color(0xFFFF6B00) : const Color(0xFFFFF3CD),
-                isOwner ? Colors.white : const Color(0xFF4A3200),
+                isOwner ? const Color(0xFFFF6B00) : context.latarNada(const Color(0xFFFFF3CD)),
+                isOwner ? Colors.white : context.teksNada(const Color(0xFF4A3200)),
               ),
-              _chip('${classRoom.studentCount} siswa', Colors.white,
-                  const Color(0xFF4A1C00)),
-              _chip(classRoom.periode.label, Colors.white,
-                  const Color(0xFF4A1C00)),
+              _chip('${classRoom.studentCount} siswa', context.warna.permukaan,
+                  context.teksNada(const Color(0xFF4A1C00))),
+              _chip(classRoom.periode.label, context.warna.permukaan,
+                  context.teksNada(const Color(0xFF4A1C00))),
             ],
           ),
           const Gap(10),
           Container(
             padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.warna.permukaan,
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: tint.border, width: 2),
             ),
             child: Row(
               children: [
-                const Text(
+                Text(
                   'Kode',
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.onSurfaceVariant,
+                    color: context.warna.teksKedua,
                   ),
                 ),
                 const Gap(8),
@@ -494,13 +507,13 @@ class _CopyButtonState extends State<_CopyButton> {
         height: 38,
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
-          color: _copied ? const Color(0xFFD1FAE5) : Colors.white,
+          color: _copied ? context.latarNada(const Color(0xFFD1FAE5)) : context.warna.permukaan,
           borderRadius: BorderRadius.circular(13),
           border: Border.all(
-              color: _copied ? const Color(0xFFA7F0CC) : const Color(0xFFF6E3CC),
+              color: _copied ? context.tepiNada(const Color(0xFFA7F0CC)) : context.warna.tepi,
               width: 2),
-          boxShadow: const [
-            BoxShadow(color: Color(0xFFF3DEC4), offset: Offset(0, 3)),
+          boxShadow: [
+            BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 3)),
           ],
         ),
         child: Row(
@@ -509,7 +522,7 @@ class _CopyButtonState extends State<_CopyButton> {
             AppIcon(
               _copied ? Icons.check_rounded : Icons.copy_rounded,
               size: 16,
-              color: _copied ? const Color(0xFF065F46) : AppColors.onSurface,
+              color: _copied ? context.teksNada(const Color(0xFF065F46)) : context.warna.teks,
             ),
             const Gap(6),
             Text(
@@ -517,7 +530,7 @@ class _CopyButtonState extends State<_CopyButton> {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
-                color: _copied ? const Color(0xFF065F46) : AppColors.onSurface,
+                color: _copied ? context.teksNada(const Color(0xFF065F46)) : context.warna.teks,
               ),
             ),
           ],
@@ -548,7 +561,7 @@ void showEditClassDialog(
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: AppColors.primaryContainer,
+                color: context.warna.aksenLembut,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: const AppIcon(Icons.edit_rounded, color: AppColors.primary),
@@ -601,7 +614,7 @@ void showEditClassDialog(
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: AppColors.errorContainer,
+                    color: context.warna.galatLembut,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
@@ -693,7 +706,7 @@ void showTeacherJoinClassDialog(BuildContext context, WidgetRef ref) {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: AppColors.primaryContainer,
+                color: context.warna.aksenLembut,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: const AppIcon(Icons.school_rounded, color: AppColors.primary),
@@ -708,9 +721,9 @@ void showTeacherJoinClassDialog(BuildContext context, WidgetRef ref) {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Masukkan kode kelas 6 karakter yang dibuat oleh Wali Kelas.',
-                style: TextStyle(fontSize: 13, color: AppColors.onSurfaceVariant),
+                style: TextStyle(fontSize: 13, color: context.warna.teksKedua),
               ),
               const Gap(16),
               KuisinTextField(
@@ -733,7 +746,7 @@ void showTeacherJoinClassDialog(BuildContext context, WidgetRef ref) {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: AppColors.errorContainer,
+                    color: context.warna.galatLembut,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(

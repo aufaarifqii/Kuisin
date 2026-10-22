@@ -13,6 +13,7 @@ import '../../shared/widgets/motion.dart';
 import 'grading_providers.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/image_preview.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class EssayGradingScreen extends ConsumerStatefulWidget {
   const EssayGradingScreen({
@@ -120,15 +121,15 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
           height: 44,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: on ? const Color(0xFFFF6B00) : Colors.white,
+            color: on ? const Color(0xFFFF6B00) : context.warna.permukaan,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: on ? const Color(0xFFD95200) : const Color(0xFFF6E3CC),
+              color: on ? context.warna.aksenTeks : context.warna.tepi,
               width: 2,
             ),
             boxShadow: [
               BoxShadow(
-                color: on ? const Color(0xFFC24A00) : const Color(0xFFF3DEC4),
+                color: on ? const Color(0xFFC24A00) : context.warna.bayanganKartu,
                 offset: const Offset(0, 3),
               ),
             ],
@@ -138,7 +139,7 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w800,
-              color: on ? Colors.white : AppColors.onSurface,
+              color: on ? Colors.white : context.warna.teks,
             ),
           ),
         ),
@@ -146,11 +147,11 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
     );
   }
 
-  static const _label = TextStyle(
+  static TextStyle _label(BuildContext context) => TextStyle(
     fontSize: 11,
     fontWeight: FontWeight.w800,
     letterSpacing: .6,
-    color: AppColors.onSurfaceVariant,
+    color: context.warna.teksKedua,
   );
 
   bool _isImage(String url) {
@@ -184,23 +185,23 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
         width: 56,
         height: 56,
         decoration: BoxDecoration(
-          color: const Color(0xFFFFEBDC),
+          color: context.warna.aksenLembut,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFF6E3CC), width: 2),
+          border: Border.all(color: context.warna.tepi, width: 2),
         ),
         clipBehavior: Clip.antiAlias,
         child: img
             ? Image.network(
                 url,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const Center(
+                errorBuilder: (_, __, ___) => Center(
                   child: AppIcon(Icons.image_outlined,
-                      size: 22, color: Color(0xFFD95200)),
+                      size: 22, color: context.warna.aksenTeks),
                 ),
               )
-            : const Center(
+            : Center(
                 child: AppIcon(Icons.description_outlined,
-                    size: 22, color: Color(0xFFD95200)),
+                    size: 22, color: context.warna.aksenTeks),
               ),
       ),
     );
@@ -222,16 +223,16 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
                 height: 40,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.warna.permukaan,
                   shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFFF6E3CC), width: 2),
+                  border: Border.all(color: context.warna.tepi, width: 2),
                 ),
                 child: Text(
                   studentName.isNotEmpty ? studentName[0].toUpperCase() : 'S',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w900,
-                    color: AppColors.primaryDark,
+                    color: context.warna.aksenTeks,
                   ),
                 ),
               ),
@@ -251,10 +252,10 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
                           : (widget.attemptNumber != null
                               ? 'Percobaan ${widget.attemptNumber}'
                               : 'Belum dinilai'),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.onSurfaceVariant),
+                          color: context.warna.teksKedua),
                     ),
                   ],
                 ),
@@ -269,17 +270,17 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFEBDC),
+              color: context.warna.aksenLembut,
               borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: const Color(0xFFFFD2AE), width: 2),
-              boxShadow: const [
-                BoxShadow(color: Color(0xFFFFC79B), offset: Offset(0, 4)),
+              border: Border.all(color: context.warna.tepiAksen, width: 2),
+              boxShadow: [
+                BoxShadow(color: context.tepiNada(const Color(0xFFFFC79B)), offset: Offset(0, 4)),
               ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('SOAL ESAI · MAKS. ${_fmt(maxP)} POIN', style: _label),
+                Text('SOAL ESAI · MAKS. ${_fmt(maxP)} POIN', style: _label(context)),
                 const Gap(6),
                 Text(
                   essay.questionText,
@@ -302,7 +303,7 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('JAWABAN SISWA', style: _label),
+                Text('JAWABAN SISWA', style: _label(context)),
                 const Gap(8),
                 Text(
                   hasText
@@ -314,8 +315,8 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
                     fontWeight: FontWeight.w600,
                     fontStyle: hasText ? FontStyle.normal : FontStyle.italic,
                     color: hasText
-                        ? AppColors.onSurface
-                        : AppColors.onSurfaceVariant,
+                        ? context.warna.teks
+                        : context.warna.teksKedua,
                   ),
                 ),
                 if (atts.isNotEmpty) ...[
@@ -337,10 +338,10 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
                       ),
                       Text(
                         '${atts.length} lampiran.\nKetuk untuk memperbesar.',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           height: 1.4,
-                          color: AppColors.onSurfaceVariant,
+                          color: context.warna.teksKedua,
                         ),
                       ),
                     ],
@@ -363,10 +364,10 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(
           16, 16, 16, 20 + MediaQuery.viewPaddingOf(context).bottom),
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: context.warna.permukaan,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-        border: Border(top: BorderSide(color: Color(0xFFF6E3CC), width: 2)),
+        border: Border(top: BorderSide(color: context.warna.tepi, width: 2)),
         boxShadow: [
           BoxShadow(
               color: Color(0x14FF6B00), blurRadius: 20, offset: Offset(0, -6)),
@@ -378,26 +379,26 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              const Expanded(
-                  child: Text('NILAI UNTUK JAWABAN INI', style: _label)),
+              Expanded(
+                  child: Text('NILAI UNTUK JAWABAN INI', style: _label(context))),
               Text.rich(
                 TextSpan(
                   children: [
                     TextSpan(
                       text: _fmt(score),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 44,
                         height: 1,
                         fontWeight: FontWeight.w900,
-                        color: Color(0xFFD95200),
+                        color: context.warna.aksenTeks,
                       ),
                     ),
                     TextSpan(
                       text: ' / ${_fmt(maxP)}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.onSurfaceVariant,
+                        color: context.warna.teksKedua,
                       ),
                     ),
                   ],
@@ -410,7 +411,7 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
             data: SliderTheme.of(context).copyWith(
               trackHeight: 12,
               activeTrackColor: AppColors.primary,
-              inactiveTrackColor: const Color(0xFFF3E3D0),
+              inactiveTrackColor: context.latarNada(const Color(0xFFF3E3D0)),
               thumbColor: Colors.white,
               overlayColor: AppColors.primary.withAlpha(40),
               thumbShape: const RoundSliderThumbShape(
@@ -471,13 +472,13 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
         e.currentScore != null || _saved.contains(e.answerId);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFEBDC), Color(0xFFFDF8EE)],
+            colors: [context.warna.aksenLembut, context.warna.latar],
             stops: [0, 0.2],
           ),
         ),
@@ -489,11 +490,11 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
               child: Row(
                 children: [
                   Material(
-                    color: Colors.white,
+                    color: context.warna.permukaan,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
-                      side: const BorderSide(
-                          color: Color(0xFFF6E3CC), width: 2),
+                      side: BorderSide(
+                          color: context.warna.tepi, width: 2),
                     ),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(16),
@@ -524,9 +525,9 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
                           ].join(' · '),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 12,
-                              color: AppColors.onSurfaceVariant),
+                              color: context.warna.teksKedua),
                         ),
                       ],
                     ),
@@ -536,15 +537,15 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 5),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFEBDC),
+                        color: context.warna.aksenLembut,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
                         '${_index + 1} / $total',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF4A1C00),
+                          color: context.teksNada(const Color(0xFF4A1C00)),
                         ),
                       ),
                     ),
@@ -568,10 +569,10 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(4),
                               color: i == _index
-                                  ? const Color(0xFFFFB27A)
+                                  ? context.tepiNada(const Color(0xFFFFB27A))
                                   : graded(essays[i])
                                       ? const Color(0xFFFF6B00)
-                                      : const Color(0xFFF3E3D0),
+                                      : context.latarNada(const Color(0xFFF3E3D0)),
                             ),
                           ),
                         ),

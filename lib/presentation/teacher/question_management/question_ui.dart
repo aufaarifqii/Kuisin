@@ -3,10 +3,9 @@ import 'package:gap/gap.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_icon.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 /// Potongan UI bersama untuk halaman soal guru (sesuai desain T14).
-const kCreamBorder = Color(0xFFF6E3CC);
-const kCreamShadow = Color(0xFFF3DEC4);
 
 class DesignPage extends StatelessWidget {
   const DesignPage({
@@ -16,7 +15,7 @@ class DesignPage extends StatelessWidget {
     this.trailing,
     required this.body,
     this.bottom,
-    this.gradientTop = const Color(0xFFFFEBDC),
+    this.gradientTop,
     this.onBack,
   });
 
@@ -25,19 +24,20 @@ class DesignPage extends StatelessWidget {
   final Widget? trailing;
   final Widget body;
   final Widget? bottom;
-  final Color gradientTop;
+  /// Null = aksen lembut tema.
+  final Color? gradientTop;
   final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [gradientTop, const Color(0xFFFDF8EE)],
+            colors: [gradientTop ?? context.warna.aksenLembut, context.warna.latar],
             stops: const [0, 0.28],
           ),
         ),
@@ -68,10 +68,10 @@ class DesignPage extends StatelessWidget {
                         Text(subtitle,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.onSurfaceVariant)),
+                                color: context.warna.teksKedua)),
                       ],
                     ),
                   ),
@@ -100,10 +100,10 @@ class RoundIconBtn extends StatelessWidget {
     return Tooltip(
       message: tooltip ?? '',
       child: Material(
-        color: Colors.white,
+        color: context.warna.permukaan,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: kCreamBorder, width: 2),
+          side: BorderSide(color: context.warna.tepi, width: 2),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
@@ -122,20 +122,21 @@ class RoundIconBtn extends StatelessWidget {
 class TagChip extends StatelessWidget {
   const TagChip(this.text,
       {super.key,
-      this.bg = const Color(0xFFFFEBDC),
-      this.fg = const Color(0xFF4A1C00)});
+      this.bg,
+      this.fg});
   final String text;
-  final Color bg;
-  final Color fg;
+  /// Null = warna tema (aksen lembut / teks aksen).
+  final Color? bg;
+  final Color? fg;
 
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
         decoration:
-            BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
+            BoxDecoration(color: bg ?? context.warna.aksenLembut, borderRadius: BorderRadius.circular(20)),
         child: Text(text,
             style: TextStyle(
-                fontSize: 12, fontWeight: FontWeight.w800, color: fg)),
+                fontSize: 12, fontWeight: FontWeight.w800, color: fg ?? context.teksNada(const Color(0xFF4A1C00)))),
       );
 }
 
@@ -148,11 +149,11 @@ class FormCard extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.warna.permukaan,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: kCreamBorder, width: 2),
-          boxShadow: const [
-            BoxShadow(color: kCreamShadow, offset: Offset(0, 4)),
+          border: Border.all(color: context.warna.tepi, width: 2),
+          boxShadow: [
+            BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 4)),
           ],
         ),
         child: child,
@@ -165,11 +166,11 @@ class FormLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
         text.toUpperCase(),
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w800,
           letterSpacing: .6,
-          color: AppColors.onSurfaceVariant,
+          color: context.warna.teksKedua,
         ),
       );
 }
@@ -211,12 +212,12 @@ class DesignField extends StatelessWidget {
           hintText: hint,
           isDense: true,
           filled: true,
-          fillColor: const Color(0xFFFFFCF7),
-          hintStyle: const TextStyle(
-              fontWeight: FontWeight.w500, color: Color(0xFFB8A89C)),
+          fillColor: context.latarNada(const Color(0xFFFFFCF7)),
+          hintStyle: TextStyle(
+              fontWeight: FontWeight.w500, color: context.tepiNada(const Color(0xFFB8A89C))),
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-          enabledBorder: _b(kCreamBorder),
+          enabledBorder: _b(context.warna.tepi),
           focusedBorder: _b(focus),
           errorBorder: _b(AppColors.error),
           focusedErrorBorder: _b(AppColors.error),
@@ -241,11 +242,11 @@ class StepBtn extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.warna.permukaan,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: kCreamBorder, width: 2),
-              boxShadow: const [
-                BoxShadow(color: kCreamShadow, offset: Offset(0, 3)),
+              border: Border.all(color: context.warna.tepi, width: 2),
+              boxShadow: [
+                BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 3)),
               ],
             ),
             child: Center(child: AppIcon(icon, size: 20)),
@@ -272,11 +273,11 @@ class StepperCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.warna.permukaan,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: kCreamBorder, width: 2),
-          boxShadow: const [
-            BoxShadow(color: kCreamShadow, offset: Offset(0, 4)),
+          border: Border.all(color: context.warna.tepi, width: 2),
+          boxShadow: [
+            BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 4)),
           ],
         ),
         child: Row(
@@ -326,17 +327,17 @@ class PickChip extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
           decoration: BoxDecoration(
-            color: selected ? const Color(0xFFFF6B00) : Colors.white,
+            color: selected ? const Color(0xFFFF6B00) : context.warna.permukaan,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
                 color:
-                    selected ? const Color(0xFFD95200) : kCreamBorder,
+                    selected ? context.warna.aksenTeks : context.warna.tepi,
                 width: 2),
             boxShadow: [
               BoxShadow(
                   color: selected
                       ? const Color(0xFFC24A00)
-                      : kCreamShadow,
+                      : context.warna.bayanganKartu,
                   offset: const Offset(0, 3)),
             ],
           ),
@@ -346,14 +347,14 @@ class PickChip extends StatelessWidget {
               if (icon != null) ...[
                 AppIcon(icon!,
                     size: 18,
-                    color: selected ? Colors.white : AppColors.onSurface),
+                    color: selected ? Colors.white : context.warna.teks),
                 const Gap(6),
               ],
               Text(label,
                   style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
-                      color: selected ? Colors.white : AppColors.onSurface)),
+                      color: selected ? Colors.white : context.warna.teks)),
             ],
           ),
         ),

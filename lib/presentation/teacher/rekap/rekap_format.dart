@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../domain/entities/rekap_mapel.dart';
 import 'rekap_providers.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 /// Angka pada buku rekap memakai koma sebagai pemisah desimal.
 String _koma(String s) => s.replaceAll('.', ',');
@@ -68,9 +69,9 @@ class _SheetGender extends StatelessWidget {
         margin: const EdgeInsets.all(12),
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: context.warna.permukaan,
           borderRadius: BorderRadius.circular(26),
-          border: Border.all(color: const Color(0xFFF6E3CC), width: 2),
+          border: Border.all(color: context.warna.tepi, width: 2),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -83,10 +84,10 @@ class _SheetGender extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               nama,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: AppColors.onSurfaceVariant,
+                color: context.warna.teksKedua,
               ),
             ),
             const SizedBox(height: 16),
@@ -154,10 +155,10 @@ class _Pilihan extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 16),
         decoration: BoxDecoration(
-          color: aktif ? AppColors.primaryContainer : AppColors.surface,
+          color: aktif ? context.warna.aksenLembut : context.warna.permukaan,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: aktif ? AppColors.primary : const Color(0xFFF6E3CC),
+            color: aktif ? AppColors.primary : context.warna.tepi,
             width: aktif ? 3 : 2,
           ),
         ),
@@ -169,8 +170,8 @@ class _Pilihan extends StatelessWidget {
                 fontSize: 24,
                 fontWeight: FontWeight.w900,
                 color: aktif
-                    ? AppColors.onPrimaryContainer
-                    : AppColors.onSurfaceVariant,
+                    ? context.teksNada(AppColors.onPrimaryContainer)
+                    : context.warna.teksKedua,
               ),
             ),
             const SizedBox(height: 2),
@@ -180,8 +181,8 @@ class _Pilihan extends StatelessWidget {
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: aktif
-                    ? AppColors.onPrimaryContainer
-                    : AppColors.onSurfaceVariant,
+                    ? context.teksNada(AppColors.onPrimaryContainer)
+                    : context.warna.teksKedua,
               ),
             ),
           ],

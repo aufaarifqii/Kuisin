@@ -13,6 +13,7 @@ import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/icon_picker.dart';
 import 'periode_picker.dart';
 import '../../shared/widgets/ui_states.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class CreateClassScreen extends ConsumerStatefulWidget {
   const CreateClassScreen({super.key});
@@ -81,7 +82,7 @@ class _CreateClassScreenState extends ConsumerState<CreateClassScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: Column(
         children: [
           Container(
@@ -135,11 +136,11 @@ class _CreateClassScreenState extends ConsumerState<CreateClassScreen> {
                         TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
                   ),
                   const Gap(4),
-                  const Text(
+                  Text(
                     'Kode kelas akan dibuat otomatis agar siswa dapat bergabung.',
                     style: TextStyle(
                       fontSize: 13,
-                      color: AppColors.onSurfaceVariant,
+                      color: context.warna.teksKedua,
                     ),
                   ),
                   const Gap(20),
@@ -187,10 +188,10 @@ class _CreateClassScreenState extends ConsumerState<CreateClassScreen> {
               20,
               14 + MediaQuery.of(context).padding.bottom,
             ),
-            decoration: const BoxDecoration(
-              color: AppColors.background,
+            decoration: BoxDecoration(
+              color: context.warna.latar,
               border: Border(
-                top: BorderSide(color: Color(0xFFF6E3CC), width: 2),
+                top: BorderSide(color: context.warna.tepi, width: 2),
               ),
             ),
             child: Button3D(

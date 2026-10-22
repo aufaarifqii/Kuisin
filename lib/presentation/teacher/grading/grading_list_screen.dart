@@ -11,6 +11,7 @@ import 'essay_grading_screen.dart';
 import 'grading_providers.dart';
 import '../../shared/widgets/motion.dart';
 import '../../shared/widgets/app_icon.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class _Tone {
   const _Tone(this.card, this.border, this.shadow, this.fg);
@@ -18,8 +19,19 @@ class _Tone {
   final Color border;
   final Color shadow;
   final Color fg;
+
+  /// Versi untuk mode yang aktif (sama persis di mode terang).
+  _Tone sesuai(BuildContext context) => _Tone(
+        context.latarNada(card),
+        context.tepiNada(border),
+        context.tepiNada(shadow),
+        fg == const Color(0xFFD95200)
+            ? context.warna.aksenTeks
+            : context.teksNada(fg),
+      );
 }
 
+// pindah_warna: lewati
 const _tones = [
   _Tone(Color(0xFFFFEBDC), Color(0xFFFFD2AE), Color(0xFFFFC79B),
       Color(0xFFD95200)),
@@ -28,6 +40,7 @@ const _tones = [
   _Tone(Color(0xFFD1FAE5), Color(0xFFA7F0CC), Color(0xFF86E6B8),
       Color(0xFF065F46)),
 ];
+// pindah_warna: selesai
 
 String _sentLabel(DateTime t) {
   final now = DateTime.now();
@@ -77,7 +90,7 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
             : '$totalEssays esai menunggu penilaianmu.');
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: Column(
         children: [
           SizedBox(
@@ -168,7 +181,7 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
             child: pendingAsync.when(
               data: (list) {
                 if (list.isEmpty) {
-                  return const Center(
+                  return Center(
                     child: Padding(
                       padding: EdgeInsets.all(32),
                       child: Column(
@@ -189,7 +202,7 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 13,
-                              color: AppColors.onSurfaceVariant,
+                              color: context.warna.teksKedua,
                               height: 1.4,
                             ),
                           ),
@@ -219,19 +232,19 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                     separatorBuilder: (_, i) => Gap(i == 0 ? 0 : 12),
                     itemBuilder: (ctx, gi0) {
                       if (gi0 == 0) {
-                        return const Padding(
+                        return Padding(
                           padding: EdgeInsets.only(bottom: 12),
                           child: Row(
                             children: [
                               AppIcon(Icons.sort_rounded,
-                                  size: 16, color: AppColors.onSurfaceVariant),
+                                  size: 16, color: context.warna.teksKedua),
                               Gap(8),
                               Text(
                                 'Urut: terlama dulu',
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
-                                  color: AppColors.onSurfaceVariant,
+                                  color: context.warna.teksKedua,
                                 ),
                               ),
                             ],
@@ -241,7 +254,7 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                       final gi = gi0 - 1;
                       final title = titles[gi];
                       final rows = groups[title]!;
-                      final tone = _tones[gi % _tones.length];
+                      final tone = _tones[gi % _tones.length].sesuai(context);
                       final open = !_collapsed.contains(title);
                       final count = rows.fold<int>(
                           0, (sum, r) => sum + r.pendingEssayCount);
@@ -271,7 +284,7 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                                       width: 44,
                                       height: 44,
                                       decoration: BoxDecoration(
-                                        color: Colors.white,
+                                        color: context.warna.permukaan,
                                         borderRadius:
                                             BorderRadius.circular(14),
                                       ),
@@ -299,10 +312,10 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                                           ),
                                           Text(
                                             '${rows.length} siswa menunggu',
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                               fontSize: 12,
                                               color:
-                                                  AppColors.onSurfaceVariant,
+                                                  context.warna.teksKedua,
                                             ),
                                           ),
                                         ],
@@ -344,7 +357,7 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                                 margin:
                                     const EdgeInsets.fromLTRB(8, 0, 8, 8),
                                 decoration: BoxDecoration(
-                                  color: Colors.white,
+                                  color: context.warna.permukaan,
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Column(
@@ -352,7 +365,7 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                                     for (var r = 0; r < rows.length; r++)
                                       _GradingRow(
                                         item: rows[r],
-                                        tone: _tones[(r + gi) % _tones.length],
+                                        tone: _tones[(r + gi) % _tones.length].sesuai(context),
                                         showDivider: r > 0,
                                         onTap: () => _openGrading(rows[r]),
                                       ),
@@ -405,7 +418,7 @@ class _GradingRow extends StatelessWidget {
     return Column(
       children: [
         if (showDivider)
-          const Divider(height: 1, thickness: 1, color: Color(0xFFF6E3CC)),
+          Divider(height: 1, thickness: 1, color: context.warna.tepi),
         InkWell(
           borderRadius: BorderRadius.circular(20),
           onTap: onTap,
@@ -446,9 +459,9 @@ class _GradingRow extends StatelessWidget {
                       ),
                       Text(
                         '${item.pendingEssayCount} esai · percobaan ${item.attemptNumber} · ${_sentLabel(item.submittedAt)}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
-                          color: AppColors.onSurfaceVariant,
+                          color: context.warna.teksKedua,
                         ),
                       ),
                     ],

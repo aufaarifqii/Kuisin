@@ -10,6 +10,7 @@ import 'prediksi_screen.dart';
 import 'rekap_kelas_screen.dart';
 import 'rekap_mapel_screen.dart';
 import 'rekap_providers.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 /// Halaman Rekap Nilai:
 ///
@@ -52,7 +53,7 @@ class _RekapScreenState extends ConsumerState<RekapScreen> {
     final tab = tersedia.contains(_tab) ? _tab : _Tab.mapel;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: Column(
         children: [
           _Hero(subtitle: _subtitle(tab, isWali)),
@@ -118,11 +119,11 @@ class _PemilihTab extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(5),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: context.warna.permukaan,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: const Color(0xFFF6E3CC), width: 2),
-          boxShadow: const [
-            BoxShadow(color: Color(0xFFF3DEC4), offset: Offset(0, 3)),
+          border: Border.all(color: context.warna.tepi, width: 2),
+          boxShadow: [
+            BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 3)),
           ],
         ),
         child: Row(
@@ -162,7 +163,7 @@ class _Tombol extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final warna =
-        aktif ? AppColors.onPrimaryContainer : AppColors.onSurfaceVariant;
+        aktif ? context.teksNada(AppColors.onPrimaryContainer) : context.warna.teksKedua;
 
     return GestureDetector(
       onTap: onTap,
@@ -170,7 +171,7 @@ class _Tombol extends StatelessWidget {
         duration: const Duration(milliseconds: 160),
         padding: const EdgeInsets.symmetric(vertical: 11),
         decoration: BoxDecoration(
-          color: aktif ? AppColors.primaryContainer : Colors.transparent,
+          color: aktif ? context.warna.aksenLembut : Colors.transparent,
           borderRadius: BorderRadius.circular(15),
         ),
         child: Row(

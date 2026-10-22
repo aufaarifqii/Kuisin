@@ -15,8 +15,8 @@ import 'rekap_excel_sheet.dart';
 import 'rekap_format.dart';
 import 'rekap_providers.dart';
 import 'rekap_table.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
-const _cream = Color(0xFFF6E3CC);
 
 /// Sisi wali kelas: menyusun satu buku rekap kelas dari rekap yang sudah
 /// dikirim para guru mapel.
@@ -155,7 +155,7 @@ class _BukanWaliKelas extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Padding(
         padding: EdgeInsets.all(32),
         child: Column(
@@ -176,7 +176,7 @@ class _BukanWaliKelas extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 height: 1.4,
-                color: AppColors.onSurfaceVariant,
+                color: context.warna.teksKedua,
               ),
             ),
           ],
@@ -191,7 +191,7 @@ class _BelumDisusun extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const PuffyCard(
+    return PuffyCard(
       child: Column(
         children: [
           KikoView(mood: KikoMood.semangat, size: 88),
@@ -208,7 +208,7 @@ class _BelumDisusun extends StatelessWidget {
             style: TextStyle(
               fontSize: 12.5,
               height: 1.4,
-              color: AppColors.onSurfaceVariant,
+              color: context.warna.teksKedua,
             ),
           ),
         ],
@@ -233,13 +233,13 @@ class _PilihKelas extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'KELAS YANG ANDA WALIKAN',
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w800,
             letterSpacing: .6,
-            color: AppColors.onSurfaceVariant,
+            color: context.warna.teksKedua,
           ),
         ),
         const Gap(10),
@@ -255,17 +255,17 @@ class _PilihKelas extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
                 decoration: BoxDecoration(
-                  color: on ? AppColors.primaryContainer : AppColors.surface,
+                  color: on ? context.warna.aksenLembut : context.warna.permukaan,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: on ? AppColors.primary : _cream,
+                    color: on ? AppColors.primary : context.warna.tepi,
                     width: on ? 3 : 2,
                   ),
                   boxShadow: [
                     BoxShadow(
                       color: on
-                          ? const Color(0xFFFFC79B)
-                          : const Color(0xFFF3DEC4),
+                          ? context.tepiNada(const Color(0xFFFFC79B))
+                          : context.warna.bayanganKartu,
                       offset: const Offset(0, 3),
                     ),
                   ],
@@ -276,7 +276,7 @@ class _PilihKelas extends StatelessWidget {
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
                     color:
-                        on ? AppColors.onPrimaryContainer : AppColors.onSurface,
+                        on ? context.teksNada(AppColors.onPrimaryContainer) : context.warna.teks,
                   ),
                 ),
               ),
@@ -303,27 +303,27 @@ class _StatusMapel extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: const Color(0xFFD1FAE5),
+            color: context.latarNada(const Color(0xFFD1FAE5)),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFA7F0CC), width: 2),
+            border: Border.all(color: context.tepiNada(const Color(0xFFA7F0CC)), width: 2),
           ),
           child: Row(
             children: [
-              const AppIcon(
+              AppIcon(
                 Icons.check_circle_rounded,
                 size: 20,
-                color: Color(0xFF065F46),
+                color: context.teksNada(const Color(0xFF065F46)),
               ),
               const Gap(10),
               Expanded(
                 child: Text(
                   'Lengkap — ${rekap.mapel.length} mata pelajaran sudah '
                   'mengirim rekapnya.',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
                     height: 1.4,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF065F46),
+                    color: context.teksNada(const Color(0xFF065F46)),
                   ),
                 ),
               ),
@@ -338,9 +338,9 @@ class _StatusMapel extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFF3CD),
+          color: context.latarNada(const Color(0xFFFFF3CD)),
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0xFFFFE08A), width: 2),
+          border: Border.all(color: context.tepiNada(const Color(0xFFFFE08A)), width: 2),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -360,19 +360,19 @@ class _StatusMapel extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 3),
                   child: Text(
                     '• ${m.nama} — ${m.guru}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.onSurfaceVariant,
+                      color: context.warna.teksKedua,
                     ),
                   ),
                 ),
               const Gap(4),
-              const Text(
+              Text(
                 'Susun ulang setelah guru-guru tersebut mengirim rekapnya.',
                 style: TextStyle(
                   fontSize: 11.5,
-                  color: AppColors.onSurfaceVariant,
+                  color: context.warna.teksKedua,
                 ),
               ),
             ],
@@ -502,14 +502,14 @@ class _TabelRekapKelas extends StatelessWidget {
           labelDuaBaris: true,
         ),
         const Gap(8),
-        const Text(
+        Text(
           'Diurutkan menurut peringkat. Ketuk baris siswa untuk mengisi '
           'jenis kelamin, '
           'dan tahan kepala kolom untuk melihat nama guru mapelnya.',
           style: TextStyle(
             fontSize: 11.5,
             height: 1.4,
-            color: AppColors.onSurfaceVariant,
+            color: context.warna.teksKedua,
           ),
         ),
       ],

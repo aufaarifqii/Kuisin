@@ -12,6 +12,7 @@ import '../../shared/widgets/icon_picker.dart';
 import 'quiz_form_parts.dart';
 import 'quiz_providers.dart';
 import '../../shared/widgets/ui_states.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class CreateQuizScreen extends ConsumerStatefulWidget {
   const CreateQuizScreen({super.key});
@@ -218,10 +219,10 @@ class _CreateQuizScreenState extends ConsumerState<CreateQuizScreen> {
                       child: QuizSectionLabel('Mata pelajaran yang berhak')),
                   Text(
                     '${_selectedSubjectIds.length} dipilih',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.primaryDark,
+                      color: context.warna.aksenTeks,
                     ),
                   ),
                 ],
@@ -255,9 +256,9 @@ class _CreateQuizScreenState extends ConsumerState<CreateQuizScreen> {
     final isLast = _step == 2;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: DecoratedBox(
-        decoration: quizFormBackground,
+        decoration: quizFormBackground(context),
         child: Column(
         children: [
           QuizFormHero(
@@ -285,9 +286,9 @@ class _CreateQuizScreenState extends ConsumerState<CreateQuizScreen> {
                   Expanded(
                     child: Button3D(
                       label: 'Kembali',
-                      color: AppColors.surface,
-                      shadowColor: const Color(0xFFF3DEC4),
-                      textColor: AppColors.onSurface,
+                      color: context.warna.permukaan,
+                      shadowColor: context.warna.bayanganKartu,
+                      textColor: context.warna.teks,
                       onPressed: _isLoading ? null : _back,
                     ),
                   ),

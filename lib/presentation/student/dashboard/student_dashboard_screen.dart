@@ -888,7 +888,7 @@ class _RecentAttemptRow extends StatelessWidget {
         ? context.teksNada(const Color(0xFF0B8A5F))
         : isPending
             ? context.teksNada(const Color(0xFFD97706))
-            : AppColors.statusExpired;
+            : context.teksNada(AppColors.statusExpired);
     final d = attempt.startedAt;
     final pct = attempt.scorePercentage;
     return GestureDetector(
@@ -1532,7 +1532,7 @@ class _AttemptsHistoryTabState extends ConsumerState<_AttemptsHistoryTab> {
                                     : context.teksNada(const Color(0xFF92400E)))
                                 : isPending
                                     ? context.teksNada(const Color(0xFFB45309))
-                                    : AppColors.statusExpired;
+                                    : context.teksNada(AppColors.statusExpired);
                             final dt = attempt.startedAt as DateTime;
 
                             return Padding(

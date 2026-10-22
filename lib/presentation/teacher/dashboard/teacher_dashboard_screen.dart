@@ -19,6 +19,7 @@ import '../quiz_management/quiz_providers.dart';
 import '../quiz_management/teacher_quiz_list_screen.dart';
 import '../rekap/rekap_screen.dart';
 import '../../shared/widgets/app_icon.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
 class TeacherDashboardScreen extends ConsumerStatefulWidget {
   const TeacherDashboardScreen({super.key});
@@ -107,7 +108,7 @@ class _TeacherDashboardScreenState
           duration: const Duration(seconds: 2),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          backgroundColor: AppColors.onSurface.withAlpha(230),
+          backgroundColor: context.warna.teks.withAlpha(230),
         ),
       );
       return false;
@@ -373,7 +374,7 @@ class _DashboardTab extends ConsumerWidget {
     const heroHeight = 208.0;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(teacherQuizzesProvider);
@@ -426,7 +427,7 @@ class _DashboardTab extends ConsumerWidget {
                             height: 64,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: AppColors.primaryContainer,
+                              color: context.warna.aksenLembut,
                               shape: BoxShape.circle,
                               border: Border.all(
                                   color: AppColors.primary, width: 5),
@@ -440,7 +441,7 @@ class _DashboardTab extends ConsumerWidget {
                             ),
                           ),
                           const Gap(14),
-                          const Expanded(
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -455,7 +456,7 @@ class _DashboardTab extends ConsumerWidget {
                                   'Ketuk untuk menilai jawaban esai siswa.',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: AppColors.onSurfaceVariant,
+                                    color: context.warna.teksKedua,
                                     height: 1.4,
                                   ),
                                 ),
@@ -497,9 +498,9 @@ class _DashboardTab extends ConsumerWidget {
                               data: (l) => '${l.length}',
                               orElse: () => '—',
                             ),
-                            bg: AppColors.primaryContainer,
-                            fg: AppColors.onPrimaryContainer,
-                            iconColor: AppColors.primaryDark,
+                            bg: context.warna.aksenLembut,
+                            fg: context.teksNada(AppColors.onPrimaryContainer),
+                            iconColor: context.warna.aksenTeks,
                             onTap: () => onSwitchTab(1),
                           )
  ),
@@ -515,9 +516,9 @@ class _DashboardTab extends ConsumerWidget {
                               data: (l) => '${l.length}',
                               orElse: () => '—',
                             ),
-                            bg: AppColors.secondaryContainer,
-                            fg: AppColors.onSecondaryContainer,
-                            iconColor: const Color(0xFF92400E),
+                            bg: context.latarNada(AppColors.secondaryContainer),
+                            fg: context.teksNada(AppColors.onSecondaryContainer),
+                            iconColor: context.teksNada(const Color(0xFF92400E)),
                             onTap: () => onSwitchTab(2),
                           )
  ),
@@ -534,9 +535,9 @@ class _DashboardTab extends ConsumerWidget {
                                   '${l.fold<int>(0, (sum, c) => sum + c.studentCount)}',
                               orElse: () => '—',
                             ),
-                            bg: AppColors.successContainer,
-                            fg: const Color(0xFF065F46),
-                            iconColor: const Color(0xFF065F46),
+                            bg: context.warna.suksesLembut,
+                            fg: context.teksNada(const Color(0xFF065F46)),
+                            iconColor: context.teksNada(const Color(0xFF065F46)),
                             onTap: () => onSwitchTab(2),
                           )
  ),
@@ -595,12 +596,12 @@ class _DashboardTab extends ConsumerWidget {
                         ),
                         GestureDetector(
                           onTap: () => onSwitchTab(1),
-                          child: const Text(
+                          child: Text(
                             'Semua Kuis',
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w800,
-                              color: AppColors.primaryDark,
+                              color: context.warna.aksenTeks,
                             ),
                           ),
                         ),
@@ -610,14 +611,14 @@ class _DashboardTab extends ConsumerWidget {
                     quizzesAsync.maybeWhen(
                       data: (list) {
                         if (list.isEmpty) {
-                          return const PuffyCard(
+                          return PuffyCard(
                             padding: EdgeInsets.all(18),
                             child: Text(
                               'Belum ada kuis. Buat kuis pertamamu!',
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.onSurfaceVariant,
+                                color: context.warna.teksKedua,
                               ),
                             ),
                           );
@@ -650,17 +651,17 @@ class _DashboardTab extends ConsumerWidget {
                                           const Gap(2),
                                           Text(
                                             '${q.questionCount} soal',
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                               fontSize: 12,
-                                              color: AppColors.onSurfaceVariant,
+                                              color: context.warna.teksKedua,
                                             ),
                                           ),
                                         ],
                                       ),
                                     ),
-                                    const AppIcon(
+                                    AppIcon(
                                       Icons.chevron_right_rounded,
-                                      color: AppColors.onSurfaceVariant,
+                                      color: context.warna.teksKedua,
                                     ),
                                   ],
                                 ),
@@ -706,7 +707,7 @@ class _StatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return PuffyCard(
       color: bg,
-      borderColor: Colors.white,
+      borderColor: context.warna.permukaan,
       shadowColor: Colors.black.withAlpha(18),
       radius: 22,
       padding: const EdgeInsets.all(12),
@@ -757,19 +758,19 @@ class _ActionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(24);
-    final fg = primary ? Colors.white : AppColors.onSurface;
+    final fg = primary ? Colors.white : context.warna.teks;
     return Container(
       decoration: BoxDecoration(
-        color: primary ? AppColors.primary : AppColors.surface,
+        color: primary ? AppColors.primary : context.warna.permukaan,
         borderRadius: radius,
         border: primary
             ? null
-            : Border.all(color: const Color(0xFFF6E3CC), width: 2),
+            : Border.all(color: context.warna.tepi, width: 2),
         boxShadow: [
           BoxShadow(
             color: primary
                 ? const Color(0xFFC24A00)
-                : const Color(0xFFF3DEC4),
+                : context.warna.bayanganKartu,
             offset: const Offset(0, 5),
           ),
         ],

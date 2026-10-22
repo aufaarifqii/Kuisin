@@ -7,8 +7,8 @@ import '../../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/button_3d.dart';
 import 'rekap_excel.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
-const _cream = Color(0xFFF6E3CC);
 const _kunciNamaSekolah = 'rekap_nama_sekolah';
 
 /// Menanyakan nama sekolah (untuk judul buku rekap) dan pilihan
@@ -115,9 +115,9 @@ class _SheetExcelState extends State<_SheetExcel> {
           margin: const EdgeInsets.all(12),
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: context.warna.permukaan,
             borderRadius: BorderRadius.circular(26),
-            border: Border.all(color: _cream, width: 2),
+            border: Border.all(color: context.warna.tepi, width: 2),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -130,10 +130,10 @@ class _SheetExcelState extends State<_SheetExcel> {
               const Gap(4),
               Text(
                 widget.namaFile,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.onSurfaceVariant,
+                  color: context.warna.teksKedua,
                 ),
               ),
               const Gap(14),
@@ -199,7 +199,7 @@ class _TombolPilihan extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: _cream, width: 2),
+            border: Border.all(color: context.warna.tepi, width: 2),
           ),
           child: Row(
             children: [
@@ -219,9 +219,9 @@ class _TombolPilihan extends StatelessWidget {
                     const Gap(2),
                     Text(
                       keterangan,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.onSurfaceVariant,
+                        color: context.warna.teksKedua,
                       ),
                     ),
                   ],
@@ -247,9 +247,9 @@ class TombolEksporExcel extends StatelessWidget {
       icon: Icons.save_alt_rounded,
       height: 48,
       fontSize: 15,
-      color: AppColors.surface,
-      textColor: AppColors.onSurface,
-      shadowColor: const Color(0xFFF3DEC4),
+      color: context.warna.permukaan,
+      textColor: context.warna.teks,
+      shadowColor: context.warna.bayanganKartu,
       onPressed: onPressed,
     );
   }

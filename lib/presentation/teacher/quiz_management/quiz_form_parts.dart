@@ -9,16 +9,15 @@ import '../class_management/class_providers.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/kiko_view.dart';
 import '../../shared/widgets/ui_states.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
-const _cream = Color(0xFFF6E3CC);
-const _shadow = Color(0xFFF3DEC4);
 
 /// Latar gradasi lembut untuk layar buat / edit kuis.
-const quizFormBackground = BoxDecoration(
+BoxDecoration quizFormBackground(BuildContext context) => BoxDecoration(
   gradient: LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFFFFEBDC), Color(0xFFFDF8EE)],
+    colors: [context.warna.aksenLembut, context.warna.latar],
     stops: [0, 0.22],
   ),
 );
@@ -46,10 +45,10 @@ class QuizFormHero extends StatelessWidget {
           Tooltip(
             message: 'Kembali',
             child: Material(
-              color: Colors.white,
+              color: context.warna.permukaan,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
-                side: const BorderSide(color: _cream, width: 2),
+                side: BorderSide(color: context.warna.tepi, width: 2),
               ),
               child: InkWell(
                 borderRadius: BorderRadius.circular(16),
@@ -82,9 +81,9 @@ class QuizFormHero extends StatelessWidget {
                   subtitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.onSurfaceVariant,
+                    color: context.warna.teksKedua,
                   ),
                 ),
               ],
@@ -114,7 +113,7 @@ class QuizStepper extends StatelessWidget {
             child: Container(
               height: 3,
               margin: const EdgeInsets.only(bottom: 22),
-              color: done ? AppColors.success : _cream,
+              color: done ? AppColors.success : context.warna.tepi,
             ),
           );
         }
@@ -131,11 +130,11 @@ class QuizStepper extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: done
                     ? AppColors.success
-                    : (on ? AppColors.primary : AppColors.surface),
+                    : (on ? AppColors.primary : context.warna.permukaan),
                 border: Border.all(
                   color: done
-                      ? const Color(0xFF0B8A5F)
-                      : (on ? AppColors.primaryDark : _cream),
+                      ? context.teksNada(const Color(0xFF0B8A5F))
+                      : (on ? context.warna.aksenTeks : context.warna.tepi),
                   width: 2,
                 ),
                 boxShadow: on
@@ -153,7 +152,7 @@ class QuizStepper extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
-                        color: on ? Colors.white : AppColors.onSurfaceVariant,
+                        color: on ? Colors.white : context.warna.teksKedua,
                       ),
                     ),
             ),
@@ -164,7 +163,7 @@ class QuizStepper extends StatelessWidget {
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color:
-                    (on || done) ? AppColors.onSurface : AppColors.onSurfaceVariant,
+                    (on || done) ? context.warna.teks : context.warna.teksKedua,
               ),
             ),
           ],
@@ -181,11 +180,11 @@ class QuizSectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
         text.toUpperCase(),
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w800,
           letterSpacing: .6,
-          color: AppColors.onSurfaceVariant,
+          color: context.warna.teksKedua,
         ),
       );
 }
@@ -204,9 +203,9 @@ class QuizFormDock extends StatelessWidget {
         20,
         14 + MediaQuery.of(context).padding.bottom,
       ),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: _cream, width: 2)),
+      decoration: BoxDecoration(
+        color: context.warna.permukaan,
+        border: Border(top: BorderSide(color: context.warna.tepi, width: 2)),
       ),
       child: child,
     );
@@ -257,7 +256,7 @@ class AccessMethodPicker extends StatelessWidget {
             for (var i = 0; i < items.length; i++) ...[
               if (i > 0) const Gap(12),
               Expanded(
-                child: _tile(items[i].$1, items[i].$2, items[i].$3),
+                child: _tile(context, items[i].$1, items[i].$2, items[i].$3),
               ),
             ],
           ],
@@ -265,15 +264,15 @@ class AccessMethodPicker extends StatelessWidget {
         const Gap(10),
         Row(
           children: [
-            const AppIcon(Icons.info_outline_rounded,
-                size: 16, color: AppColors.onSurfaceVariant),
+            AppIcon(Icons.info_outline_rounded,
+                size: 16, color: context.warna.teksKedua),
             const Gap(8),
             Expanded(
               child: Text(
                 accessMethodHint(value),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
-                  color: AppColors.onSurfaceVariant,
+                  color: context.warna.teksKedua,
                 ),
               ),
             ),
@@ -283,7 +282,7 @@ class AccessMethodPicker extends StatelessWidget {
     );
   }
 
-  Widget _tile(QuizAccessMethod m, String label, IconData icon) {
+  Widget _tile(BuildContext context, QuizAccessMethod m, String label, IconData icon) {
     final on = value == m;
     return GestureDetector(
       onTap: () => onChanged(m),
@@ -295,15 +294,15 @@ class AccessMethodPicker extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
             decoration: BoxDecoration(
-              color: on ? AppColors.primaryContainer : AppColors.surface,
+              color: on ? context.warna.aksenLembut : context.warna.permukaan,
               borderRadius: BorderRadius.circular(22),
               border: Border.all(
-                color: on ? AppColors.primary : _cream,
+                color: on ? AppColors.primary : context.warna.tepi,
                 width: on ? 3 : 2,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: on ? const Color(0xFFC24A00) : _shadow,
+                  color: on ? const Color(0xFFC24A00) : context.warna.bayanganKartu,
                   offset: const Offset(0, 4),
                 ),
               ],
@@ -314,14 +313,14 @@ class AccessMethodPicker extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: on ? AppColors.primary : AppColors.surfaceVariant,
+                    color: on ? AppColors.primary : context.warna.permukaanLembut,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Center(
                     child: AppIcon(
                       icon,
                       size: 22,
-                      color: on ? Colors.white : AppColors.primaryDark,
+                      color: on ? Colors.white : context.warna.aksenTeks,
                     ),
                   ),
                 ),
@@ -346,7 +345,7 @@ class AccessMethodPicker extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColors.primary,
                   shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 2),
+                  border: Border.all(color: context.warna.permukaan, width: 2),
                 ),
                 child: const Center(
                   child: AppIcon(Icons.check_rounded,
@@ -443,23 +442,23 @@ class _JenisQuizPickerState extends State<JenisQuizPicker> {
             runSpacing: 10,
             children: [
               for (final j in QuizJenis.values)
-                SizedBox(width: w, child: _tile(j)),
+                SizedBox(width: w, child: _tile(context, j)),
             ],
           );
         }),
         if (jenis == null) ...[
           const Gap(10),
-          const Row(
+          Row(
             children: [
               AppIcon(Icons.info_outline_rounded,
-                  size: 16, color: AppColors.onSurfaceVariant),
+                  size: 16, color: context.warna.teksKedua),
               Gap(8),
               Expanded(
                 child: Text(
                   'Belum dipilih. Kuis ini tidak akan masuk rekap nilai semester.',
                   style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.onSurfaceVariant,
+                    color: context.warna.teksKedua,
                   ),
                 ),
               ),
@@ -502,10 +501,10 @@ class _JenisQuizPickerState extends State<JenisQuizPicker> {
                   padding: const EdgeInsets.only(top: 4),
                   child: Text(
                     _keterangan(jenis),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       height: 1.4,
-                      color: AppColors.onSurfaceVariant,
+                      color: context.warna.teksKedua,
                     ),
                   ),
                 ),
@@ -548,7 +547,7 @@ class _JenisQuizPickerState extends State<JenisQuizPicker> {
         'rekap dihitung.';
   }
 
-  Widget _tile(QuizJenis jenis) {
+  Widget _tile(context, QuizJenis jenis) {
     final on = widget.value == jenis;
     // Angka pada kartu mengikuti bobot yang sedang diketik guru.
     final tampil = on ? (_terbaca(_bobotCtrl.text) ?? jenis.bobot) : jenis.bobot;
@@ -560,15 +559,15 @@ class _JenisQuizPickerState extends State<JenisQuizPicker> {
         height: 54,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
-          color: on ? AppColors.primaryContainer : AppColors.surface,
+          color: on ? context.warna.aksenLembut : context.warna.permukaan,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: on ? AppColors.primary : _cream,
+            color: on ? AppColors.primary : context.warna.tepi,
             width: on ? 3 : 2,
           ),
           boxShadow: [
             BoxShadow(
-              color: on ? const Color(0xFFFFC79B) : _shadow,
+              color: on ? context.tepiNada(const Color(0xFFFFC79B)) : context.warna.bayanganKartu,
               offset: const Offset(0, 3),
             ),
           ],
@@ -578,7 +577,7 @@ class _JenisQuizPickerState extends State<JenisQuizPicker> {
             AppIcon(
               _icons[jenis] ?? Icons.assignment_outlined,
               size: 20,
-              color: on ? AppColors.primaryDark : AppColors.onSurfaceVariant,
+              color: on ? context.warna.aksenTeks : context.warna.teksKedua,
             ),
             const Gap(10),
             Expanded(
@@ -591,7 +590,7 @@ class _JenisQuizPickerState extends State<JenisQuizPicker> {
                   fontWeight: FontWeight.w800,
                   height: 1.15,
                   color:
-                      on ? AppColors.onPrimaryContainer : AppColors.onSurface,
+                      on ? context.teksNada(AppColors.onPrimaryContainer) : context.warna.teks,
                 ),
               ),
             ),
@@ -600,7 +599,7 @@ class _JenisQuizPickerState extends State<JenisQuizPicker> {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w900,
-                color: on ? AppColors.primary : AppColors.onSurfaceVariant,
+                color: on ? AppColors.primary : context.warna.teksKedua,
               ),
             ),
           ],
@@ -631,7 +630,7 @@ class SubjectPicker extends ConsumerWidget {
           return Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: AppColors.warningContainer,
+              color: context.latarNada(AppColors.warningContainer),
               borderRadius: BorderRadius.circular(18),
             ),
             child: const Text(
@@ -655,15 +654,15 @@ class SubjectPicker extends ConsumerWidget {
                   height: 54,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(
-                    color: on ? AppColors.primaryContainer : AppColors.surface,
+                    color: on ? context.warna.aksenLembut : context.warna.permukaan,
                     borderRadius: BorderRadius.circular(18),
                     border: Border.all(
-                      color: on ? AppColors.primary : _cream,
+                      color: on ? AppColors.primary : context.warna.tepi,
                       width: 2,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: on ? const Color(0xFFFFC79B) : _shadow,
+                        color: on ? context.tepiNada(const Color(0xFFFFC79B)) : context.warna.bayanganKartu,
                         offset: const Offset(0, 3),
                       ),
                     ],
@@ -674,12 +673,12 @@ class SubjectPicker extends ConsumerWidget {
                         width: 22,
                         height: 22,
                         decoration: BoxDecoration(
-                          color: on ? AppColors.primary : Colors.white,
+                          color: on ? AppColors.primary : context.warna.permukaan,
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
                             color: on
-                                ? AppColors.primaryDark
-                                : AppColors.outline,
+                                ? context.warna.aksenTeks
+                                : context.tepiNada(AppColors.outline),
                             width: 2,
                           ),
                         ),
@@ -699,8 +698,8 @@ class SubjectPicker extends ConsumerWidget {
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: on
-                                ? AppColors.onPrimaryContainer
-                                : AppColors.onSurface,
+                                ? context.teksNada(AppColors.onPrimaryContainer)
+                                : context.warna.teks,
                           ),
                         ),
                       ),
@@ -742,10 +741,10 @@ class QuizTimeSettings extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: context.warna.permukaan,
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: _cream, width: 2),
-            boxShadow: const [BoxShadow(color: _shadow, offset: Offset(0, 4))],
+            border: Border.all(color: context.warna.tepi, width: 2),
+            boxShadow: [BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 4))],
           ),
           child: Row(
             children: [
@@ -753,11 +752,11 @@ class QuizTimeSettings extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceVariant,
+                  color: context.warna.permukaanLembut,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const AppIcon(Icons.timer_outlined,
-                    color: AppColors.primaryDark),
+                child: AppIcon(Icons.timer_outlined,
+                    color: context.warna.aksenTeks),
               ),
               const Gap(12),
               Expanded(
@@ -773,9 +772,9 @@ class QuizTimeSettings extends StatelessWidget {
                       hasTimeLimit
                           ? 'Hitung mundur otomatis'
                           : 'Tanpa batas waktu (bebas)',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.onSurfaceVariant,
+                        color: context.warna.teksKedua,
                       ),
                     ),
                   ],

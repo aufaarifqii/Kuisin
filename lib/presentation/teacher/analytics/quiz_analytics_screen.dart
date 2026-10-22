@@ -14,8 +14,8 @@ import '../../shared/widgets/puffy_card.dart';
 import 'analytics_providers.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/motion.dart';
+import '../../../core/theme/warna_kuisin.dart';
 
-const _cream = Color(0xFFF6E3CC);
 
 class QuizAnalyticsScreen extends ConsumerWidget {
   const QuizAnalyticsScreen({super.key, required this.quizId});
@@ -30,13 +30,13 @@ class QuizAnalyticsScreen extends ConsumerWidget {
         const <String, PrediksiSoal>{};
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.warna.latar,
       body: DecoratedBox(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFEBDC), Color(0xFFFDF8EE)],
+            colors: [context.warna.aksenLembut, context.warna.latar],
             stops: [0, 0.25],
           ),
         ),
@@ -54,7 +54,7 @@ class QuizAnalyticsScreen extends ConsumerWidget {
             child: analyticsAsync.when(
               data: (analytics) {
                 if (analytics.totalGradedAttempts == 0) {
-                  return const Center(
+                  return Center(
                     child: Padding(
                       padding: EdgeInsets.all(32),
                       child: Column(
@@ -75,7 +75,7 @@ class QuizAnalyticsScreen extends ConsumerWidget {
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 13,
-                              color: AppColors.onSurfaceVariant,
+                              color: context.warna.teksKedua,
                               height: 1.4,
                             ),
                           ),
@@ -90,9 +90,9 @@ class QuizAnalyticsScreen extends ConsumerWidget {
                   children: [
                     Text(
                       'Berdasarkan ${analytics.totalGradedAttempts} pengerjaan dari ${analytics.totalParticipants} siswa',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.onSurfaceVariant,
+                        color: context.warna.teksKedua,
                       ),
                     ),
                     const Gap(14),
@@ -152,13 +152,13 @@ class QuizAnalyticsScreen extends ConsumerWidget {
                               padding: const EdgeInsets.all(14),
                               decoration: BoxDecoration(
                                 color: hard
-                                    ? AppColors.errorContainer.withAlpha(90)
-                                    : AppColors.surfaceVariant,
+                                    ? context.warna.galatLembut.withAlpha(90)
+                                    : context.warna.permukaanLembut,
                                 borderRadius: BorderRadius.circular(18),
                                 border: Border.all(
                                   color: hard
-                                      ? const Color(0xFFFBC2C2)
-                                      : _cream,
+                                      ? context.tepiNada(const Color(0xFFFBC2C2))
+                                      : context.warna.tepi,
                                   width: 2,
                                 ),
                               ),
@@ -205,17 +205,17 @@ class QuizAnalyticsScreen extends ConsumerWidget {
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 8, vertical: 3),
                                           decoration: BoxDecoration(
-                                            color: const Color(0xFFFEE2E2),
+                                            color: context.latarNada(const Color(0xFFFEE2E2)),
                                             borderRadius:
                                                 BorderRadius.circular(20),
                                           ),
-                                          child: const Row(
+                                          child: Row(
                                             mainAxisSize: MainAxisSize.min,
                                             children: [
                                               AppIcon(
                                                   Icons.warning_amber_rounded,
                                                   size: 12,
-                                                  color: Color(0xFF991B1B)),
+                                                  color: context.teksNada(const Color(0xFF991B1B))),
                                               Gap(4),
                                               Text('Sulit',
                                                   style: TextStyle(
@@ -223,7 +223,7 @@ class QuizAnalyticsScreen extends ConsumerWidget {
                                                       fontWeight:
                                                           FontWeight.w800,
                                                       color:
-                                                          Color(0xFF991B1B))),
+                                                          context.teksNada(const Color(0xFF991B1B)))),
                                             ],
                                           ),
                                         ),
@@ -245,7 +245,7 @@ class QuizAnalyticsScreen extends ConsumerWidget {
                                     child: LinearProgressIndicator(
                                       minHeight: 8,
                                       value: item.accuracyPercentage / 100,
-                                      backgroundColor: Colors.white,
+                                      backgroundColor: context.warna.permukaan,
                                       valueColor:
                                           AlwaysStoppedAnimation(accent),
                                     ),
@@ -373,10 +373,10 @@ class _AnalyticsHero extends StatelessWidget {
         Tooltip(
           message: tip,
           child: Material(
-            color: Colors.white,
+            color: context.warna.permukaan,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: const BorderSide(color: Color(0xFFF6E3CC), width: 2),
+              side: BorderSide(color: context.warna.tepi, width: 2),
             ),
             child: InkWell(
               borderRadius: BorderRadius.circular(16),
@@ -414,9 +414,9 @@ class _AnalyticsHero extends StatelessWidget {
                 ),
                 Text(
                   subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.onSurfaceVariant,
+                    color: context.warna.teksKedua,
                   ),
                 ),
               ],
@@ -482,7 +482,7 @@ class _SummaryCard extends StatelessWidget {
                       value: v,
                       strokeWidth: 12,
                       strokeCap: StrokeCap.round,
-                      backgroundColor: const Color(0xFFFFEBDC),
+                      backgroundColor: context.warna.aksenLembut,
                       color: const Color(0xFFFF6B00),
                     ),
                   ),
@@ -495,11 +495,11 @@ class _SummaryCard extends StatelessWidget {
                             fontSize: 26,
                             fontWeight: FontWeight.w900,
                             height: 1)),
-                    const Text('rata-rata',
+                    Text('rata-rata',
                         style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.onSurfaceVariant)),
+                            color: context.warna.teksKedua)),
                   ],
                 ),
               ],
@@ -515,18 +515,18 @@ class _SummaryCard extends StatelessWidget {
                       child: _mini(
                           'Lulus',
                           '${analytics.passingRate.round()}%',
-                          const Color(0xFFD1FAE5),
-                          const Color(0xFFA7F0CC),
-                          const Color(0xFF065F46)),
+                          context.latarNada(const Color(0xFFD1FAE5)),
+                          context.tepiNada(const Color(0xFFA7F0CC)),
+                          context.teksNada(const Color(0xFF065F46))),
                     ),
                     const Gap(8),
                     Expanded(
                       child: _mini(
                           'Tertinggi',
                           '${analytics.highestScore.round()}',
-                          const Color(0xFFFFF3CD),
-                          const Color(0xFFFFE08A),
-                          const Color(0xFF4A3200)),
+                          context.latarNada(const Color(0xFFFFF3CD)),
+                          context.tepiNada(const Color(0xFFFFE08A)),
+                          context.teksNada(const Color(0xFF4A3200))),
                     ),
                   ],
                 ),
@@ -536,9 +536,9 @@ class _SummaryCard extends StatelessWidget {
                   child: _mini(
                       'Terendah',
                       '${analytics.lowestScore.round()}',
-                      const Color(0xFFFEE2E2),
-                      const Color(0xFFFBC2C2),
-                      const Color(0xFF991B1B)),
+                      context.latarNada(const Color(0xFFFEE2E2)),
+                      context.tepiNada(const Color(0xFFFBC2C2)),
+                      context.teksNada(const Color(0xFF991B1B))),
                 ),
               ],
             ),
@@ -553,16 +553,16 @@ class _Podium extends StatelessWidget {
   const _Podium({required this.students});
   final List<StudentAttemptSummary> students;
 
-  Widget _place(StudentAttemptSummary? st, int rank) {
+  Widget _place(BuildContext context, StudentAttemptSummary? st, int rank) {
     if (st == null) return const Expanded(child: SizedBox());
     final first = rank == 1;
     final height = first ? 80.0 : (rank == 2 ? 56.0 : 40.0);
     final blockColor = first
         ? const Color(0xFFFFB800)
-        : (rank == 2 ? const Color(0xFFE5E7EB) : const Color(0xFFF2C9A0));
+        : (rank == 2 ? context.latarNada(const Color(0xFFE5E7EB)) : context.tepiNada(const Color(0xFFF2C9A0)));
     final textColor = first
         ? const Color(0xFF1A1200)
-        : (rank == 2 ? const Color(0xFF111827) : const Color(0xFF3B2410));
+        : (rank == 2 ? context.teksNada(const Color(0xFF111827)) : context.teksNada(const Color(0xFF3B2410)));
     final name = st.studentName.trim().isEmpty ? 'Siswa' : st.studentName.trim();
     final size = first ? 50.0 : 42.0;
     return Expanded(
@@ -574,12 +574,12 @@ class _Podium extends StatelessWidget {
             height: size,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: first ? const Color(0xFFFFB800) : Colors.white,
+              color: first ? const Color(0xFFFFB800) : context.warna.permukaan,
               shape: BoxShape.circle,
               border: Border.all(
                   color: first
                       ? const Color(0xFFE5A100)
-                      : const Color(0xFFF6E3CC),
+                      : context.warna.tepi,
                   width: 2),
             ),
             child: Text(
@@ -587,7 +587,7 @@ class _Podium extends StatelessWidget {
               style: TextStyle(
                 fontSize: first ? 18 : 15,
                 fontWeight: FontWeight.w900,
-                color: first ? const Color(0xFF1A1200) : const Color(0xFFD95200),
+                color: first ? const Color(0xFF1A1200) : context.warna.aksenTeks,
               ),
             ),
           ),
@@ -634,31 +634,31 @@ class _Podium extends StatelessWidget {
   Widget build(BuildContext context) {
     StudentAttemptSummary? at(int i) => i < students.length ? students[i] : null;
     return PuffyCard(
-      color: const Color(0xFFFFEBDC),
-      borderColor: const Color(0xFFFFD2AE),
-      shadowColor: const Color(0xFFFFC79B),
+      color: context.warna.aksenLembut,
+      borderColor: context.warna.tepiAksen,
+      shadowColor: context.tepiNada(const Color(0xFFFFC79B)),
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'PERINGKAT TERATAS',
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w800,
               letterSpacing: .6,
-              color: Color(0xFF4A1C00),
+              color: context.teksNada(const Color(0xFF4A1C00)),
             ),
           ),
           const Gap(8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              _place(at(1), 2),
+              _place(context, at(1), 2),
               const Gap(8),
-              _place(at(0), 1),
+              _place(context, at(0), 1),
               const Gap(8),
-              _place(at(2), 3),
+              _place(context, at(2), 3),
             ],
           ),
         ],
@@ -707,9 +707,9 @@ class _SectionTitle extends StatelessWidget {
               ),
               Text(
                 subtitle,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
-                  color: AppColors.onSurfaceVariant,
+                  color: context.warna.teksKedua,
                 ),
               ),
             ],
@@ -747,7 +747,7 @@ class _RankRow extends StatelessWidget {
 
     return Column(
       children: [
-        if (showDivider) const Divider(height: 1, color: _cream),
+        if (showDivider) Divider(height: 1, color: context.warna.tepi),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Row(
@@ -757,7 +757,7 @@ class _RankRow extends StatelessWidget {
                 height: 34,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: isTop3 ? _medals[rank] : AppColors.surfaceVariant,
+                  color: isTop3 ? _medals[rank] : context.warna.permukaanLembut,
                   shape: BoxShape.circle,
                 ),
                 child: Text(
@@ -765,7 +765,7 @@ class _RankRow extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w900,
-                    color: isTop3 ? Colors.white : AppColors.onSurfaceVariant,
+                    color: isTop3 ? Colors.white : context.warna.teksKedua,
                   ),
                 ),
               ),
@@ -785,9 +785,9 @@ class _RankRow extends StatelessWidget {
                     ),
                     Text(
                       'Percobaan ${student.attemptNumber} • ${student.submittedAt.day}/${student.submittedAt.month}/${student.submittedAt.year}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
-                        color: AppColors.onSurfaceVariant,
+                        color: context.warna.teksKedua,
                       ),
                     ),
                     const Gap(3),
@@ -829,8 +829,8 @@ class _RankRow extends StatelessWidget {
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: pass
-                      ? AppColors.successContainer
-                      : AppColors.errorContainer,
+                      ? context.warna.suksesLembut
+                      : context.warna.galatLembut,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
@@ -891,10 +891,10 @@ class _ScoreDistributionChart extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
                       labels[idx],
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.onSurfaceVariant,
+                        color: context.warna.teksKedua,
                       ),
                     ),
                   );
@@ -912,9 +912,9 @@ class _ScoreDistributionChart extends StatelessWidget {
                 if (value == value.roundToDouble() && value % 2 == 0) {
                   return Text(
                     '${value.toInt()}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10,
-                      color: AppColors.onSurfaceVariant,
+                      color: context.warna.teksKedua,
                     ),
                   );
                 }
@@ -934,7 +934,7 @@ class _ScoreDistributionChart extends StatelessWidget {
           drawVerticalLine: false,
           horizontalInterval: 1,
           getDrawingHorizontalLine: (value) => FlLine(
-            color: _cream,
+            color: context.warna.tepi,
             strokeWidth: 1,
           ),
         ),
@@ -947,7 +947,7 @@ class _ScoreDistributionChart extends StatelessWidget {
             barRods: [
               BarChartRodData(
                 toY: count,
-                color: isPeak ? AppColors.primary : const Color(0xFFFFC79B),
+                color: isPeak ? AppColors.primary : context.tepiNada(const Color(0xFFFFC79B)),
                 width: 30,
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(10),
@@ -987,9 +987,9 @@ void _showViolationLogDialog(BuildContext context, StudentAttemptSummary student
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
           ),
           const Gap(12),
-          const Text(
+          Text(
             'Rincian Log Waktu Pindah Aplikasi:',
-            style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
+            style: TextStyle(fontSize: 12, color: context.warna.teksKedua),
           ),
           const Gap(8),
           ConstrainedBox(
@@ -1039,7 +1039,7 @@ class _TebakanKesulitan extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    const kecil = TextStyle(fontSize: 11, color: AppColors.onSurfaceVariant);
+    final kecil = TextStyle(fontSize: 11, color: context.warna.teksKedua);
     final asli = p.kesulitanAsli;
     final admin = ref.watch(isAdminProvider).valueOrNull ?? false;
     return Wrap(
@@ -1122,7 +1122,7 @@ class _BagianCurangState extends ConsumerState<_BagianCurang> {
             loading: () => const SkeletonList(count: 1, label: 'Memeriksa percobaan...'),
             error: (err, _) => Text(
               '$err'.replaceFirst('Exception: ', ''),
-              style: const TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
+              style: TextStyle(fontSize: 12, color: context.warna.teksKedua),
             ),
             data: (semua) {
               // AI belum terlatih: tampilkan semua supaya guru bisa memberi
@@ -1173,7 +1173,7 @@ class _BagianCurangState extends ConsumerState<_BagianCurang> {
                     'dari Anda dipakai untuk melatih ${admin ? 'SVM' : 'AI'} '
                     'dengan kasus nyata saat Anda menekan "Perbarui tebakan" '
                     'di Rekap → Prediksi.',
-                    style: TextStyle(fontSize: 11, height: 1.4, color: AppColors.onSurfaceVariant),
+                    style: TextStyle(fontSize: 11, height: 1.4, color: context.warna.teksKedua),
                   ),
                 ],
               );
@@ -1228,10 +1228,10 @@ class _BarisPercobaan extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: p.perluDicek ? const Color(0xFFFFF5F5) : AppColors.surfaceVariant,
+        color: p.perluDicek ? context.latarNada(const Color(0xFFFFF5F5)) : context.warna.permukaanLembut,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: p.perluDicek ? const Color(0xFFFBC2C2) : _cream,
+          color: p.perluDicek ? context.tepiNada(const Color(0xFFFBC2C2)) : context.warna.tepi,
           width: 2,
         ),
       ),
@@ -1252,15 +1252,15 @@ class _BarisPercobaan extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEE2E2),
+                    color: context.latarNada(const Color(0xFFFEE2E2)),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: const Text(
+                  child: Text(
                     'Perlu dicek',
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF991B1B),
+                      color: context.teksNada(const Color(0xFF991B1B)),
                     ),
                   ),
                 ),
@@ -1268,9 +1268,9 @@ class _BarisPercobaan extends StatelessWidget {
           ),
           const Gap(6),
           if (alasan.isEmpty)
-            const Text(
+            Text(
               'Tidak ada pola yang mencolok.',
-              style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant),
+              style: TextStyle(fontSize: 12, color: context.warna.teksKedua),
             )
           else
             for (final a in alasan)
