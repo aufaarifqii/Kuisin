@@ -1,0 +1,369 @@
+// Edge Function: generate-quiz
+// Membuat soal kuis dengan Google Gemini.
+//
+// Aplikasi memanggil fungsi ini BERTAHAP untuk jumlah soal yang banyak
+// (maks. UKURAN_TAHAP soal per panggilan) dan mengirim soal yang sudah
+// jadi lewat `hindari`, supaya tahap berikutnya tidak mengulangnya.
+// Satu panggilan besar berisiko melewati batas waktu Edge Function dan
+// keluaran JSON-nya terpotong.
+//
+// Secrets:
+//   GEMINI_API_KEY          wajib
+//   GEMINI_MODEL            opsional, model utama (bawaan: gemini-3.1-flash-lite)
+//   GEMINI_MODEL_CADANGAN   opsional, dipakai bila model utama terus sibuk atau
+//                           tidak tersedia untuk key ini
+//
+// Jangan pakai model yang "berpikir" lama (mis. gemini-3.8-flash): 20 soal
+// memakan >150 detik dan Supabase memutus fungsinya (HTTP 546).
+
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+const UKURAN_TAHAP = 20;
+const MODEL_BAWAAN = "gemini-3.1-flash-lite";
+
+// Supabase memutus Edge Function di 150 detik tanpa pesan yang jelas.
+// Hentikan sendiri lebih awal supaya guru dapat pesan yang bisa dipahami.
+const BATAS_WAKTU_MS = 110_000;
+
+// Jeda sebelum mencoba ulang saat Gemini sibuk. Totalnya dijaga kecil
+// supaya masih jauh di bawah batas waktu Edge Function.
+const JEDA_ULANG_MS = [2000, 5000];
+
+type Lampiran = { base64_data?: string; mime_type?: string };
+
+type HasilGemini =
+  | { ok: true; teks: string }
+  | { ok: false; status: number; detail: string };
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
+
+  try {
+    // ── 1. Autentikasi ───────────────────────────────────────────
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) return jsonError(401, "Unauthorized: Token tidak ditemukan");
+
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL") ?? "",
+      Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+      { global: { headers: { Authorization: authHeader } } }
+    );
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) return jsonError(401, "Unauthorized: Token JWT tidak valid");
+
+    // ── 2. Parameter ─────────────────────────────────────────────
+    const body = await req.json();
+    const { topic, difficulty, include_multiple_choice, include_essay } = body;
+    const total = Math.min(Number(body.total) || 0, UKURAN_TAHAP);
+
+    if (!topic || !difficulty || total < 1) {
+      return jsonError(400, "Bad Request: Parameter topic, difficulty, dan total diwajibkan");
+    }
+
+    const typesAllowed: string[] = [];
+    if (include_multiple_choice) typesAllowed.push("Pilihan Ganda");
+    if (include_essay) typesAllowed.push("Esai");
+    if (typesAllowed.length === 0) {
+      return jsonError(400, "Bad Request: Harus memilih setidaknya satu tipe soal");
+    }
+
+    // Soal yang sudah dibuat di tahap sebelumnya (dipotong agar prompt tetap ringkas).
+    const hindari: string[] = Array.isArray(body.hindari)
+      ? body.hindari
+          .filter((s: unknown) => typeof s === "string" && s.trim())
+          .slice(-80)
+          .map((s: string) => s.trim().slice(0, 160))
+      : [];
+
+    // ── 3. API key dari Supabase Secrets (bukan dari database/aplikasi) ──
+    const geminiApiKey = (Deno.env.get("GEMINI_API_KEY") || "")
+      .replace(/^</, "").replace(/>$/, "").trim();
+    if (!geminiApiKey) {
+      return jsonError(500, "Server Error: GEMINI_API_KEY belum dikonfigurasi di Supabase Secrets");
+    }
+
+    // ── 4. Susun prompt & lampiran ───────────────────────────────
+    const lampiran: Lampiran[] = Array.isArray(body.attachments)
+      ? body.attachments
+      : (body.attachment ? [body.attachment] : []);
+    const lampiranSah = lampiran.filter((a) => a?.base64_data && a?.mime_type);
+
+    const prompt = susunPrompt({
+      topic,
+      difficulty,
+      total,
+      typesAllowed,
+      adaLampiran: lampiranSah.length > 0,
+      hindari,
+    });
+
+    const parts: unknown[] = [{ text: prompt }];
+    for (const a of lampiranSah) {
+      parts.push({ inlineData: { data: a.base64_data, mimeType: a.mime_type } });
+    }
+
+    // ── 5. Panggil Gemini, coba ulang bila sedang sibuk ──────────
+    const modelUtama = Deno.env.get("GEMINI_MODEL")?.trim() || MODEL_BAWAAN;
+    const cadanganEnv = Deno.env.get("GEMINI_MODEL_CADANGAN")?.trim();
+    const modelCadangan = cadanganEnv && cadanganEnv !== modelUtama ? cadanganEnv : undefined;
+    const tenggat = Date.now() + BATAS_WAKTU_MS;
+
+    // Bila ada cadangan, model utama cukup dicoba sekali: saat Google
+    // "high demand", tiap penolakan memakan ±10 detik dan lonjakannya
+    // bertahan beberapa menit, jadi mengulang hanya membuang waktu.
+    let hasil = modelCadangan
+      ? await panggilGemini(modelUtama, parts, geminiApiKey, tenggat)
+      : await panggilDenganUlang(modelUtama, parts, geminiApiKey, tenggat);
+    // 403/404: model tidak tersedia untuk key ini, cadangan mungkin bisa.
+    const perluCadangan = bisaDiulang(hasil.status) || hasil.status === 403 || hasil.status === 404;
+    if (!hasil.ok && perluCadangan && modelCadangan) {
+      console.warn(`Model ${modelUtama} gagal (${hasil.status}), beralih ke ${modelCadangan}`);
+      hasil = await panggilDenganUlang(modelCadangan, parts, geminiApiKey, tenggat);
+    }
+
+    if (!hasil.ok) {
+      console.error(`Gemini gagal (${hasil.status}):`, hasil.detail);
+      return pesanGagalGemini(hasil.status);
+    }
+
+    // ── 6. Baca keluaran JSON ────────────────────────────────────
+    const questions = bacaSoal(hasil.teks);
+    if (questions === null) {
+      console.error("Keluaran Gemini bukan JSON yang valid:", hasil.teks.slice(0, 500));
+      return jsonError(502, "AI mengirim jawaban yang tidak bisa dibaca. Silakan coba lagi.", {
+        kode: "ai_format",
+        bisa_diulang: true,
+      });
+    }
+
+    return new Response(JSON.stringify({ questions }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  } catch (err) {
+    console.error("Unexpected Edge Function Error:", err);
+    return jsonError(500, "Terjadi kesalahan internal saat membuat soal.");
+  }
+});
+
+// ── Prompt ─────────────────────────────────────────────────────────
+
+function susunPrompt(o: {
+  topic: string;
+  difficulty: string;
+  total: number;
+  typesAllowed: string[];
+  adaLampiran: boolean;
+  hindari: string[];
+}): string {
+  // Aturan soal dokumen hanya dipakai bila memang ada lampiran. Tanpa
+  // lampiran, aturan itu membingungkan AI (menyuruhnya mencari dokumen
+  // yang tidak ada) dan justru memancing jawaban mengarang.
+  const aturanSumber = o.adaLampiran
+    ? `1. PERIKSA DENGAN TELITI seluruh gambar atau dokumen yang dilampirkan. Buat soal HANYA dari isi lampiran tersebut, dipandu oleh arahan guru di atas.
+2. DILARANG mengarang fakta yang tidak ada di lampiran.`
+    : `1. Tidak ada dokumen terlampir. Buat soal dari pengetahuan yang akurat dan sesuai kurikulum sekolah di Indonesia untuk topik/arahan di atas.
+2. Jika arahan guru masih umum (misalnya hanya menyebut nama mata pelajaran), pilih materi yang lazim diajarkan di sekolah dan variasikan subtopiknya.
+3. Pastikan setiap kunci jawaban benar. Untuk soal hitungan, periksa ulang perhitungannya.`;
+
+  const aturanHindari = o.hindari.length
+    ? `\nSoal berikut SUDAH dibuat sebelumnya. JANGAN membuat soal yang sama atau sangat mirip dengannya:\n${
+        o.hindari.map((s) => `- ${s}`).join("\n")
+      }\n`
+    : "";
+
+  return `Anda adalah asisten pembuat kuis edukasi berbahasa Indonesia untuk guru sekolah.
+Tugas Anda: buat TEPAT ${o.total} butir soal kuis berdasarkan materi/arahan guru berikut:
+"""
+${o.topic}
+"""
+
+ATURAN SUMBER MATERI:
+${aturanSumber}
+
+ATURAN UMUM:
+- DILARANG membuat soal yang duplikat.
+- DILARANG membuat opsi jawaban yang duplikat dalam satu soal.
+- Untuk rumus matematika, tulis dalam format teks linear yang mudah dibaca (misal: x^2 + 3x - 4 = 0).
+${aturanHindari}
+Ketentuan Tipe Soal:
+- Tingkat Kesulitan: ${o.difficulty}
+- Tipe Soal yang Harus Anda Buat: HANYA ${o.typesAllowed.join(" dan ")}
+- JIKA hanya "Pilihan Ganda" yang diizinkan, SEMUA ${o.total} soal WAJIB bertipe "multiple_choice".
+- JIKA hanya "Esai" yang diizinkan, SEMUA ${o.total} soal WAJIB bertipe "essay".
+- JIKA keduanya diizinkan, buat kombinasi proporsional.
+
+Struktur Pilihan Ganda (multiple_choice):
+- Tepat 4 opsi jawaban unik, tanpa awalan "A.", "B.", "C.", atau "D.".
+- "correct_answer" harus sama persis dengan salah satu opsi.
+
+Format Output WAJIB berupa JSON Array murni tanpa awalan/akhiran markdown dengan skema:
+[
+  {
+    "type": "multiple_choice",
+    "question": "Pertanyaan pilihan ganda di sini...",
+    "options": ["Opsi Unik 1", "Opsi Unik 2", "Opsi Unik 3", "Opsi Unik 4"],
+    "correct_answer": "Opsi Unik 1",
+    "explanation": "Penjelasan di sini..."
+  },
+  {
+    "type": "essay",
+    "question": "Pertanyaan esai di sini...",
+    "options": [],
+    "correct_answer": "",
+    "explanation": "Penjelasan/kunci jawaban esai..."
+  }
+]`;
+}
+
+// ── Pemanggilan Gemini ─────────────────────────────────────────────
+
+/** 429 = batas laju, 500/503 = server Google sibuk/bermasalah, 504 = kehabisan waktu. */
+function bisaDiulang(status: number): boolean {
+  return status === 429 || status === 500 || status === 503 || status === 504;
+}
+
+/** Sisa waktu minimum agar satu panggilan Gemini masih masuk akal dicoba. */
+const SISA_MINIMUM_MS = 15_000;
+
+async function panggilGemini(
+  model: string,
+  parts: unknown[],
+  apiKey: string,
+  tenggat: number,
+): Promise<HasilGemini> {
+  let res: Response;
+  try {
+    res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: "POST",
+        // Kunci lewat header, bukan query string, supaya tidak ikut tercatat di log URL.
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            temperature: 0.1, // kecil agar tidak berhalusinasi
+          },
+        }),
+        signal: AbortSignal.timeout(Math.max(1, tenggat - Date.now())),
+      },
+    );
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "TimeoutError") {
+      return { ok: false, status: 504, detail: `${model} melewati batas waktu` };
+    }
+    // Gangguan jaringan ke Google: perlakukan seperti server sibuk.
+    return { ok: false, status: 503, detail: String(err) };
+  }
+
+  if (!res.ok) return { ok: false, status: res.status, detail: await res.text() };
+
+  const data = await res.json();
+  const kandidat = data?.candidates?.[0];
+  const teks = kandidat?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "";
+
+  if (!teks) {
+    // Tidak ada teks: biasanya diblokir filter keamanan Gemini.
+    const alasan = kandidat?.finishReason ?? data?.promptFeedback?.blockReason ?? "tanpa alasan";
+    return { ok: false, status: 422, detail: `Keluaran kosong (${alasan})` };
+  }
+  return { ok: true, teks };
+}
+
+async function panggilDenganUlang(
+  model: string,
+  parts: unknown[],
+  apiKey: string,
+  tenggat: number,
+): Promise<HasilGemini> {
+  if (tenggat - Date.now() < SISA_MINIMUM_MS) {
+    return { ok: false, status: 504, detail: "waktu habis sebelum mencoba " + model };
+  }
+  let hasil = await panggilGemini(model, parts, apiKey, tenggat);
+  for (const jeda of JEDA_ULANG_MS) {
+    if (hasil.ok || !bisaDiulang(hasil.status)) break;
+    // Model yang sudah kehabisan waktu tidak akan lebih cepat bila diulang.
+    if (hasil.status === 504 || tenggat - Date.now() < jeda + SISA_MINIMUM_MS) break;
+    await new Promise((r) => setTimeout(r, jeda));
+    hasil = await panggilGemini(model, parts, apiKey, tenggat);
+  }
+  return hasil;
+}
+
+function pesanGagalGemini(status: number): Response {
+  if (status === 503 || status === 500) {
+    return jsonError(503, "Server AI Google sedang sibuk. Tunggu sebentar lalu coba lagi.", {
+      kode: "ai_sibuk",
+      bisa_diulang: true,
+    });
+  }
+  if (status === 504) {
+    return jsonError(504, "AI terlalu lama merespons. Coba lagi, atau kurangi jumlah soal.", {
+      kode: "ai_lambat",
+      bisa_diulang: true,
+    });
+  }
+  if (status === 429) {
+    return jsonError(429, "Batas pemakaian AI sedang tercapai. Tunggu sekitar satu menit lalu coba lagi.", {
+      kode: "ai_kuota",
+      bisa_diulang: true,
+    });
+  }
+  if (status === 422) {
+    return jsonError(422, "AI menolak membuat soal dari materi ini. Coba ubah kata-kata arahannya.", {
+      kode: "ai_diblokir",
+      bisa_diulang: false,
+    });
+  }
+  if (status === 400 || status === 403 || status === 404) {
+    return jsonError(500, "Konfigurasi AI di server bermasalah (API key atau nama model). Hubungi admin.", {
+      kode: "ai_konfigurasi",
+      bisa_diulang: false,
+    });
+  }
+  return jsonError(502, "Gagal menghubungi AI. Silakan coba lagi.", {
+    kode: "ai_gagal",
+    bisa_diulang: true,
+  });
+}
+
+// ── Membaca keluaran ───────────────────────────────────────────────
+
+function bacaSoal(teks: string): unknown[] | null {
+  // Kadang Gemini tetap membungkus dengan ```json ... ``` walau diminta tidak.
+  const bersih = teks.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  let data: unknown;
+  try {
+    data = JSON.parse(bersih);
+  } catch {
+    return null;
+  }
+  const daftar = Array.isArray(data)
+    ? data
+    : (data as { questions?: unknown })?.questions;
+  if (!Array.isArray(daftar)) return null;
+
+  // Buang butir yang rusak: tanpa pertanyaan, atau pilihan ganda tanpa opsi.
+  return daftar.filter((q) => {
+    const s = q as { type?: string; question?: unknown; options?: unknown };
+    if (typeof s?.question !== "string" || !s.question.trim()) return false;
+    if (s.type === "essay") return true;
+    return Array.isArray(s.options) && s.options.length >= 2;
+  });
+}
+
+function jsonError(status: number, message: string, extra: Record<string, unknown> = {}) {
+  return new Response(JSON.stringify({ error: message, ...extra }), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}
