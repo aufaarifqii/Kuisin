@@ -46,6 +46,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  fake_async: ^1.3.0
   build_runner: ^2.4.13
   riverpod_generator: ^2.6.2
   custom_lint: ^0.7.5
