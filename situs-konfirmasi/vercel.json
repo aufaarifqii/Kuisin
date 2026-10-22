@@ -20,14 +20,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "kuisin-konfirmasi-email.vercel.app"
         }
       ],
-      "destination": "https://www.kuisinku.my.id/:path*",
+      "destination": "https://www.kuisinku.my.id/$1",
       "permanent": true
     }
   ]
