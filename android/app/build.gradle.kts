@@ -34,6 +34,12 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            // R8 dimatikan: shared_preferences_android dipanggil dari Dart lewat
+            // JNI (nama kelas/metode Kotlin dicari saat runtime). R8 membuang dan
+            // mengganti nama kelas-kelas itu sehingga Supabase.initialize() gagal
+            // dan APK rilis berhenti di layar hitam (debug tidak terkena).
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 }

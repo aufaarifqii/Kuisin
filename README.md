@@ -91,6 +91,8 @@ copy build\app\outputs\flutter-apk\app-release.apk situs-konfirmasi\unduh\kuisin
 
 Lalu commit & push; Vercel menayangkannya di `https://www.kuisinku.my.id/unduh/kuisin.apk`. APK rilis berisi ARM 32-bit + 64-bit (x86 dibuang di `android/app/build.gradle.kts`). **Jangan** build dengan `--target-platform` satu ABI: HP Android 32-bit akan memasang APK itu lalu layar hitam.
 
+Dua hal di `android/` yang wajib tetap ada agar APK rilis tidak berhenti di layar hitam: izin `INTERNET` di `src/main/AndroidManifest.xml` (manifest debug memilikinya, jadi kekurangannya tidak terlihat saat `flutter run`), dan R8 dimatikan (`isMinifyEnabled = false`) karena `shared_preferences_android` dipanggil lewat JNI. Selalu uji APK rilis di HP sungguhan sebelum diunggah: `adb install -r` lalu buka aplikasinya.
+
 ---
 
 ## 👥 Manajemen Peran Pengguna (Guru, Siswa, Admin)
