@@ -12,7 +12,7 @@ import '../shared/widgets/kiko_view.dart';
 import '../shared/widgets/kuisin_button.dart';
 import '../shared/widgets/kuisin_text_field.dart';
 
-/// Dibuka dari link "Lupa Kata Sandi" di email. Supabase sudah memasukkan
+/// Dibuka setelah kode "Lupa Kata Sandi" dari email terverifikasi. Supabase sudah memasukkan
 /// pengguna dengan sesi pemulihan; di sini ia wajib membuat sandi baru
 /// sebelum bisa memakai aplikasi.
 class ResetPasswordScreen extends StatefulWidget {
@@ -69,7 +69,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             : e.message.toLowerCase().contains('password')
                 ? 'Kata sandi terlalu lemah. Gunakan minimal 8 karakter '
                     'berisi huruf dan angka.'
-                : 'Link reset sudah tidak berlaku. Minta link baru dari halaman masuk.';
+                : 'Sesi reset sudah habis. Minta kode baru dari halaman masuk.';
       });
     } catch (_) {
       if (!mounted) return;

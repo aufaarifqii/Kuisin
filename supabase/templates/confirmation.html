@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Konfirmasi Email Kuisin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light dark; supported-color-schemes: light dark; }
+  /* Mode gelap: warna gelap Kuisin (PRD §3.2), sama dengan reset_password.html. */
+  @media (prefers-color-scheme: dark) {
+    .halaman { background-color: #1B1410 !important; }
+    .kartu { background-color: #261C16 !important; border-color: #4A382C !important; }
+    .t-utama { color: #F6EADF !important; }
+    .t-kedua { color: #C4AE9F !important; }
+    .t-judul { color: #FFB27A !important; }
+    .kotak-info { background-color: #3A2F14 !important; border-color: #6E5A1E !important; color: #F3DFA6 !important; }
+    .kotak-lembut { background-color: #2F231B !important; color: #F6EADF !important; }
+    .garis { border-color: #4A382C !important; }
+    .tautan { color: #FF9A4D !important; }
+    .kaki { color: #9C8678 !important; }
+  }
+</style>
+</head>
+<body class="halaman" style="margin:0;padding:0;background-color:#FDF8EE;">
+  <!-- Teks pratinjau (muncul di daftar kotak masuk, tidak terlihat di isi email) -->
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+    Akunmu sudah siap, tinggal satu ketukan lagi untuk membukanya!
+  </div>
+
+  <table role="presentation" class="halaman" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FDF8EE;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;">
+
+          <!-- Kepala oranye -->
+          <tr>
+            <td align="center" style="background-color:#FF6B00;background-image:linear-gradient(135deg,#FF8A1F,#FF5500);border-radius:28px 28px 0 0;padding:32px 24px 28px;">
+              <div style="font-family:'Poppins',Arial,sans-serif;font-size:34px;line-height:40px;font-weight:800;color:#FFFFFF;letter-spacing:-0.5px;">Kuisin</div>
+              <div style="font-family:'Poppins',Arial,sans-serif;font-size:14px;line-height:20px;font-weight:600;color:#FFFFFF;margin-top:4px;">Belajar seru, progres terukur.</div>
+            </td>
+          </tr>
+
+          <!-- Kartu isi -->
+          <tr>
+            <td class="kartu t-utama" style="background-color:#FFFFFF;border:2px solid #F6E3CC;border-top:0;border-radius:0 0 28px 28px;padding:28px 24px 28px;font-family:'Poppins',Arial,sans-serif;color:#2E1E17;">
+
+              <!-- (Opsional) Maskot: unggah kiko_senyum.png ke Supabase Storage (bucket publik),
+                   lalu hapus tanda komentar di bawah dan ganti URL-nya.
+              <div style="text-align:center;">
+                <img src="https://PROYEKMU.supabase.co/storage/v1/object/public/assets/kiko_senyum.png"
+                     width="96" height="96" alt="" style="display:inline-block;border:0;width:96px;height:96px;">
+              </div>
+              -->
+
+              <h1 class="t-utama" style="margin:4px 0 6px;font-size:22px;line-height:30px;font-weight:800;text-align:center;color:#2E1E17;">Tinggal Satu Ketukan!</h1>
+              <p class="t-kedua" style="margin:0 0 22px;font-size:14px;line-height:22px;font-weight:500;text-align:center;color:#756055;">
+                Hore, kamu resmi bergabung di Kuisin! Sebelum petualangan belajarmu dimulai,
+                kami cuma perlu memastikan <strong class="t-utama" style="color:#2E1E17;">{{ .Email }}</strong> memang milikmu.
+              </p>
+
+              <!-- Tombol utama (gaya tombol 3D Kuisin) -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+                <tr>
+                  <td align="center" style="background-color:#FF6B00;border-radius:20px;border-bottom:4px solid #C24A00;">
+                    <a href="{{ .ConfirmationURL }}" target="_blank"
+                       style="display:inline-block;padding:15px 32px;font-family:'Poppins',Arial,sans-serif;font-size:16px;line-height:20px;font-weight:800;color:#FFFFFF;text-decoration:none;border-radius:20px;">
+                      Aktifkan Akunku &rarr;
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Info masa berlaku -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;">
+                <tr>
+                  <td class="kotak-info" style="background-color:#FFF3CD;border:2px solid #FFE08A;border-radius:18px;padding:14px 16px;font-size:13px;line-height:20px;color:#4A3200;">
+                    <strong>Jangan ditunda, ya!</strong> Tautan ini cuma berlaku 15 menit dan hanya bisa dipakai sekali.
+                    Setelah aktif, buka lagi aplikasi Kuisin lalu masuk dengan email dan kata sandimu.
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Yang bisa dilakukan setelah aktif -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;">
+                <tr>
+                  <td class="kotak-lembut" style="background-color:#FFF5EA;border-radius:18px;padding:14px 16px;font-size:13px;line-height:22px;color:#2E1E17;">
+                    <strong class="t-judul" style="display:block;margin-bottom:4px;color:#4A1C00;">Yang menunggumu di dalam:</strong>
+                    &bull; <strong>Kelas seru</strong>, gabung pakai kode dari gurumu<br>
+                    &bull; <strong>Kuis menantang</strong>, nilai pilihan ganda langsung keluar<br>
+                    &bull; <strong>Jejak prestasi</strong> untuk melihat seberapa jauh kamu berkembang
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Peringatan keamanan -->
+              <p class="t-kedua" style="margin:20px 0 0;font-size:13px;line-height:21px;color:#756055;">
+                <strong class="t-utama" style="color:#2E1E17;">Tautan ini khusus untukmu.</strong> Jangan teruskan ke siapa pun, ya. Tim Kuisin tidak akan pernah meminta kata sandi atau tautan ini darimu.
+              </p>
+              <p class="t-kedua" style="margin:12px 0 0;font-size:13px;line-height:21px;color:#756055;">
+                Merasa tidak pernah mendaftar? Santai saja, abaikan email ini. Tanpa ketukan di tombol tadi, akun tidak akan pernah aktif.
+              </p>
+
+              <!-- Tautan cadangan -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="garis" style="margin-top:22px;border-top:2px dashed #F3E3D0;">
+                <tr>
+                  <td class="t-kedua" style="padding-top:16px;font-size:12px;line-height:19px;color:#756055;">
+                    Tombolnya tidak mau diketuk? Salin tautan ini lalu buka di browser:<br>
+                    <a href="{{ .ConfirmationURL }}" target="_blank" class="tautan" style="color:#D95200;word-break:break-all;">{{ .ConfirmationURL }}</a>
+                  </td>
+                </tr>
+              </table>
+
+              <p class="t-utama" style="margin:22px 0 0;font-size:14px;line-height:22px;color:#2E1E17;">
+                Sampai jumpa di kelas,<br>
+                <strong>Tim Kuisin</strong>
+              </p>
+            </td>
+          </tr>
+
+          <!-- Kaki -->
+          <tr>
+            <td align="center" class="kaki" style="padding:20px 16px 0;font-family:'Poppins',Arial,sans-serif;font-size:11px;line-height:17px;color:#A08C80;">
+              Email ini dikirim otomatis, mohon tidak dibalas.<br>
+              &copy; Kuisin &middot; Belajar seru, progres terukur.
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

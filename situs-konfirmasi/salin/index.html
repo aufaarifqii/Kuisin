@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>Salin Kode Kuisin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FDF8EE;
+      --surface: #FFFFFF;
+      --surface-2: #FFF5EA;
+      --primary: #FF6B00;
+      --primary-shadow: #C24A00;
+      --label: #D95200;
+      --text: #2E1E17;
+      --muted: #756055;
+      --edge: #F6E3CC;
+      --edge-code: #FFD2AE;
+      --success: #10B981;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1B1410;
+        --surface: #261C16;
+        --surface-2: #2F231B;
+        --label: #FF9A4D;
+        --text: #F6EADF;
+        --muted: #C4AE9F;
+        --edge: #4A382C;
+        --edge-code: #7A4A26;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', system-ui, sans-serif;
+    }
+    .kartu {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 3px solid var(--edge);
+      border-radius: 32px;
+      box-shadow: 0 7px 0 var(--edge);
+      padding: 28px 22px 26px;
+      text-align: center;
+    }
+    .merek { font-size: 28px; font-weight: 900; color: var(--primary); }
+    h1 { margin: 10px 0 6px; font-size: 22px; font-weight: 900; }
+    p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); font-weight: 600; }
+    .kotak {
+      margin: 20px 0 18px;
+      padding: 16px 10px 14px;
+      background: var(--surface-2);
+      border: 2px solid var(--edge-code);
+      border-radius: 22px;
+    }
+    .label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--label);
+    }
+    .kode {
+      margin-top: 6px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 10px;
+      padding-left: 10px;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+    button {
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 20px;
+      border-bottom: 5px solid var(--primary-shadow);
+      background: var(--primary);
+      color: #fff;
+      font: 900 17px 'Nunito', system-ui, sans-serif;
+      cursor: pointer;
+    }
+    button:active { transform: translateY(2px); border-bottom-width: 3px; }
+    button.berhasil { background: var(--success); border-bottom-color: #0B8A60; }
+    .petunjuk { margin-top: 16px; font-size: 14px; }
+    .petunjuk b { color: var(--text); }
+    .tersembunyi { display: none; }
+  </style>
+</head>
+<body>
+  <main class="kartu">
+    <div class="merek">Kuisin</div>
+
+    <section id="ada-kode">
+      <h1>Salin Kode Verifikasi</h1>
+      <p>Ketuk tombol di bawah, lalu kembali ke aplikasi Kuisin.</p>
+      <div class="kotak">
+        <div class="label">Kode verifikasi</div>
+        <div class="kode" id="kode"></div>
+      </div>
+      <button id="salin" type="button">Salin Kode</button>
+      <p class="petunjuk">Di aplikasi Kuisin, buka layar <b>Masukkan Kode</b> lalu tekan <b>Tempel kode</b>.</p>
+    </section>
+
+    <section id="tanpa-kode" class="tersembunyi">
+      <h1>Kode tidak ditemukan</h1>
+      <p>Buka halaman ini dari tombol <b>Salin Kode</b> di email Kuisin, atau ketik kodenya langsung di aplikasi.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // Kode dikirim lewat bagian # di alamat, yang tidak pernah sampai ke server.
+      var kode = (window.location.hash.replace(/^#/, '').match(/^\d{4,10}$/) || [])[0];
+      if (window.location.hash) history.replaceState(null, '', window.location.pathname);
+
+      if (!kode) {
+        document.getElementById('ada-kode').classList.add('tersembunyi');
+        document.getElementById('tanpa-kode').classList.remove('tersembunyi');
+        return;
+      }
+      document.getElementById('kode').textContent = kode;
+
+      var tombol = document.getElementById('salin');
+      function berhasil() {
+        tombol.textContent = 'Tersalin! Kembali ke Kuisin';
+        tombol.classList.add('berhasil');
+      }
+      function caraLama() {
+        var t = document.createElement('textarea');
+        t.value = kode;
+        t.setAttribute('readonly', '');
+        t.style.position = 'fixed';
+        t.style.opacity = '0';
+        document.body.appendChild(t);
+        t.select();
+        try { if (document.execCommand('copy')) berhasil(); } catch (e) {}
+        document.body.removeChild(t);
+      }
+      tombol.addEventListener('click', function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(kode).then(berhasil, caraLama);
+        } else {
+          caraLama();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -59,6 +59,15 @@ supabase functions deploy --project-ref YOUR_PROJECT_REF
 ### 3. Konfigurasi Auth (Lupa Kata Sandi)
 Link reset kata sandi di email membuka aplikasi lewat deep link `id.kuisin.kuisin://reset-password`. Daftarkan URL ini di **Authentication → URL Configuration → Redirect URLs**. Tanpa ini, Supabase mengarahkan link ke Site URL dan pengguna tidak bisa membuat sandi baru.
 
+Email reset berisi **kode** (diketik di layar *Masukkan Kode*, bisa dari perangkat mana pun) dan **tombol link** (hanya di HP tempat reset diminta). Template email ada di [`supabase/templates/`](supabase/templates/):
+
+| Template di Supabase (Authentication → Emails → Templates) | File | Subject |
+|---|---|---|
+| Reset Password | `reset_password.html` | `{{ .Token }} adalah kode verifikasi Kuisin-mu` |
+| Confirm signup | `confirmation.html` | `Aktifkan akun Kuisin-mu` |
+
+Pengaturan yang harus cocok dengan teks template (**Authentication → Sign In / Providers → Email**): **Email OTP length = 6**, **Email OTP expiration = 900** detik (15 menit). Email dikirim lewat SMTP sendiri (Gmail + App Password) di **Authentication → Emails → SMTP Settings**.
+
 ---
 
 ### 4. Menjalankan Aplikasi Flutter

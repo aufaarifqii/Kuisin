@@ -12,6 +12,7 @@ import '../../../core/router/app_router.dart';
 import '../shared/widgets/kuisin_text_field.dart';
 import '../shared/widgets/kuisin_button.dart';
 import '../shared/widgets/app_icon.dart';
+import 'verify_reset_code_screen.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -136,7 +137,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Masukkan email terdaftar Anda. Kami akan mengirimkan instruksi pemulihan kata sandi ke email tersebut.',
+                'Masukkan email terdaftar Anda. Kami akan mengirimkan kode untuk membuat kata sandi baru.',
                 style: TextStyle(fontSize: 13, color: AppColors.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
@@ -192,14 +193,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           Navigator.pop(dialogCtx);
                         }
 
+                        // Lanjut ke layar input kode dari email.
                         if (mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Instruksi reset kata sandi telah dikirim ke $email. Periksa email Anda.',
-                              ),
-                              backgroundColor: AppColors.success,
-                              duration: const Duration(seconds: 4),
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  VerifyResetCodeScreen(email: email),
                             ),
                           );
                         }
@@ -220,7 +219,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         color: AppColors.white,
                       ),
                     )
-                  : const Text('Kirim Link Reset'),
+                  : const Text('Kirim Kode'),
             ),
           ],
         ),
