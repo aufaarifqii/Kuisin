@@ -32,6 +32,11 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Link id.kuisin.kuisin://... ditangani supabase_flutter (app_links),
+                 bukan oleh router Flutter; tanpa ini keduanya berebut link. -->
+            <meta-data
+              android:name="flutter_deeplinking_enabled"
+              android:value="false" />
             <!-- Link "Lupa Kata Sandi" dari email; lihat
                  SupabaseConfig.passwordResetRedirect. -->
             <intent-filter>

@@ -1,7 +1,17 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Kunci tanda tangan rilis. android/key.properties (tidak di-commit) menunjuk
+// ke keystore di luar repo. APK yang dibagikan ke siswa WAJIB ditandatangani
+// kunci ini: kunci berbeda membuat siswa harus menghapus aplikasi dulu.
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
 }
 
 android {
@@ -29,11 +39,20 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("release") {
+            keyAlias = keystoreProperties["keyAlias"] as String?
+            keyPassword = keystoreProperties["keyPassword"] as String?
+            storeFile = (keystoreProperties["storeFile"] as String?)?.let { file(it) }
+            storePassword = keystoreProperties["storePassword"] as String?
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Gagal build bila key.properties tidak ada, supaya tidak pernah
+            // terbit APK bertanda tangan debug.
+            signingConfig = signingConfigs.getByName("release")
             // R8 dimatikan: shared_preferences_android dipanggil dari Dart lewat
             // JNI (nama kelas/metode Kotlin dicari saat runtime). R8 membuang dan
             // mengganti nama kelas-kelas itu sehingga Supabase.initialize() gagal
