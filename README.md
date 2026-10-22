@@ -82,6 +82,15 @@ flutter run \
   --dart-define=SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
 ```
 
+### 5. Rilis APK ke situs
+
+```bash
+flutter build apk --release
+copy build\app\outputs\flutter-apk\app-release.apk situs-konfirmasi\unduh\kuisin.apk
+```
+
+Lalu commit & push; Vercel menayangkannya di `https://www.kuisinku.my.id/unduh/kuisin.apk`. APK rilis berisi ARM 32-bit + 64-bit (x86 dibuang di `android/app/build.gradle.kts`). **Jangan** build dengan `--target-platform` satu ABI: HP Android 32-bit akan memasang APK itu lalu layar hitam.
+
 ---
 
 ## 👥 Manajemen Peran Pengguna (Guru, Siswa, Admin)
