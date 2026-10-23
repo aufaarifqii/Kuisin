@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FDF8EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1B1410" media="(prefers-color-scheme: dark)">
   <title>Kuisin · Aplikasi Kuis Interaktif untuk Siswa dan Guru</title>
   <meta name="description" content="Kuisin: aplikasi kuis interaktif untuk sekolah. Siswa mengerjakan kuis dari HP, guru membuat soal, menilai, dan memantau perkembangan belajar. Unduh gratis untuk Android.">
   <link rel="canonical" href="https://www.kuisinku.my.id/">
@@ -51,180 +53,549 @@
         window.location.replace('/konfirmasi/' + q + h);
       }
     })();
+    document.documentElement.classList.add('js');
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
   <style>
+    /* ============ Token warna Kuisin (sama dengan aplikasi) ============ */
     :root {
-      --bg: #FDF8EE;
-      --surface: #FFFFFF;
-      --surface-2: #FFF5EA;
-      --primary: #FF6B00;
-      --primary-dark: #D95200;
-      --primary-shadow: #C24A00;
-      --text: #2E1E17;
-      --muted: #756055;
-      --edge: #F6E3CC;
-      --chip: #FFEBDC;
-      --info-bg: #FFF3CD;
-      --info-edge: #FFE08A;
-      --info-text: #4A3200;
-      --lingkar: #FFEBDC;
+      --krem: #FDF8EE;            /* latar halaman, "kanvas hangat" */
+      --putih: #FFFFFF;           /* kartu & gelembung masuk */
+      --krem-2: #FFF5EA;
+      --panel: #FFEFDF;           /* panel ilustrasi fitur */
+      --oranye: #FF6B00;          /* satu-satunya warna aksi */
+      --oranye-tua: #D95200;
+      --oranye-bayang: #C24A00;
+      --peach: #FFEBDC;           /* gelembung keluar (pesan kita) */
+      --emas: #FFB800;
+      --emas-lembut: #FFF3CD;
+      --hijau: #10B981;
+      --teks: #2E1E17;
+      --teks-2: #756055;
+      --garis: #F3E8DD;
+      --bingkai-hp: #2E1E17;
+      --info-teks: #4A3200;
+      --bayang-gelembung: 0 1px 1.5px rgba(46, 30, 23, .13);
+      --peach-steep: #FBE1D1;
+      --sienna: #5D2A1A;
+      --garis-tebal: #EADACD;
+      --emas-teks: #B07A00;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #1B1410;
-        --surface: #261C16;
-        --surface-2: #2F231B;
-        --primary-dark: #FF9A4D;
-        --text: #F6EADF;
-        --muted: #C4AE9F;
-        --edge: #4A382C;
-        --chip: #3A2619;
-        --info-bg: #3A2F14;
-        --info-edge: #6E5A1E;
-        --info-text: #F3DFA6;
-        --lingkar: #F6E3CC;
+        --krem: #1B1410;
+        --putih: #261C16;
+        --krem-2: #2F231B;
+        --panel: #2A1D15;
+        --oranye-tua: #FF9A4D;
+        --peach: #4A2A16;
+        --emas-lembut: #3A2F14;
+        --teks: #F6EADF;
+        --teks-2: #C4AE9F;
+        --garis: #3A2C22;
+        --bingkai-hp: #0E0A07;
+        --info-teks: #F3DFA6;
+        --bayang-gelembung: 0 1px 1.5px rgba(0, 0, 0, .5);
+        --peach-steep: #3A2216;
+        --sienna: #FFCDB2;
+        --garis-tebal: #4A382C;
+        --emas-teks: #FFB800;
       }
     }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Nunito', system-ui, sans-serif;
-      font-weight: 600;
-      line-height: 1.55;
+      margin: 0; overflow-x: clip;
+      background: var(--krem); color: var(--teks);
+      font-family: 'Nunito', system-ui, sans-serif; font-weight: 600;
+      font-size: 18px; line-height: 1.39;
     }
     a { color: inherit; }
-    .wadah { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    img { display: block; }
+    .wadah { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    @media (max-width: 640px) { .wadah { padding: 0 16px; } }
 
-    /* Kepala */
-    header {
-      position: sticky; top: 0; z-index: 10;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 2px solid var(--edge);
-    }
-    header .wadah { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .merek { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 24px; font-weight: 900; color: var(--primary); }
-    .merek img { width: 36px; height: 36px; border-radius: 10px; }
-    nav { display: flex; align-items: center; gap: 18px; font-size: 15px; }
-    nav a.tautan { text-decoration: none; color: var(--muted); font-weight: 800; }
-    nav a.tautan:hover { color: var(--primary-dark); }
-    @media (max-width: 640px) { nav a.tautan { display: none; } }
+    /* ============ Tipografi ============ */
+    h1, h2, h3 { margin: 0; font-weight: 900; letter-spacing: -0.015em; }
+    .display { font-size: clamp(46px, 7vw, 80px); line-height: 1.0; }
+    .judul { font-size: clamp(36px, 5vw, 60px); line-height: 1.08; }
+    .judul-kecil { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; }
+    .oranye { color: var(--oranye); }
+    .redup { color: var(--teks-2); }
+    .label { display: inline-block; font-size: 14px; font-weight: 900; color: var(--oranye-tua); letter-spacing: .02em; margin-bottom: 14px; }
+    .tengah { text-align: center; }
 
-    .ikon-tombol {
-      width: 22px; height: 22px; flex: none;
-      fill: none; stroke: currentColor; stroke-width: 2.4;
-      stroke-linecap: round; stroke-linejoin: round;
-    }
-
-    /* Tombol 3D khas Kuisin */
+    /* ============ Tombol pil (bentuk WhatsApp, "rasa" 3D Kuisin) ============ */
     .tombol {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 14px 26px; border-radius: 20px;
-      background: var(--primary); color: #fff; text-decoration: none;
-      font-weight: 900; font-size: 17px;
-      border-bottom: 5px solid var(--primary-shadow);
-      transition: transform .08s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 28px; border-radius: 50px;
+      background: var(--oranye); color: #fff; text-decoration: none;
+      font-size: 16px; font-weight: 900;
+      border-bottom: 4px solid var(--oranye-bayang);
+      transition: transform .1s, filter .2s;
     }
-    .tombol:active { transform: translateY(2px); border-bottom-width: 3px; }
-    .tombol.kecil { padding: 9px 16px; font-size: 14px; border-radius: 14px; border-bottom-width: 4px; }
-    .tombol.kedua { background: var(--surface); color: var(--primary-dark); border: 2px solid var(--edge); border-bottom: 5px solid var(--edge); }
-
-    /* Pahlawan */
-    .pahlawan { padding: 48px 0 32px; }
-    .pahlawan .wadah { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; align-items: center; }
-    @media (max-width: 760px) { .pahlawan .wadah { grid-template-columns: 1fr; text-align: center; } }
-    .lencana { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--chip); color: var(--primary-dark); font-size: 13px; font-weight: 900; }
-    h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.12; margin: 14px 0 12px; font-weight: 900; }
-    h1 span { color: var(--primary); }
-    .pahlawan p.sub { font-size: 18px; color: var(--muted); margin: 0 0 24px; max-width: 520px; }
-    @media (max-width: 760px) { .pahlawan p.sub { margin-left: auto; margin-right: auto; } }
-    .aksi { display: flex; flex-wrap: wrap; gap: 12px; }
-    @media (max-width: 760px) { .aksi { justify-content: center; } }
-    .info-unduh { margin-top: 12px; font-size: 13px; color: var(--muted); }
-    /* Lingkaran krem di belakang Kiko: menutupi tepi terang PNG di mode gelap. */
-    .maskot { justify-self: center; width: 100%; max-width: 320px; aspect-ratio: 1; border-radius: 50%;
-      background: radial-gradient(circle, var(--lingkar) 0 66%, transparent 67%); display: grid; place-items: center; }
-    .maskot img { width: 88%; height: auto; }
-    .pahlawan .maskot img { animation: melayang 3.2s ease-in-out infinite; }
-    @keyframes melayang { 50% { transform: translateY(-10px); } }
-    @media (prefers-reduced-motion: reduce) { .pahlawan .maskot img { animation: none; } html { scroll-behavior: auto; } }
-
-    /* Bagian */
-    section.bagian { padding: 40px 0; }
-    h2 { font-size: clamp(24px, 4vw, 32px); font-weight: 900; margin: 0 0 6px; text-align: center; }
-    .bagian > .wadah > p.intro { text-align: center; color: var(--muted); margin: 0 auto 28px; max-width: 560px; }
-
-    .kartu {
-      background: var(--surface);
-      border: 2px solid var(--edge);
-      border-radius: 24px;
-      box-shadow: 0 6px 0 var(--edge);
-      padding: 22px;
+    .tombol:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .tombol:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .tombol.kecil { padding: 10px 20px; font-size: 15px; }
+    .tombol svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .hantu {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 13px 24px; border-radius: 50px;
+      border: 1.5px solid var(--teks); color: var(--teks); text-decoration: none;
+      font-size: 16px; font-weight: 800; transition: background .2s;
     }
-    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-    .fitur .ikon { width: 46px; height: 46px; border-radius: 14px; background: var(--chip); display: grid; place-items: center; font-size: 24px; margin-bottom: 10px; }
-    .fitur h3 { margin: 0 0 4px; font-size: 18px; font-weight: 900; }
-    .fitur p { margin: 0; color: var(--muted); font-size: 15px; }
+    .hantu:hover { background: var(--putih); }
+    .hantu.kecil { padding: 9px 18px; font-size: 15px; }
+    .tautan-panah { color: var(--oranye-tua); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--emas); outline-offset: 3px; }
 
-    .peran { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; }
+    /* ============ Navigasi ============ */
+    header { position: sticky; top: 0; z-index: 20; background: var(--putih); }
+    header .wadah { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .merek { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 24px; font-weight: 900; color: var(--oranye); }
+    .merek img { width: 36px; height: 36px; border-radius: 10px; }
+    nav { display: flex; align-items: center; gap: 26px; }
+    nav a.tautan { text-decoration: none; color: var(--teks); font-size: 16px; font-weight: 700; }
+    nav a.tautan:hover { color: var(--oranye-tua); }
+    .nav-aksi { display: flex; gap: 10px; align-items: center; }
+    @media (max-width: 1100px) { nav { display: none; } }
+    @media (max-width: 480px) { .nav-aksi .hantu { display: none; } }
+
+    /* ============ Gelembung chat ============ */
+    .gelembung {
+      position: relative; background: var(--putih); color: var(--teks);
+      border-radius: 10px; padding: 8px 12px 6px; font-size: 15px; line-height: 1.35;
+      box-shadow: var(--bayang-gelembung); max-width: 260px;
+    }
+    .gelembung.masuk { border-top-left-radius: 2px; }
+    .gelembung.masuk::before { content: ""; position: absolute; left: -8px; top: 0; border-top: 10px solid var(--putih); border-left: 8px solid transparent; }
+    .gelembung.keluar { background: var(--peach); border-top-right-radius: 2px; }
+    .gelembung.keluar::before { content: ""; position: absolute; right: -8px; top: 0; border-top: 10px solid var(--peach); border-right: 8px solid transparent; }
+    .gelembung .pengirim { display: block; font-size: 13px; font-weight: 900; color: var(--oranye-tua); margin-bottom: 1px; }
+    .gelembung .waktu { float: right; margin: 6px 0 -2px 10px; font-size: 11px; color: var(--teks-2); font-weight: 700; }
+    .gelembung .centang { color: #3B82F6; letter-spacing: -3px; margin-left: 3px; }
+    .mengetik { display: inline-flex; gap: 4px; padding: 12px 14px; }
+    .mengetik i { width: 7px; height: 7px; border-radius: 50%; background: var(--teks-2); animation: titik 1.2s infinite; }
+    .mengetik i:nth-child(2) { animation-delay: .15s; } .mengetik i:nth-child(3) { animation-delay: .3s; }
+    @keyframes titik { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+
+    /* Gelembung yang mengapung: wadah luar = datang, isi = mengapung */
+    .apung { position: absolute; z-index: 3; animation: datang .6s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: var(--d, 0s); }
+    .apung > * { animation: ayun 5s ease-in-out infinite; animation-delay: calc(var(--d, 0s) + .6s); }
+    @keyframes datang { from { opacity: 0; transform: translateY(16px) scale(.85); } }
+    @keyframes ayun { 50% { transform: translateY(-8px); } }
+
+    .avatar-tumpuk { display: flex; }
+    .avatar-tumpuk span { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--putih); margin-left: -8px; display: grid; place-items: center; font-size: 12px; font-weight: 900; color: #fff; }
+    .avatar-tumpuk span:first-child { margin-left: 0; }
+
+    /* ============ Pahlawan ============ */
+    .pahlawan { padding: 56px 0 120px; }
+    .pahlawan .wadah { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .lencana { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 50px; background: var(--putih); font-size: 14px; font-weight: 800; color: var(--teks-2); margin-bottom: 22px; }
+    .lencana b { background: var(--oranye); color: #fff; padding: 3px 10px; border-radius: 50px; font-size: 12px; }
+    .pahlawan .display { margin-bottom: 22px; }
+    .pahlawan .sub { font-size: 19px; margin: 0 0 32px; max-width: 520px; color: var(--teks-2); }
+    .aksi { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .info-unduh { margin-top: 18px; font-size: 13px; color: var(--teks-2); font-weight: 700; }
+    @media (max-width: 900px) {
+      .pahlawan { padding: 32px 0 80px; }
+      .pahlawan .wadah { grid-template-columns: 1fr; }
+    }
+
+    /* Panggung: HP + gelembung yang mengapung. Ukuran desain 460×600, diskalakan lewat JS. */
+    .panggung { position: relative; width: 100%; max-width: 600px; height: calc(600px * var(--skala, 1)); justify-self: center; }
+    .panggung .isi { position: absolute; left: 0; top: 0; width: 600px; height: 600px; transform: scale(var(--skala, 1)); transform-origin: top left; }
+
+    /* ============ Mockup HP ============ */
+    .hp {
+      position: absolute; width: 280px; height: 560px; border-radius: 40px;
+      background: var(--bingkai-hp); padding: 10px; z-index: 2;
+    }
+    .hp .layar { position: relative; width: 100%; height: 100%; border-radius: 31px; background: #FDF8EE; overflow: hidden; color: #2E1E17; display: flex; flex-direction: column; }
+    .hp .status { display: flex; justify-content: space-between; padding: 10px 20px 4px; font-size: 11px; font-weight: 900; }
+    .hp .status i { display: inline-block; width: 14px; height: 8px; border-radius: 2px; background: #2E1E17; margin-left: 3px; opacity: .8; }
+    .hp .poni { position: absolute; top: 8px; left: 50%; width: 70px; height: 18px; margin-left: -35px; border-radius: 12px; background: var(--bingkai-hp); }
+
+    .kuis-atas { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px 6px; }
+    .kuis-atas .mapel { font-size: 13px; font-weight: 900; line-height: 1.2; }
+    .kuis-atas .mapel small { display: block; font-size: 11px; color: #756055; font-weight: 700; }
+    .pewaktu { display: inline-flex; align-items: center; gap: 4px; background: #FFEBDC; color: #D95200; border-radius: 50px; padding: 4px 10px; font-size: 12px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .kemajuan { padding: 4px 14px 10px; font-size: 11px; font-weight: 800; color: #756055; }
+    .kemajuan .batang { height: 7px; border-radius: 9px; background: #F3E8DD; margin-top: 5px; overflow: hidden; }
+    .kemajuan .batang b { display: block; height: 100%; width: 40%; border-radius: 9px; background: #FF6B00; transition: width .6s ease; }
+    .soal { margin: 0 12px; background: #fff; border-radius: 16px; padding: 14px; font-size: 15px; font-weight: 800; line-height: 1.35; border: 2px solid #F6E3CC; box-shadow: 0 4px 0 #F6E3CC; min-height: 84px; transition: opacity .3s; }
+    .pilihan { display: grid; gap: 8px; margin: 14px 12px 0; transition: opacity .3s; }
+    .pilihan div { display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid #F6E3CC; border-radius: 14px; padding: 8px 10px; font-size: 14px; font-weight: 800; transition: border-color .25s, background .25s, transform .15s; }
+    .pilihan div span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #FFF5EA; font-size: 12px; font-weight: 900; color: #756055; transition: background .25s, color .25s; }
+    .pilihan div.dipilih { border-color: #FF6B00; background: #FFF5EA; transform: scale(1.02); }
+    .pilihan div.dipilih span { background: #FF6B00; color: #fff; }
+    .kuis-bawah { margin-top: auto; padding: 12px; }
+    .kuis-bawah div { text-align: center; background: #FF6B00; color: #fff; border-radius: 16px; padding: 11px; font-size: 14px; font-weight: 900; border-bottom: 4px solid #C24A00; }
+    .toast { position: absolute; left: 12px; right: 12px; bottom: 74px; background: #10B981; color: #fff; border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 900; display: flex; gap: 8px; align-items: center; transform: translateY(20px); opacity: 0; transition: .35s cubic-bezier(.2, 1.3, .4, 1); }
+    .toast.tampil { transform: none; opacity: 1; }
+
+    /* ============ Bagian umum ============ */
+    section.bagian { padding: 120px 0; }
+    @media (max-width: 760px) { section.bagian { padding: 80px 0; } }
+    .kepala { max-width: 760px; margin: 0 auto 72px; text-align: center; }
+    .kepala .redup { margin: 20px auto 0; max-width: 560px; }
+
+    /* Fitur: baris zig-zag */
+    .baris { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .baris + .baris { margin-top: 96px; }
+    .baris:nth-child(even) .ilustrasi { order: 2; }
+    @media (max-width: 860px) { .baris { grid-template-columns: 1fr; gap: 32px; } .baris:nth-child(even) .ilustrasi { order: 0; } .baris + .baris { margin-top: 72px; } }
+    .baris h3 { margin-bottom: 16px; }
+    .baris p { margin: 0; color: var(--teks-2); max-width: 480px; }
+    .ilustrasi { position: relative; border-radius: 25px; background: var(--panel); aspect-ratio: 5 / 4; display: grid; place-items: center; overflow: hidden; }
+    .ilustrasi .kartu-mini { background: var(--putih); border-radius: 16px; padding: 18px 20px; box-shadow: var(--bayang-gelembung); }
+
+    /* Ilustrasi 1: jam */
+    .jam { position: relative; width: 190px; height: 190px; }
+    .jam svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .jam circle { fill: none; stroke-width: 14; stroke-linecap: round; }
+    .jam .lintasan { stroke: var(--garis); }
+    .jam .sisa { stroke: var(--oranye); stroke-dasharray: 503; animation: habis 20s linear infinite; }
+    @keyframes habis { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 503; } }
+    .jam .angka { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: 38px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .jam .angka small { display: block; font-size: 13px; color: var(--teks-2); font-weight: 800; }
+    .chip { position: absolute; display: inline-flex; align-items: center; gap: 6px; background: var(--putih); border-radius: 50px; padding: 8px 14px; font-size: 14px; font-weight: 900; box-shadow: var(--bayang-gelembung); }
+    .chip.hijau { color: var(--hijau); }
+
+    /* Ilustrasi 2: skor */
+    .skor { text-align: center; min-width: 220px; }
+    .skor .nilai { font-size: 72px; line-height: 1; font-weight: 900; color: var(--oranye); }
+    .skor .ket { font-size: 14px; color: var(--teks-2); font-weight: 800; margin-top: 4px; }
+    .skor .xp { display: inline-block; margin-top: 12px; background: var(--emas-lembut); color: #B07A00; border-radius: 50px; padding: 4px 12px; font-size: 13px; font-weight: 900; }
+    @media (prefers-color-scheme: dark) { .skor .xp { color: var(--emas); } }
+    .bintang { position: absolute; font-size: 26px; animation: ayun 3.5s ease-in-out infinite; }
+
+    /* Ilustrasi 3: peringatan anti-curang */
+    .notif { display: flex; gap: 12px; align-items: flex-start; max-width: 300px; }
+    .notif .ikon { flex: none; width: 40px; height: 40px; border-radius: 12px; background: #FEE2E2; display: grid; place-items: center; font-size: 20px; }
+    .notif b { display: block; font-size: 15px; }
+    .notif span { font-size: 14px; color: var(--teks-2); }
+
+    /* Ilustrasi 4: grafik */
+    .grafik { display: flex; align-items: flex-end; gap: 14px; height: 150px; padding: 0 6px; border-bottom: 2px solid var(--garis); }
+    .grafik i { width: 30px; border-radius: 10px 10px 4px 4px; background: var(--oranye); opacity: .9; height: 8%; transition: height 1s cubic-bezier(.2, .8, .2, 1); }
+    .grafik i:nth-child(even) { background: var(--emas); }
+    .tampak .grafik i { height: var(--t); }
+    .tampak .grafik i:nth-child(2) { transition-delay: .1s; } .tampak .grafik i:nth-child(3) { transition-delay: .2s; }
+    .tampak .grafik i:nth-child(4) { transition-delay: .3s; } .tampak .grafik i:nth-child(5) { transition-delay: .4s; }
+
+    /* Peran */
+    .peran { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     @media (max-width: 760px) { .peran { grid-template-columns: 1fr; } }
-    .peran h3 { margin: 0 0 12px; font-size: 22px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
-    .peran ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-    .peran li { display: flex; gap: 10px; color: var(--muted); }
-    .peran li b { color: var(--text); }
-    .peran li::before { content: "✓"; color: var(--primary); font-weight: 900; flex: none; }
+    .peran > div { background: var(--putih); border-radius: 25px; padding: 36px 32px; }
+    .peran .emoji { font-size: 40px; line-height: 1; margin-bottom: 18px; }
+    .peran h3 { font-size: 32px; margin-bottom: 20px; }
+    .peran ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+    .peran li { display: flex; gap: 12px; color: var(--teks-2); font-size: 17px; }
+    .peran li b { color: var(--teks); font-weight: 900; }
+    .peran li::before { content: "✓"; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--peach); color: var(--oranye-tua); font-size: 13px; font-weight: 900; display: grid; place-items: center; margin-top: 2px; }
 
-    .langkah { counter-reset: n; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-    .langkah .kartu { position: relative; padding-top: 30px; }
-    .langkah .kartu::before {
-      counter-increment: n; content: counter(n);
-      position: absolute; top: -16px; left: 20px;
-      width: 34px; height: 34px; border-radius: 50%;
-      background: var(--primary); color: #fff; font-weight: 900;
-      display: grid; place-items: center; box-shadow: 0 3px 0 var(--primary-shadow);
+    /* Cara mulai: obrolan */
+    .obrolan { max-width: 720px; margin: 0 auto; background: var(--krem-2); border-radius: 25px; overflow: hidden; }
+    .obrolan .kepala-obrolan { display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: var(--putih); }
+    .obrolan .kepala-obrolan img { width: 42px; height: 42px; border-radius: 12px; }
+    .obrolan .kepala-obrolan b { display: block; font-size: 17px; font-weight: 900; }
+    .obrolan .kepala-obrolan small { font-size: 13px; color: var(--hijau); font-weight: 800; }
+    .obrolan .isi-obrolan { padding: 24px 22px 28px; display: flex; flex-direction: column; gap: 10px; }
+    .obrolan .gelembung { max-width: 440px; font-size: 16px; }
+    .obrolan .gelembung.masuk { align-self: flex-start; margin-left: 8px; }
+    .obrolan .gelembung.keluar { align-self: flex-end; margin-right: 8px; }
+    .obrolan .gelembung + .gelembung.masuk, .obrolan .keluar + .masuk { margin-top: 8px; }
+    .nomor { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--oranye); color: #fff; font-size: 12px; font-weight: 900; margin-right: 6px; vertical-align: 2px; }
+    .gelembung .judul-langkah { font-weight: 900; }
+    .sistem { align-self: center; text-align: center; max-width: 520px; background: var(--emas-lembut); color: var(--info-teks); border-radius: 10px; padding: 8px 14px; font-size: 14px; font-weight: 700; margin: 6px 0; }
+    .js .obrolan .muncul-chat { opacity: 0; transform: translateY(12px) scale(.96); transition: opacity .45s, transform .45s cubic-bezier(.2, 1.3, .4, 1); }
+    .js .obrolan.tampak .muncul-chat { opacity: 1; transform: none; }
+
+    /* Pasang APK */
+    .pasang { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
+    @media (max-width: 860px) { .pasang { grid-template-columns: 1fr; gap: 40px; } }
+    .pasang .panggung { max-width: 380px; --tinggi: 520px; height: calc(520px * var(--skala, 1)); }
+    .pasang .panggung .isi { width: 380px; height: 520px; }
+    .dialog { position: absolute; left: 14px; right: 14px; top: 50%; transform: translateY(-50%); background: #fff; border-radius: 22px; padding: 22px 18px 14px; text-align: center; box-shadow: 0 10px 30px rgba(46, 30, 23, .18); }
+    .dialog img { width: 56px; height: 56px; border-radius: 14px; margin: 0 auto 10px; }
+    .dialog b { display: block; font-size: 17px; font-weight: 900; }
+    .dialog p { margin: 6px 0 16px; font-size: 13px; color: #756055; line-height: 1.4; }
+    .dialog .tombol-dialog { display: flex; justify-content: flex-end; gap: 6px; }
+    .dialog .tombol-dialog span { padding: 8px 14px; border-radius: 50px; font-size: 14px; font-weight: 900; color: #D95200; }
+    .dialog .tombol-dialog span.utama { background: #FF6B00; color: #fff; animation: denyut 2s ease-in-out infinite; }
+    @keyframes denyut { 50% { box-shadow: 0 0 0 8px rgba(255, 107, 0, .18); } }
+    .layar.redup-latar::after { content: ""; position: absolute; inset: 0; background: rgba(46, 30, 23, .35); z-index: 0; }
+    .layar .dialog { z-index: 1; }
+    .urut { list-style: none; margin: 32px 0 0; padding: 0; counter-reset: u; display: grid; gap: 18px; }
+    .urut li { counter-increment: u; display: grid; grid-template-columns: 40px 1fr; align-items: start; color: var(--teks-2); }
+    .urut li::before { content: counter(u); width: 30px; height: 30px; border-radius: 50%; background: var(--oranye); color: #fff; font-weight: 900; font-size: 14px; display: grid; place-items: center; border-bottom: 3px solid var(--oranye-bayang); }
+    .urut li b { color: var(--teks); font-weight: 900; }
+
+    /* Tanya jawab */
+    .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+    details { background: var(--putih); border-radius: 16px; padding: 20px 24px; }
+    summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 19px; font-weight: 900; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--peach); color: var(--oranye-tua); display: grid; place-items: center; font-size: 22px; transition: transform .25s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { margin: 12px 0 0; color: var(--teks-2); }
+    details p b { color: var(--teks); }
+
+    /* Kontak */
+    .kontak { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
+    @media (max-width: 860px) { .kontak { grid-template-columns: 1fr; gap: 40px; } }
+    .kontak .ilustrasi { aspect-ratio: 1; max-width: 440px; width: 100%; justify-self: center; }
+    .kontak .ilustrasi img { width: 62%; animation: ayun 4s ease-in-out infinite; }
+    .kontak ul { margin: 24px 0 32px; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--teks-2); }
+    .kontak ul li::before { content: "•"; color: var(--oranye); font-weight: 900; margin-right: 10px; }
+    .surel { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+    .alamat { color: var(--oranye-tua); font-weight: 900; word-break: break-all; }
+
+    /* Ajakan */
+    .ajakan { position: relative; text-align: center; padding: 140px 0 120px; }
+    .ajakan .display { max-width: 760px; margin: 0 auto 20px; }
+    .ajakan p { margin: 0 0 34px; color: var(--teks-2); }
+    .ajakan .maskot { width: 150px; margin: 0 auto 18px; animation: ayun 3.2s ease-in-out infinite; }
+    .ajakan .apung { z-index: 0; }
+    @media (max-width: 760px) { .ajakan .apung { display: none; } }
+
+    footer { background: var(--putih); padding: 40px 0; font-size: 15px; color: var(--teks-2); }
+    footer .wadah { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
+    footer .tautan-kaki { display: flex; gap: 22px; flex-wrap: wrap; }
+    footer .tautan-kaki a { text-decoration: none; font-weight: 800; color: var(--teks); }
+    footer .tautan-kaki a:hover { color: var(--oranye-tua); }
+
+    /* ============ Aksen editorial (gaya Steep): frasa serif miring ============ */
+    .serif { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 500; letter-spacing: -0.02em; color: var(--oranye); }
+
+    /* ============ Ruang guru: kolase kartu aplikasi yang melayang ============ */
+    .ruang-guru { background: var(--putih); }
+    .ruang-guru .kepala .redup a { color: var(--teks); font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .ruang-guru .kepala .redup a:hover { text-decoration: underline; }
+    .meja { position: relative; height: 500px; margin-top: 24px; }
+    .artefak {
+      position: absolute; background: var(--putih); border-radius: 20px; padding: 18px 20px 16px;
+      box-shadow: 0 0 0 1px rgba(46, 30, 23, .06), 0 20px 25px -5px rgba(46, 30, 23, .10), 0 8px 10px -6px rgba(46, 30, 23, .10);
+      opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1);
     }
-    .langkah h3 { margin: 0 0 4px; font-size: 17px; font-weight: 900; }
-    .langkah p { margin: 0; color: var(--muted); font-size: 15px; }
+    .ruang-guru .artefak { background: var(--krem); }
+    .meja.tampak .artefak { opacity: 1; transform: none; }
+    .meja.tampak .artefak > .apung-isi { animation: ayun 6s ease-in-out infinite; }
+    .artefak:nth-child(2) { transition-delay: .12s; } .artefak:nth-child(2) > .apung-isi { animation-delay: -1.5s !important; }
+    .artefak:nth-child(3) { transition-delay: .24s; } .artefak:nth-child(3) > .apung-isi { animation-delay: -3s !important; }
+    .artefak:nth-child(4) { transition-delay: .36s; } .artefak:nth-child(4) > .apung-isi { animation-delay: -4.5s !important; }
+    .artefak:nth-child(5) { transition-delay: .48s; }
+    .artefak .tag { font-size: 13px; color: var(--teks-2); font-weight: 700; }
+    .artefak .judul-art { font-size: 16px; font-weight: 900; margin: 2px 0 12px; }
 
-    .catatan {
-      background: var(--info-bg); border: 2px solid var(--info-edge); color: var(--info-text);
-      border-radius: 18px; padding: 16px 18px; font-size: 15px; margin-top: 18px;
+    /* Tabel rekap */
+    .tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .tabel th { text-align: left; font-size: 12px; color: var(--teks-2); font-weight: 800; padding: 0 0 8px; }
+    .tabel td { padding: 7px 0; border-top: 1px solid var(--garis); font-weight: 700; }
+    .tabel td.angka { font-weight: 900; width: 92px; }
+    .tabel .mini { display: inline-block; vertical-align: middle; margin-left: 8px; width: 40px; height: 6px; border-radius: 6px; background: var(--garis); overflow: hidden; }
+    .tabel .mini b { display: block; height: 100%; width: 0; background: var(--oranye); border-radius: 6px; transition: width 1.2s .6s cubic-bezier(.2, .8, .2, 1); }
+    .meja.tampak .tabel .mini b { width: var(--n); }
+    .status { display: inline-block; border-radius: 50px; padding: 2px 9px; font-size: 12px; font-weight: 900; }
+    .status.tuntas { background: #D1FAE5; color: #065F46; }
+    .status.risiko { background: #FFEBDC; color: #C24A00; }
+
+    /* Statistik + garis */
+    .angka-besar { font-size: 34px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
+    .delta { font-size: 13px; font-weight: 800; color: var(--hijau); }
+    .garis-grafik { display: block; width: 100%; height: 86px; margin-top: 10px; overflow: visible; }
+    .garis-grafik path { fill: none; stroke: var(--sienna); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1.8s .5s ease; }
+    .garis-grafik .isi-area { fill: var(--oranye); opacity: 0; stroke: none; transition: opacity 1s 1.6s; }
+    .meja.tampak .garis-grafik path { stroke-dashoffset: 0; }
+    .meja.tampak .garis-grafik .isi-area { opacity: .08; }
+    .garis-grafik circle { fill: var(--oranye); opacity: 0; transition: opacity .4s 2.2s; }
+    .meja.tampak .garis-grafik circle { opacity: 1; }
+    .sumbu { display: flex; justify-content: space-between; font-size: 11px; color: var(--teks-2); font-weight: 800; margin-top: 4px; }
+
+    /* Cincin ketuntasan */
+    .cincin-tuntas { display: flex; align-items: center; gap: 16px; }
+    .cincin-tuntas svg { width: 92px; height: 92px; flex: none; transform: rotate(-90deg); }
+    .cincin-tuntas circle { fill: none; stroke-width: 10; stroke-linecap: round; }
+    .cincin-tuntas .lintas { stroke: var(--garis); }
+    .cincin-tuntas .isi-cincin { stroke: var(--oranye); stroke-dasharray: 239; stroke-dashoffset: 239; transition: stroke-dashoffset 1.6s .7s cubic-bezier(.2, .8, .2, 1); }
+    .meja.tampak .cincin-tuntas .isi-cincin { stroke-dashoffset: 52.6; }
+
+    /* Butir sulit */
+    .butir-sulit { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .butir-sulit b { font-size: 15px; font-weight: 900; }
+    .butir-sulit small { display: block; font-size: 13px; color: var(--teks-2); font-weight: 700; }
+
+    /* Penyusun soal AI */
+    .penyusun .kepala-ai { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .penyusun .kepala-ai .judul-art { white-space: nowrap; }
+    .penyusun .lampiran { display: inline-flex; gap: 6px; align-items: center; background: var(--putih); border: 1px solid var(--garis); border-radius: 10px; padding: 4px 10px; font-size: 13px; font-weight: 800; }
+    .penyusun .kotak-ketik { background: var(--putih); border: 1px solid var(--garis); border-radius: 16px; padding: 14px 14px 12px; display: flex; gap: 12px; align-items: flex-end; }
+    .penyusun .teks-ketik { flex: 1; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--teks); }
+    .penyusun .teks-ketik.kosong { color: #A3A6AF; }
+    .penyusun .kursor-ketik { display: inline-block; width: 2px; height: 1.1em; background: var(--oranye); vertical-align: -3px; margin-left: 1px; animation: kedip 1s steps(1) infinite; }
+    @keyframes kedip { 50% { opacity: 0; } }
+    .penyusun .kirim { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--teks); color: var(--krem); display: grid; place-items: center; font-size: 18px; font-weight: 900; transition: transform .2s; }
+    .penyusun .kirim.tekan { transform: scale(.85); }
+    .penyusun .hasil-ai { margin-top: 10px; font-size: 13px; font-weight: 800; color: var(--teks-2); min-height: 18px; }
+    .penyusun .hasil-ai.siap { color: var(--hijau); }
+
+    /* Kursor guru (penanda interaksi langsung) */
+    .kursor-guru { position: absolute; z-index: 5; pointer-events: none; display: flex; align-items: flex-start; gap: 2px; opacity: 0; transition: opacity .6s 1.4s; }
+    .meja.tampak .kursor-guru { opacity: 1; }
+    .kursor-guru svg { width: 18px; height: 18px; }
+    .kursor-guru span { margin-top: 12px; border-radius: 50px; padding: 3px 10px; font-size: 12px; font-weight: 900; white-space: nowrap; }
+    .kursor-guru.satu { left: 37%; top: 56%; animation: jalan1 9s ease-in-out infinite; }
+    .kursor-guru.satu span { background: #D1FAE5; color: #065F46; }
+    .kursor-guru.satu svg path { fill: #10B981; }
+    .kursor-guru.dua { left: 80%; top: 50%; animation: jalan2 11s ease-in-out infinite; }
+    .kursor-guru.dua span { background: #DBEAFE; color: #1E40AF; }
+    .kursor-guru.dua svg path { fill: #3B82F6; }
+    @keyframes jalan1 { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(-150px, -120px); } 60% { transform: translate(80px, 30px); } }
+    @keyframes jalan2 { 0%, 100% { transform: translate(0, 0); } 40% { transform: translate(-90px, -160px); } 70% { transform: translate(-30px, 40px); } }
+
+    /* Kartu peach editorial (sekali saja di halaman) */
+    .kartu-peach { margin-top: 64px; background: var(--peach-steep); color: var(--sienna); border-radius: 24px; padding: 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    .kartu-peach .tag { font-size: 14px; font-weight: 800; opacity: .85; }
+    .kartu-peach h3 { font-size: clamp(26px, 3vw, 34px); line-height: 1.2; margin: 8px 0 14px; color: var(--sienna); }
+    .kartu-peach p { margin: 0; font-size: 17px; }
+    .kartu-peach small { display: block; margin-top: 14px; font-size: 14px; opacity: .8; font-weight: 700; }
+    .kartu-peach svg { width: 100%; height: auto; overflow: visible; }
+    .kartu-peach svg .nyata { fill: none; stroke: var(--sienna); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .kartu-peach svg .tebak { fill: none; stroke: var(--sienna); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
+    .kartu-peach svg .titik { fill: var(--sienna); }
+    .kartu-peach svg .titik-tebak { fill: var(--peach-steep); stroke: var(--sienna); stroke-width: 3; }
+    .kartu-peach svg text { fill: var(--sienna); font: 800 13px 'Nunito', system-ui, sans-serif; }
+    .kartu-peach .label-tebak { font-weight: 900; }
+
+    @media (max-width: 900px) {
+      .meja { height: auto; display: grid; gap: 16px; }
+      .artefak { position: static; width: auto !important; }
+      .kursor-guru { display: none; }
+      .kartu-peach { grid-template-columns: 1fr; padding: 28px 22px; gap: 24px; }
     }
-    .pasang ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
-    .pasang { display: grid; gap: 20px; grid-template-columns: .8fr 1.2fr; align-items: center; }
-    .pasang .maskot { max-width: 220px; }
-    @media (max-width: 760px) { .pasang { grid-template-columns: 1fr; } }
 
-    details { background: var(--surface); border: 2px solid var(--edge); border-radius: 18px; padding: 14px 18px; }
-    details + details { margin-top: 10px; }
-    summary { cursor: pointer; font-weight: 900; }
-    details p { margin: 10px 0 0; color: var(--muted); }
+    /* ============ Coba kuis (gaya pelajaran Duolingo, warna Kuisin) ============ */
+    .coba { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
+    @media (max-width: 900px) { .coba { grid-template-columns: 1fr; gap: 36px; } }
+    .slogan { font-size: clamp(44px, 6vw, 64px); line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; color: var(--oranye); margin: 0 0 20px; }
+    .slogan span { display: block; }
+    .coba .redup { max-width: 440px; margin: 0 0 28px; }
+    .stiker-baris { display: flex; flex-wrap: wrap; gap: 10px; }
+    .stiker { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 12px; border: 2px solid var(--garis-tebal); border-bottom-width: 4px; background: var(--putih); font-size: 14px; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; color: var(--teks-2); }
 
-    .ajakan { text-align: center; }
-    .ajakan .kartu { padding: 32px 22px; background: linear-gradient(135deg, #FF8A1F, #FF5500); border: 0; box-shadow: 0 6px 0 var(--primary-shadow); color: #fff; }
-    .ajakan h2 { color: #fff; }
-    .ajakan p { margin: 0 0 20px; opacity: .95; }
-    .ajakan .tombol { background: #fff; color: var(--primary-shadow); border-bottom-color: #F6E3CC; }
+    .pelajaran { position: relative; overflow: hidden; background: var(--putih); border: 2px solid var(--garis-tebal); border-bottom-width: 5px; border-radius: 24px; display: flex; flex-direction: column; min-height: 500px; }
+    .pel-atas { display: flex; align-items: center; gap: 14px; padding: 20px 22px 6px; }
+    .pel-tutup { flex: none; width: 32px; height: 32px; border: 0; background: none; color: var(--teks-2); font-size: 22px; font-weight: 900; cursor: pointer; border-radius: 8px; }
+    .pel-tutup:hover { background: var(--krem-2); }
+    .pel-maju { flex: 1; height: 16px; border-radius: 16px; background: var(--garis-tebal); overflow: hidden; }
+    .pel-maju b { position: relative; display: block; height: 100%; width: 0; background: var(--oranye); border-radius: 16px; transition: width .5s cubic-bezier(.3, 1.4, .5, 1); }
+    .pel-maju b::after { content: ""; position: absolute; left: 8px; right: 8px; top: 4px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .35); }
+    .pel-skor { flex: none; display: flex; gap: 10px; font-size: 15px; font-weight: 900; }
+    .pel-skor .xp { color: var(--emas-teks); }
+    .pel-skor .api { color: var(--oranye); }
+    .pel-isi { padding: 14px 22px 0; flex: 1; }
+    .pel-maskot { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 14px; }
+    .pel-maskot img { width: 84px; height: 84px; object-fit: contain; transition: transform .3s; }
+    .pel-maskot img.lompat { animation: lompat .5s cubic-bezier(.3, 1.6, .5, 1); }
+    @keyframes lompat { 40% { transform: translateY(-14px) scale(1.06); } }
+    .pel-maskot img.geleng { animation: geleng .5s; }
+    @keyframes geleng { 20%, 60% { transform: rotate(-8deg); } 40%, 80% { transform: rotate(8deg); } }
+    .pel-ucap { position: relative; margin-bottom: 26px; border: 2px solid var(--garis-tebal); border-radius: 14px; padding: 10px 14px; font-size: 15px; font-weight: 800; color: var(--teks); background: var(--putih); }
+    .pel-ucap::before { content: ""; position: absolute; left: -10px; bottom: 12px; width: 16px; height: 16px; background: var(--putih); border-left: 2px solid var(--garis-tebal); border-bottom: 2px solid var(--garis-tebal); transform: rotate(45deg); }
+    .pel-soal { font-size: clamp(20px, 2.3vw, 24px); font-weight: 900; line-height: 1.25; margin: 0 0 18px; }
+    .pel-pilihan { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 420px) { .pel-pilihan { grid-template-columns: 1fr; } }
+    .opsi {
+      display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
+      font: inherit; font-size: 17px; font-weight: 800; color: var(--teks);
+      background: var(--putih); border: 2px solid var(--garis-tebal); border-bottom-width: 4px; border-radius: 14px;
+      padding: 12px 14px; cursor: pointer; transition: background .15s, border-color .15s, transform .08s;
+    }
+    .opsi:hover:not(:disabled) { background: var(--krem-2); }
+    .opsi:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+    .opsi kbd { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--garis-tebal); display: grid; place-items: center; font: 900 13px 'Nunito', sans-serif; color: var(--teks-2); }
+    .opsi.dipilih { border-color: var(--oranye); background: var(--krem-2); color: var(--oranye-tua); }
+    .opsi.dipilih kbd { border-color: var(--oranye); color: var(--oranye-tua); }
+    .opsi.benar { border-color: #10B981; background: #D1FAE5; color: #065F46; }
+    .opsi.benar kbd { border-color: #10B981; color: #065F46; }
+    .opsi.salah { border-color: #EF4444; background: #FEE2E2; color: #7F1D1D; }
+    .opsi.salah kbd { border-color: #EF4444; color: #7F1D1D; }
+    .opsi:disabled { cursor: default; }
 
-    footer { padding: 28px 0 40px; text-align: center; color: var(--muted); font-size: 14px; }
-    footer b { color: var(--primary); }
-    /* Hubungi kami */
-    .kontak { display: grid; gap: 20px; grid-template-columns: .8fr 1.2fr; align-items: center; }
-    .kontak .maskot { max-width: 220px; }
-    @media (max-width: 760px) { .kontak { grid-template-columns: 1fr; text-align: center; } }
-    .kontak h2 { text-align: left; }
-    @media (max-width: 760px) { .kontak h2 { text-align: center; } }
-    .kontak p { color: var(--muted); margin: 4px 0 14px; }
-    .kontak ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); display: grid; gap: 4px; text-align: left; }
-    .surel { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .alamat { font-weight: 900; color: var(--primary-dark); word-break: break-all; }
-    @media (max-width: 760px) { .surel { justify-content: center; } }
+    .pel-bawah { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 22px; margin-top: 22px; border-top: 2px solid var(--garis-tebal); transition: background .25s; min-height: 92px; }
+    .pel-bawah.ok { background: #D1FAE5; border-top-color: transparent; }
+    .pel-bawah.ups { background: #FEE2E2; border-top-color: transparent; }
+    .pel-pesan { font-size: 17px; font-weight: 900; line-height: 1.25; }
+    .pel-pesan small { display: block; font-size: 14px; font-weight: 700; }
+    .pel-bawah.ok .pel-pesan { color: #065F46; }
+    .pel-bawah.ups .pel-pesan { color: #7F1D1D; }
+    .tombol-kotak {
+      flex: none; font: inherit; font-size: 15px; font-weight: 900; letter-spacing: .053em; text-transform: uppercase;
+      padding: 13px 26px; border-radius: 14px; border: 0; border-bottom: 4px solid var(--oranye-bayang);
+      background: var(--oranye); color: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .tombol-kotak:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .tombol-kotak:disabled { background: var(--garis-tebal); color: var(--teks-2); border-bottom-color: var(--garis-tebal); cursor: not-allowed; }
+    .pel-bawah.ok .tombol-kotak { background: #10B981; border-bottom-color: #0B8A60; }
+    .pel-bawah.ups .tombol-kotak { background: #EF4444; border-bottom-color: #B91C1C; }
+    .tombol-kotak.garis { background: var(--putih); color: var(--teks-2); border: 2px solid var(--garis-tebal); border-bottom-width: 4px; }
+
+    /* Layar akhir */
+    .pel-akhir { position: absolute; inset: 0; background: var(--putih); display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px 22px; }
+    .pelajaran.selesai .pel-akhir { display: flex; animation: datang .5s cubic-bezier(.2, 1.4, .4, 1); }
+    .pel-akhir img { width: 130px; animation: ayun 3s ease-in-out infinite; }
+    .pel-akhir h3 { font-size: 32px; color: var(--oranye); margin: 10px 0 4px; }
+    .pel-akhir p { margin: 0 0 22px; color: var(--teks-2); }
+    .ubin-baris { display: flex; gap: 12px; margin-bottom: 26px; flex-wrap: wrap; justify-content: center; }
+    .ubin { min-width: 104px; border-radius: 14px; border: 2px solid var(--w); overflow: hidden; }
+    .ubin span { display: block; background: var(--w); color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .053em; text-transform: uppercase; padding: 4px 8px; }
+    .ubin b { display: block; padding: 10px 8px; font-size: 22px; font-weight: 900; color: var(--w); }
+    .pel-akhir .aksi { justify-content: center; }
+
+    .konfeti { position: absolute; top: -20px; width: 10px; height: 10px; clip-path: polygon(50% 0, 100% 100%, 0 100%); pointer-events: none; z-index: 5; animation: jatuh var(--t) cubic-bezier(.3, .6, .6, 1) forwards; }
+    @keyframes jatuh { to { transform: translate(var(--x), 640px) rotate(var(--r)); opacity: .2; } }
+
+    @media (prefers-color-scheme: dark) {
+      .opsi.benar { background: #12301F; color: #6EE7B7; } .opsi.benar kbd { color: #6EE7B7; }
+      .opsi.salah { background: #3B1A1A; color: #FCA5A5; } .opsi.salah kbd { color: #FCA5A5; }
+      .pel-bawah.ok { background: #12301F; } .pel-bawah.ok .pel-pesan { color: #6EE7B7; }
+      .pel-bawah.ups { background: #3B1A1A; } .pel-bawah.ups .pel-pesan { color: #FCA5A5; }
+    }
+
+    /* ============ Kaki: pita oranye penuh ============ */
+    footer.pita { position: relative; background: var(--oranye); color: #FFE7D4; padding: 72px 0 40px; margin-top: 70px; }
+    footer.pita .intip { position: absolute; top: -78px; right: max(24px, calc(50% - 560px)); width: 120px; }
+    footer.pita .wadah { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr; gap: 36px; align-items: start; }
+    @media (max-width: 860px) { footer.pita .wadah { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { footer.pita .wadah { grid-template-columns: 1fr; } }
+    footer.pita .merek-kaki { display: flex; align-items: center; gap: 10px; font-size: 28px; font-weight: 900; color: #fff; }
+    footer.pita .merek-kaki img { width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 0 0 3px rgba(255, 255, 255, .35); }
+    footer.pita p { margin: 12px 0 0; font-size: 16px; color: #FFE7D4; max-width: 260px; }
+    footer.pita h4 { margin: 0 0 14px; font-size: 15px; font-weight: 900; letter-spacing: .053em; text-transform: uppercase; color: #fff; }
+    footer.pita ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    footer.pita ul a { color: #FFE7D4; text-decoration: none; font-weight: 800; font-size: 16px; }
+    footer.pita ul a:hover { color: #fff; text-decoration: underline; }
+    footer.pita .tombol-kotak { background: #fff; color: var(--oranye-bayang); border-bottom-color: #FFD2AE; }
+    footer.pita .versi { margin-top: 10px; font-size: 13px; font-weight: 700; }
+    footer.pita .hak { grid-column: 1 / -1; border-top: 2px solid rgba(255, 255, 255, .25); padding-top: 22px; font-size: 14px; font-weight: 700; }
+
+    /* Muncul saat digulir */
+    .js .muncul { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+    .js .muncul.tampak { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .muncul, .js .obrolan .muncul-chat { opacity: 1; transform: none; }
+      .grafik i { height: var(--t); }
+      .artefak { opacity: 1; transform: none; }
+      .garis-grafik path { stroke-dashoffset: 0; } .cincin-tuntas .isi-cincin { stroke-dashoffset: 52.6; } .tabel .mini b { width: var(--n); }
+    }
   </style>
 </head>
 <body>
@@ -232,68 +603,239 @@
     <div class="wadah">
       <a class="merek" href="/"><img src="/aset/kiko_logo.png" alt="">Kuisin</a>
       <nav>
+        <a class="tautan" href="#coba">Coba kuis</a>
         <a class="tautan" href="#fitur">Fitur</a>
+        <a class="tautan" href="#ruang-guru">Ruang guru</a>
         <a class="tautan" href="#cara-pakai">Cara pakai</a>
         <a class="tautan" href="#tanya-jawab">Tanya jawab</a>
         <a class="tautan" href="#kontak">Kontak</a>
-        <a class="tombol kecil" href="/unduh/kuisin.apk" download>Unduh</a>
       </nav>
+      <div class="nav-aksi">
+        <a class="hantu kecil" href="#pasang">Cara pasang ›</a>
+        <a class="tombol kecil" href="/unduh/kuisin.apk" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Unduh
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
+    <!-- ================= Pahlawan ================= -->
     <section class="pahlawan">
       <div class="wadah">
         <div>
-          <span class="lencana">Kuisin · Aplikasi kuis untuk sekolah</span>
-          <h1>Belajar seru,<br><span>progres terukur.</span></h1>
+          <span class="lencana"><b>Gratis</b> Aplikasi kuis untuk sekolah</span>
+          <h1 class="display">Belajar seru, <span class="oranye">progres terukur.</span></h1>
           <p class="sub">Kuisin membantu siswa mengerjakan kuis langsung dari HP, dan membantu guru membuat soal, menilai, serta memantau perkembangan belajar di satu tempat.</p>
           <div class="aksi">
-            <a class="tombol" href="/unduh/kuisin.apk" download>⬇ Unduh Kuisin untuk Android</a>
-            <a class="tombol kedua" href="#cara-pakai">Lihat cara pakai</a>
+            <a class="tombol" href="/unduh/kuisin.apk" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+              Unduh untuk Android
+            </a>
+            <a class="hantu" href="#cara-pakai">Lihat cara pakai ›</a>
           </div>
-          <div class="info-unduh">Versi 1.1.0 · APK Android · 44 MB · Gratis</div>
+          <div class="info-unduh">Versi 1.1.0 · APK Android · 44 MB</div>
         </div>
-        <div class="maskot"><img src="/aset/kiko_semangat.png" alt="Kiko, maskot Kuisin, terlihat bersemangat" width="320" height="320"></div>
+
+        <div class="panggung" aria-hidden="true">
+          <div class="isi">
+            <div class="hp" style="left: 160px; top: 20px;">
+              <div class="layar" id="demo">
+                <div class="poni"></div>
+                <div class="status"><span>07.16</span><span><i></i><i></i></span></div>
+                <div class="kuis-atas">
+                  <div class="mapel">Matematika<small>Kuis Bab 3</small></div>
+                  <span class="pewaktu">⏱ <span id="pewaktu">14:52</span></span>
+                </div>
+                <div class="kemajuan"><span id="no-soal">Soal 4 dari 10</span><div class="batang"><b id="batang"></b></div></div>
+                <div class="soal" id="soal">Berapa hasil dari 12 × 8?</div>
+                <div class="pilihan" id="pilihan">
+                  <div><span>A</span><em>86</em></div>
+                  <div><span>B</span><em>96</em></div>
+                  <div><span>C</span><em>104</em></div>
+                  <div><span>D</span><em>92</em></div>
+                </div>
+                <div class="toast" id="toast">✓ Jawaban tersimpan otomatis</div>
+                <div class="kuis-bawah"><div>Soal berikutnya</div></div>
+              </div>
+            </div>
+
+            <div class="apung" style="left: 4px; top: 70px; --d: .3s;">
+              <div class="gelembung masuk" style="width: 196px;">
+                <span class="pengirim">Bu Rina · Guru Matematika</span>
+                Kuis Bab 3 sudah dibuka ya, waktunya 15 menit 📚
+                <span class="waktu">07.15</span>
+              </div>
+            </div>
+
+            <div class="apung" style="right: 0; top: -4px; --d: 1s;">
+              <div class="gelembung" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 50px;">
+                <div class="avatar-tumpuk"><span style="background:#FF8A65">A</span><span style="background:#FFB800">S</span><span style="background:#10B981">D</span></div>
+                <span style="font-size: 13px; font-weight: 800;">XI IPA 2 &amp; 28 lainnya</span>
+              </div>
+            </div>
+
+            <div class="apung" style="right: 8px; top: 262px; --d: 1.8s;">
+              <div class="gelembung keluar" style="width: 178px;">
+                Siap Bu, langsung dikerjain! 💪
+                <span class="waktu">07.16 <span class="centang">✓✓</span></span>
+              </div>
+            </div>
+
+            <div class="apung" style="left: -6px; top: 372px; --d: 2.6s;">
+              <div class="gelembung masuk" style="text-align: center; padding: 12px 18px 10px;">
+                <span class="pengirim" style="text-align: left;">Kuisin</span>
+                <div style="font-size: 13px; font-weight: 800; color: var(--teks-2);">Nilai kamu sudah keluar 🎉</div>
+                <div style="font-size: 40px; font-weight: 900; color: var(--oranye); line-height: 1.1;">92</div>
+                <span style="display: inline-block; background: var(--emas-lembut); color: #B07A00; border-radius: 50px; padding: 2px 10px; font-size: 12px; font-weight: 900;">+120 XP</span>
+              </div>
+            </div>
+
+            <div class="apung" style="right: 0; bottom: -14px; --d: 0s;">
+              <img src="/aset/kiko_semangat.png" alt="" width="140" height="140" style="width: 140px; height: auto;">
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="bagian" id="fitur">
-      <div class="wadah">
-        <h2>Kenapa Kuisin?</h2>
-        <p class="intro">Semua yang dibutuhkan untuk ulangan harian, latihan, sampai rekap nilai semester.</p>
-        <div class="grid">
-          <div class="kartu fitur">
-            <div class="ikon">⏱️</div>
-            <h3>Kuis bertimer</h3>
-            <p>Hitung mundur yang jelas dan jawaban tersimpan otomatis. Kalau waktu habis, jawaban yang sudah diisi tetap dikirim.</p>
+    <!-- ================= Coba kuis (gaya pelajaran Duolingo) ================= -->
+    <section class="bagian" id="coba" style="padding-top: 40px;">
+      <div class="wadah coba">
+        <div class="muncul">
+          <span class="label">Coba sekarang, tanpa daftar</span>
+          <h2 class="slogan"><span>gratis.</span><span>seru.</span><span>terukur.</span></h2>
+          <p class="redup">Rasakan sendiri serunya mengerjakan kuis di Kuisin. Jawab 5 soal ini langsung di halaman, kumpulkan XP, dan jaga streak-mu.</p>
+          <div class="stiker-baris">
+            <span class="stiker">⚡ XP</span>
+            <span class="stiker">🔥 Streak</span>
+            <span class="stiker">⏱ Bertimer</span>
+            <span class="stiker">✓ Nilai instan</span>
           </div>
-          <div class="kartu fitur">
-            <div class="ikon">⚡</div>
-            <h3>Nilai langsung keluar</h3>
+        </div>
+
+        <div class="pelajaran muncul" id="pelajaran" aria-label="Kuis mini Kuisin">
+          <div class="pel-atas">
+            <button class="pel-tutup" type="button" id="pel-ulang" aria-label="Ulangi dari awal">✕</button>
+            <div class="pel-maju" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><b id="pel-maju"></b></div>
+            <div class="pel-skor"><span class="api">🔥 <span id="pel-api">0</span></span><span class="xp">⚡ <span id="pel-xp">0</span></span></div>
+          </div>
+          <div class="pel-isi">
+            <div class="pel-maskot">
+              <img id="pel-wajah" src="/aset/kiko_pikir.png" alt="" width="84" height="84">
+              <div class="pel-ucap" id="pel-ucap">Pilih jawaban yang benar!</div>
+            </div>
+            <h3 class="pel-soal" id="pel-soal" aria-live="polite">Memuat soal…</h3>
+            <div class="pel-pilihan" id="pel-pilihan"></div>
+          </div>
+          <div class="pel-bawah" id="pel-bawah">
+            <div class="pel-pesan" id="pel-pesan" aria-live="polite"></div>
+            <button class="tombol-kotak" type="button" id="pel-tombol" disabled>Periksa</button>
+          </div>
+
+          <div class="pel-akhir" id="pel-akhir">
+            <img src="/aset/kiko_kagum.png" alt="" width="130" height="130">
+            <h3>Kuis selesai!</h3>
+            <p id="pel-ringkas">Kerja bagus.</p>
+            <div class="ubin-baris">
+              <div class="ubin" style="--w: #FFB800;"><span>Total XP</span><b id="akhir-xp">0</b></div>
+              <div class="ubin" style="--w: #10B981;"><span>Benar</span><b id="akhir-benar">0/5</b></div>
+              <div class="ubin" style="--w: #FF6B00;"><span>Streak</span><b id="akhir-api">🔥 0</b></div>
+            </div>
+            <div class="aksi">
+              <button class="tombol-kotak garis" type="button" id="pel-lagi">Ulangi</button>
+              <a class="tombol-kotak" href="/unduh/kuisin.apk" download>Unduh Kuisin</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Fitur ================= -->
+    <section class="bagian" id="fitur" style="padding-top: 40px;">
+      <div class="wadah">
+        <div class="kepala muncul">
+          <span class="label">Kenapa Kuisin?</span>
+          <h2 class="judul">Dari ulangan harian sampai <span class="serif">rekap semester.</span></h2>
+          <p class="redup">Semua yang dibutuhkan siswa dan guru, rapi di satu aplikasi.</p>
+        </div>
+
+        <div class="baris muncul">
+          <div class="ilustrasi" aria-hidden="true">
+            <div class="kartu-mini jam">
+              <svg viewBox="0 0 190 190"><circle class="lintasan" cx="95" cy="95" r="80"/><circle class="sisa" cx="95" cy="95" r="80"/></svg>
+              <div class="angka"><div><small>Sisa waktu</small><span id="jam-fitur">14:59</span></div></div>
+            </div>
+            <span class="chip hijau" style="right: 8%; bottom: 14%;">✓ Tersimpan otomatis</span>
+          </div>
+          <div>
+            <span class="label">Waktu</span>
+            <h3 class="judul-kecil">Kuis bertimer yang jelas</h3>
+            <p>Hitung mundur selalu terlihat dan jawaban tersimpan otomatis. Kalau waktu habis, jawaban yang sudah diisi tetap dikirim.</p>
+          </div>
+        </div>
+
+        <div class="baris muncul">
+          <div class="ilustrasi" aria-hidden="true">
+            <div class="kartu-mini skor">
+              <div class="ket">Kuis Bab 3 · Matematika</div>
+              <div class="nilai">92</div>
+              <div class="ket">9 dari 10 jawaban benar</div>
+              <span class="xp">+120 XP</span>
+            </div>
+            <span class="bintang" style="left: 16%; top: 18%;">⭐</span>
+            <span class="bintang" style="right: 14%; top: 26%; animation-delay: .8s;">🎉</span>
+            <span class="bintang" style="right: 22%; bottom: 14%; animation-delay: 1.6s;">✨</span>
+          </div>
+          <div>
+            <span class="label">Penilaian</span>
+            <h3 class="judul-kecil">Nilai langsung keluar</h3>
             <p>Soal pilihan ganda dinilai otomatis di server begitu kuis dikirim. Soal esai dinilai guru.</p>
           </div>
-          <div class="kartu fitur">
-            <div class="ikon">🛡️</div>
-            <h3>Mode aman ujian</h3>
+        </div>
+
+        <div class="baris muncul">
+          <div class="ilustrasi" aria-hidden="true">
+            <div class="kartu-mini notif">
+              <div class="ikon">🛡️</div>
+              <div><b>Mode aman aktif</b><span>Andi keluar dari aplikasi 2× saat mengerjakan kuis. Tercatat untuk guru.</span></div>
+            </div>
+          </div>
+          <div>
+            <span class="label">Kejujuran</span>
+            <h3 class="judul-kecil">Mode aman ujian</h3>
             <p>Siswa yang keluar aplikasi saat kuis tercatat, sehingga ujian lebih jujur dan adil.</p>
           </div>
-          <div class="kartu fitur">
-            <div class="ikon">📊</div>
-            <h3>Analitik &amp; rekap</h3>
+        </div>
+
+        <div class="baris muncul">
+          <div class="ilustrasi" aria-hidden="true">
+            <div class="kartu-mini">
+              <div style="font-size: 14px; font-weight: 900; margin-bottom: 14px;">Sebaran nilai kelas</div>
+              <div class="grafik"><i style="--t: 30%"></i><i style="--t: 55%"></i><i style="--t: 92%"></i><i style="--t: 70%"></i><i style="--t: 42%"></i></div>
+            </div>
+            <span class="chip" style="right: 9%; bottom: 13%;">📊 Unduh ke Excel</span>
+          </div>
+          <div>
+            <span class="label">Data</span>
+            <h3 class="judul-kecil">Analitik &amp; rekap nilai</h3>
             <p>Lihat soal tersulit, sebaran nilai, peringkat, sampai rekap nilai semester yang bisa diunduh ke Excel.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="bagian">
+    <!-- ================= Peran ================= -->
+    <section class="bagian" id="peran">
       <div class="wadah">
-        <h2>Untuk siswa dan guru</h2>
-        <p class="intro">Satu aplikasi, dua peran.</p>
+        <div class="kepala muncul">
+          <span class="label">Untuk siswa dan guru</span>
+          <h2 class="judul">Satu aplikasi, <span class="serif">dua peran.</span></h2>
+        </div>
         <div class="peran">
-          <div class="kartu">
-            <h3>🎒 Siswa</h3>
+          <div class="muncul">
+            <div class="emoji">🎒</div>
+            <h3>Siswa</h3>
             <ul>
               <li><span><b>Gabung kelas</b> cukup dengan kode dari guru.</span></li>
               <li><span><b>Kerjakan kuis</b> dengan navigasi nomor soal dan pengingat waktu.</span></li>
@@ -301,8 +843,9 @@
               <li><span><b>Kumpulkan XP</b> dan pantau perkembangan belajarmu.</span></li>
             </ul>
           </div>
-          <div class="kartu">
-            <h3>🧑‍🏫 Guru</h3>
+          <div class="muncul">
+            <div class="emoji">🧑‍🏫</div>
+            <h3>Guru</h3>
             <ul>
               <li><span><b>Buat kuis</b> pilihan ganda dan esai, atau buat soal otomatis dengan bantuan AI.</span></li>
               <li><span><b>Kelola kelas &amp; mata pelajaran</b>, termasuk guru mapel lain.</span></li>
@@ -314,125 +857,503 @@
       </div>
     </section>
 
+    <!-- ================= Ruang guru (gaya editorial + kartu melayang) ================= -->
+    <section class="bagian ruang-guru" id="ruang-guru">
+      <div class="wadah">
+        <div class="kepala muncul" style="margin-bottom: 40px;">
+          <span class="label">Ruang guru</span>
+          <h2 class="judul">Data kelas yang <span class="serif">mudah dibaca.</span></h2>
+          <p class="redup">Rekap nilai, analisis butir soal, sampai soal buatan AI, semuanya tersusun dari kuis yang sudah dikerjakan siswa. <a href="#cara-pakai">Mulai sekarang →</a></p>
+        </div>
+
+        <div class="meja muncul" aria-hidden="true">
+          <!-- 1. Tabel rekap -->
+          <div class="artefak" style="left: 0; top: 24px; width: 400px;">
+            <div class="apung-isi">
+              <div class="tag">Rekap nilai · KKM 75</div>
+              <div class="judul-art">Matematika · XI IPA 2</div>
+              <table class="tabel">
+                <tr><th>Siswa</th><th>Rata-rata</th><th>Status</th></tr>
+                <tr><td>Andi Pratama</td><td class="angka">92<span class="mini"><b style="--n: 92%"></b></span></td><td><span class="status tuntas">Tuntas</span></td></tr>
+                <tr><td>Sari Wulandari</td><td class="angka">88<span class="mini"><b style="--n: 88%"></b></span></td><td><span class="status tuntas">Tuntas</span></td></tr>
+                <tr><td>Dimas Saputra</td><td class="angka">71<span class="mini"><b style="--n: 71%"></b></span></td><td><span class="status risiko">Berisiko</span></td></tr>
+                <tr><td>Nabila Putri</td><td class="angka">85<span class="mini"><b style="--n: 85%"></b></span></td><td><span class="status tuntas">Tuntas</span></td></tr>
+                <tr><td>Raka Aditya</td><td class="angka">64<span class="mini"><b style="--n: 64%"></b></span></td><td><span class="status risiko">Berisiko</span></td></tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2. Rata-rata + garis -->
+          <div class="artefak" style="left: 432px; top: 0; width: 320px;">
+            <div class="apung-isi">
+              <div class="tag">Rata-rata kelas</div>
+              <div class="angka-besar">84,6</div>
+              <div class="delta">↑ 6,2 dari kuis lalu</div>
+              <svg class="garis-grafik" viewBox="0 0 280 80" preserveAspectRatio="none">
+                <path class="isi-area" d="M0 65.6 L56 54.8 L112 58.4 L168 44 L224 35.4 L280 13 L280 80 L0 80 Z"/>
+                <path d="M0 65.6 L56 54.8 L112 58.4 L168 44 L224 35.4 L280 13"/>
+                <circle cx="280" cy="13" r="5"/>
+              </svg>
+              <div class="sumbu"><span>K1</span><span>K2</span><span>K3</span><span>K4</span><span>K5</span><span>K6</span></div>
+            </div>
+          </div>
+
+          <!-- 3. Ketuntasan -->
+          <div class="artefak" style="right: 0; top: 36px; width: 300px;">
+            <div class="apung-isi cincin-tuntas">
+              <svg viewBox="0 0 92 92"><circle class="lintas" cx="46" cy="46" r="38"/><circle class="isi-cincin" cx="46" cy="46" r="38"/></svg>
+              <div>
+                <div class="tag">Ketuntasan kelas</div>
+                <div class="angka-besar">78%</div>
+                <div class="tag">25 dari 32 siswa ≥ KKM</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Butir soal sulit -->
+          <div class="artefak" style="right: 24px; top: 216px; width: 300px;">
+            <div class="apung-isi butir-sulit">
+              <div><small>Analisis butir soal</small><b>Soal no. 7</b><small>Hanya 38% siswa menjawab benar</small></div>
+              <span class="status risiko">Sulit</span>
+            </div>
+          </div>
+
+          <!-- 5. Penyusun soal AI -->
+          <div class="artefak penyusun" style="left: 300px; top: 296px; width: 520px;">
+            <div class="kepala-ai">
+              <span class="judul-art" style="margin: 0;">✨ Buat dengan AI</span>
+              <span class="lampiran">📄 materi-fotosintesis.pdf</span>
+            </div>
+            <div class="kotak-ketik">
+              <div class="teks-ketik kosong" id="teks-ai">Tulis arahan untuk AI…</div>
+              <div class="kirim" id="kirim-ai">↑</div>
+            </div>
+            <div class="hasil-ai" id="hasil-ai">Pilihan ganda · 10 soal · Kelas VIII</div>
+          </div>
+
+          <!-- Kursor guru -->
+          <div class="kursor-guru satu"><svg viewBox="0 0 18 18"><path d="M2 1 L16 8 L9.5 9.5 L7 16 Z"/></svg><span>Bu Rina</span></div>
+          <div class="kursor-guru dua"><svg viewBox="0 0 18 18"><path d="M2 1 L16 8 L9.5 9.5 L7 16 Z"/></svg><span>Pak Anton</span></div>
+        </div>
+
+        <!-- Kartu peach editorial -->
+        <div class="kartu-peach muncul">
+          <div>
+            <span class="tag">Perkiraan nilai ujian</span>
+            <h3>Tahu lebih awal siapa yang <span class="serif" style="color: inherit;">perlu dibantu.</span></h3>
+            <p>Kuisin memperkirakan nilai UTS/UAS siswa dari nilai hariannya, lalu menandai siswa yang berisiko belum tuntas. Guru bisa mendampingi sebelum ujian tiba.</p>
+            <small>Ini hanya perkiraan untuk membantu guru, bukan penilaian akhir.</small>
+          </div>
+          <svg viewBox="0 0 360 200" aria-hidden="true">
+            <line x1="0" y1="70" x2="360" y2="70" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 6"/>
+            <text x="360" y="62" text-anchor="end">KKM 75</text>
+            <path class="nyata" d="M10 60 L70 82 L130 76 L190 104 L250 118"/>
+            <path class="tebak" d="M250 118 L330 146"/>
+            <circle class="titik" cx="10" cy="60" r="5"/><circle class="titik" cx="70" cy="82" r="5"/><circle class="titik" cx="130" cy="76" r="5"/><circle class="titik" cx="190" cy="104" r="5"/><circle class="titik" cx="250" cy="118" r="5"/>
+            <circle class="titik-tebak" cx="330" cy="146" r="8"/>
+            <text x="234" y="182" class="label-tebak">Perkiraan UTS: 64</text>
+            <text x="10" y="196" style="opacity:.7">Nilai harian</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Cara mulai: obrolan ================= -->
     <section class="bagian" id="cara-pakai">
       <div class="wadah">
-        <h2>Cara mulai</h2>
-        <p class="intro">Empat langkah, lalu kamu siap mengerjakan kuis pertama.</p>
-        <div class="langkah">
-          <div class="kartu">
-            <h3>Unduh &amp; pasang</h3>
-            <p>Ketuk tombol <b>Unduh</b> di halaman ini dari HP Android, lalu pasang APK-nya.</p>
-          </div>
-          <div class="kartu">
-            <h3>Daftar akun</h3>
-            <p>Buka Kuisin, pilih <b>Daftar</b>, isi nama, email, dan kata sandi.</p>
-          </div>
-          <div class="kartu">
-            <h3>Konfirmasi email</h3>
-            <p>Buka email dari Kuisin, ketuk <b>Aktifkan Akunku</b>, lalu masuk ke aplikasi.</p>
-          </div>
-          <div class="kartu">
-            <h3>Gabung kelas</h3>
-            <p>Masukkan <b>kode kelas</b> dari gurumu, dan kuis-kuisnya langsung muncul.</p>
-          </div>
+        <div class="kepala muncul">
+          <span class="label">Cara mulai</span>
+          <h2 class="judul">Empat langkah menuju <span class="serif">kuis pertamamu.</span></h2>
         </div>
-        <div class="catatan">
-          <b>Untuk guru:</b> akun guru diaktifkan oleh admin sekolah. Daftar dulu seperti biasa, lalu hubungi admin agar akunmu dijadikan akun guru.
+        <div class="obrolan muncul" id="obrolan">
+          <div class="kepala-obrolan">
+            <img src="/aset/kiko_logo.png" alt="">
+            <div><b>Kuisin</b><small>● siap membantu</small></div>
+          </div>
+          <div class="isi-obrolan">
+            <div class="gelembung keluar muncul-chat">Halo! Gimana cara mulai pakai Kuisin? 🙌<span class="waktu">07.00 <span class="centang">✓✓</span></span></div>
+            <div class="gelembung masuk muncul-chat"><span class="nomor">1</span><span class="judul-langkah">Unduh &amp; pasang.</span> Ketuk tombol <b>Unduh</b> di halaman ini dari HP Android, lalu pasang APK-nya.<span class="waktu">07.00</span></div>
+            <div class="gelembung masuk muncul-chat"><span class="nomor">2</span><span class="judul-langkah">Daftar akun.</span> Buka Kuisin, pilih <b>Daftar</b>, isi nama, email, dan kata sandi.<span class="waktu">07.00</span></div>
+            <div class="gelembung masuk muncul-chat"><span class="nomor">3</span><span class="judul-langkah">Konfirmasi email.</span> Buka email dari Kuisin, ketuk <b>Aktifkan Akunku</b>, lalu masuk ke aplikasi.<span class="waktu">07.01</span></div>
+            <div class="gelembung masuk muncul-chat"><span class="nomor">4</span><span class="judul-langkah">Gabung kelas.</span> Masukkan <b>kode kelas</b> dari gurumu, dan kuis-kuisnya langsung muncul.<span class="waktu">07.01</span></div>
+            <div class="gelembung keluar muncul-chat">Sudah gabung kelas! Siap kerjain kuis 🎉<span class="waktu">07.05 <span class="centang">✓✓</span></span></div>
+            <div class="sistem muncul-chat">🧑‍🏫 <b>Untuk guru:</b> akun guru diaktifkan oleh admin sekolah. Daftar dulu seperti biasa, lalu hubungi admin agar akunmu dijadikan akun guru.</div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- ================= Pasang APK ================= -->
     <section class="bagian" id="pasang">
-      <div class="wadah">
-        <div class="kartu pasang">
-          <div class="maskot"><img src="/aset/kiko_pikir.png" alt="Kiko sedang berpikir" width="220" height="220"></div>
-          <div>
-            <h2 style="text-align:left">Cara memasang APK</h2>
-            <p style="color:var(--muted);margin:4px 0 14px">Kuisin belum ada di Play Store, jadi dipasang dari file APK.</p>
-            <ol>
-              <li>Ketuk <b>Unduh</b> dan tunggu sampai selesai.</li>
-              <li>Buka file <b>kuisin.apk</b> dari notifikasi atau folder <b>Download</b>.</li>
-              <li>Kalau muncul peringatan, pilih <b>Setelan</b>, lalu izinkan <b>Instal aplikasi yang tidak dikenal</b> untuk browser atau pengelola file yang kamu pakai.</li>
-              <li>Ketuk <b>Instal</b>. Kalau Play Protect bertanya, pilih <b>Tetap instal</b>.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="bagian" id="tanya-jawab">
-      <div class="wadah">
-        <h2>Tanya jawab</h2>
-        <p class="intro">Hal yang sering ditanyakan.</p>
-        <details>
-          <summary>Apakah Kuisin gratis?</summary>
-          <p>Ya, Kuisin gratis untuk siswa dan guru.</p>
-        </details>
-        <details>
-          <summary>HP saya iPhone, bisa pakai Kuisin?</summary>
-          <p>Saat ini Kuisin baru tersedia untuk Android.</p>
-        </details>
-        <details>
-          <summary>Aplikasinya tidak mau terpasang.</summary>
-          <p>Kuisin butuh Android 7.0 atau lebih baru. Pastikan juga izin <b>Instal aplikasi yang tidak dikenal</b> sudah diaktifkan. Kalau masih gagal, hubungi gurumu.</p>
-        </details>
-        <details>
-          <summary>Email konfirmasi tidak datang.</summary>
-          <p>Cek folder <b>Spam</b> atau <b>Promosi</b>. Email dikirim dari <b>noreply@kuisinku.my.id</b>. Tautannya berlaku 15 menit. Kalau sudah kedaluwarsa, daftar ulang dengan email yang sama.</p>
-        </details>
-        <details>
-          <summary>Saya lupa kata sandi.</summary>
-          <p>Di layar masuk, ketuk <b>Lupa Kata Sandi?</b>, lalu masukkan kode dari email di layar <b>Masukkan Kode</b>.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="bagian" id="kontak">
-      <div class="wadah">
-        <div class="kartu kontak">
-          <div class="maskot"><img src="/aset/kiko_kagum.png" alt="Kiko siap membantu" width="220" height="220"></div>
-          <div>
-            <h2>Hubungi Kami</h2>
-            <p>Ada kendala atau pertanyaan? Kirim email, kami bantu secepatnya.</p>
-            <ul>
-              <li>Tidak bisa masuk, daftar, atau email tidak datang</li>
-              <li>Aplikasi tidak mau terpasang atau terbuka</li>
-              <li>Permintaan akun guru untuk sekolahmu</li>
-              <li>Saran dan masukan untuk Kuisin</li>
-            </ul>
-            <div class="surel">
-              <a class="tombol" data-surel href="#kontak"><svg class="ikon-tombol" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>Kirim Email</a>
-              <span class="alamat" data-surel-teks>kuisin.noreply [at] gmail.com</span>
+      <div class="wadah pasang">
+        <div class="panggung muncul" aria-hidden="true">
+          <div class="isi">
+            <div class="hp" style="left: 50px; top: 0; height: 520px;">
+              <div class="layar redup-latar" style="background: #FFF5EA;">
+                <div class="poni"></div>
+                <div class="status"><span>07.02</span><span><i></i><i></i></span></div>
+                <div class="dialog">
+                  <img src="/aset/kiko_logo.png" alt="">
+                  <b>Kuisin</b>
+                  <p>Apakah Anda ingin menginstal aplikasi ini?</p>
+                  <div class="tombol-dialog"><span>Batal</span><span class="utama">Instal</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="apung" style="left: -10px; top: 70px; --d: .4s;">
+              <div class="gelembung masuk" style="width: 200px;">Tenang, ini aman kok. Ketuk <b>Instal</b> ya 👍<span class="waktu">07.02</span></div>
+            </div>
+            <div class="apung" style="right: -26px; bottom: -10px;">
+              <img src="/aset/kiko_pikir.png" alt="" style="width: 140px; height: auto;">
             </div>
           </div>
         </div>
+        <div class="muncul">
+          <span class="label">Pemasangan</span>
+          <h2 class="judul">Cara memasang APK</h2>
+          <p class="redup" style="margin: 18px 0 0;">Kuisin belum ada di Play Store, jadi dipasang dari file APK.</p>
+          <ol class="urut">
+            <li><span>Ketuk <b>Unduh</b> dan tunggu sampai selesai.</span></li>
+            <li><span>Buka file <b>kuisin.apk</b> dari notifikasi atau folder <b>Download</b>.</span></li>
+            <li><span>Kalau muncul peringatan, pilih <b>Setelan</b>, lalu izinkan <b>Instal aplikasi yang tidak dikenal</b> untuk browser atau pengelola file yang kamu pakai.</span></li>
+            <li><span>Ketuk <b>Instal</b>. Kalau Play Protect bertanya, pilih <b>Tetap instal</b>.</span></li>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <section class="bagian ajakan">
+    <!-- ================= Tanya jawab ================= -->
+    <section class="bagian" id="tanya-jawab">
       <div class="wadah">
-        <div class="kartu">
-          <h2>Siap mulai belajar?</h2>
-          <p>Unduh Kuisin sekarang dan kerjakan kuis pertamamu.</p>
-          <a class="tombol" href="/unduh/kuisin.apk" download>⬇ Unduh Kuisin</a>
+        <div class="kepala muncul">
+          <span class="label">Hal yang sering ditanyakan</span>
+          <h2 class="judul">Tanya jawab</h2>
         </div>
+        <div class="faq muncul">
+          <details>
+            <summary>Apakah Kuisin gratis?</summary>
+            <p>Ya, Kuisin gratis untuk siswa dan guru.</p>
+          </details>
+          <details>
+            <summary>HP saya iPhone, bisa pakai Kuisin?</summary>
+            <p>Saat ini Kuisin baru tersedia untuk Android.</p>
+          </details>
+          <details>
+            <summary>Aplikasinya tidak mau terpasang.</summary>
+            <p>Kuisin butuh Android 7.0 atau lebih baru. Pastikan juga izin <b>Instal aplikasi yang tidak dikenal</b> sudah diaktifkan. Kalau masih gagal, hubungi gurumu.</p>
+          </details>
+          <details>
+            <summary>Email konfirmasi tidak datang.</summary>
+            <p>Cek folder <b>Spam</b> atau <b>Promosi</b>. Email dikirim dari <b>noreply@kuisinku.my.id</b>. Tautannya berlaku 15 menit. Kalau sudah kedaluwarsa, daftar ulang dengan email yang sama.</p>
+          </details>
+          <details>
+            <summary>Saya lupa kata sandi.</summary>
+            <p>Di layar masuk, ketuk <b>Lupa Kata Sandi?</b>, lalu masukkan kode dari email di layar <b>Masukkan Kode</b>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Kontak ================= -->
+    <section class="bagian" id="kontak">
+      <div class="wadah kontak">
+        <div class="ilustrasi muncul" aria-hidden="true">
+          <img src="/aset/kiko_kagum.png" alt="">
+          <div class="apung" style="left: 8%; top: 10%; --d: .3s;">
+            <div class="gelembung masuk">Ada yang bisa dibantu? 😊<span class="waktu">sekarang</span></div>
+          </div>
+        </div>
+        <div class="muncul">
+          <span class="label">Hubungi kami</span>
+          <h2 class="judul">Ada kendala? <span class="serif">Kami bantu.</span></h2>
+          <p class="redup" style="margin: 18px 0 0;">Kirim email, kami balas secepatnya.</p>
+          <ul>
+            <li>Tidak bisa masuk, daftar, atau email tidak datang</li>
+            <li>Aplikasi tidak mau terpasang atau terbuka</li>
+            <li>Permintaan akun guru untuk sekolahmu</li>
+            <li>Saran dan masukan untuk Kuisin</li>
+          </ul>
+          <div class="surel">
+            <a class="tombol" data-surel href="#kontak">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>
+              Kirim Email
+            </a>
+            <span class="alamat" data-surel-teks>kuisin.noreply [at] gmail.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Ajakan ================= -->
+    <section class="ajakan">
+      <div class="apung" style="left: 8%; top: 22%; --d: .2s;"><div class="gelembung masuk">📢 Kuis baru dari gurumu!</div></div>
+      <div class="apung" style="right: 9%; top: 30%; --d: .7s;"><div class="gelembung keluar">Nilai: 100 🎉</div></div>
+      <div class="apung" style="left: 14%; bottom: 20%; --d: 1.2s;"><div class="gelembung" style="border-radius: 50px; font-weight: 900; color: #B07A00; background: var(--emas-lembut);">⭐ +50 XP</div></div>
+      <div class="apung" style="right: 13%; bottom: 18%; --d: 1.7s;"><div class="gelembung masuk">Peringkat 1 di kelas! 🏆</div></div>
+      <div class="wadah muncul" style="position: relative; z-index: 1;">
+        <img class="maskot" src="/aset/kiko_semangat.png" alt="" width="150" height="150">
+        <h2 class="display">Siap mulai <span class="serif">belajar?</span></h2>
+        <p>Unduh Kuisin sekarang dan kerjakan kuis pertamamu.</p>
+        <a class="tombol" href="/unduh/kuisin.apk" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Unduh Kuisin
+        </a>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="pita">
+    <img class="intip" src="/aset/kiko_senang.png" alt="" width="120" height="120">
     <div class="wadah">
-      <b>Kuisin</b> · Belajar seru, progres terukur.<br>
-      Butuh bantuan? <a href="#kontak">Hubungi kami</a><br>
-      © 2026 Kuisin
+      <div>
+        <div class="merek-kaki"><img src="/aset/kiko_logo.png" alt="">Kuisin</div>
+        <p>Belajar seru, progres terukur. Aplikasi kuis untuk siswa dan guru.</p>
+      </div>
+      <div>
+        <h4>Aplikasi</h4>
+        <ul>
+          <li><a href="#fitur">Fitur</a></li>
+          <li><a href="#coba">Coba kuis</a></li>
+          <li><a href="#ruang-guru">Ruang guru</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Bantuan</h4>
+        <ul>
+          <li><a href="#cara-pakai">Cara pakai</a></li>
+          <li><a href="#pasang">Cara pasang APK</a></li>
+          <li><a href="#tanya-jawab">Tanya jawab</a></li>
+          <li><a href="#kontak">Hubungi kami</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Unduh</h4>
+        <a class="tombol-kotak" href="/unduh/kuisin.apk" download>⬇ Unduh APK</a>
+        <div class="versi">Versi 1.1.0 · APK Android · 44 MB</div>
+      </div>
+      <div class="hak">© 2026 Kuisin</div>
     </div>
   </footer>
+
   <script>
+    // Alamat email disusun lewat skrip agar tidak mudah dipanen bot.
     (function () {
       var alamat = ['kuisin.noreply', 'gmail.com'].join('@');
       var tautan = 'mailto:' + alamat + '?subject=' + encodeURIComponent('Bantuan Kuisin');
       document.querySelectorAll('[data-surel]').forEach(function (a) { a.href = tautan; });
       document.querySelectorAll('[data-surel-teks]').forEach(function (el) { el.textContent = alamat; });
+    })();
+
+    var hematGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Bagian halaman muncul saat masuk layar.
+    (function () {
+      var el = document.querySelectorAll('.muncul');
+      if (!('IntersectionObserver' in window) || hematGerak) { el.forEach(function (e) { e.classList.add('tampak'); }); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('tampak'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      el.forEach(function (e) { io.observe(e); });
+    })();
+
+    // Gelembung di obrolan "Cara mulai" muncul satu per satu, seperti pesan masuk.
+    (function () {
+      var chat = document.querySelectorAll('#obrolan .muncul-chat');
+      chat.forEach(function (c, i) { c.style.transitionDelay = (0.25 + i * 0.45) + 's'; });
+    })();
+
+    // Panggung (HP + gelembung) didesain di ukuran tetap lalu diskalakan agar pas di layar kecil.
+    (function () {
+      var panggung = document.querySelectorAll('.panggung');
+      function skala() {
+        panggung.forEach(function (p) {
+          var isi = p.querySelector('.isi');
+          var s = Math.min(1, p.clientWidth / isi.offsetWidth);
+          p.style.setProperty('--skala', s.toFixed(3));
+        });
+      }
+      skala(); window.addEventListener('resize', skala);
+    })();
+
+    // Demo layar kuis di HP: soal berganti, jawaban dipilih, toast "tersimpan", pewaktu berjalan.
+    (function () {
+      var SOAL = [
+        { no: 4, t: 'Berapa hasil dari 12 × 8?', o: ['86', '96', '104', '92'], b: 1 },
+        { no: 5, t: 'Ibu kota Provinsi Jawa Tengah adalah …', o: ['Semarang', 'Surakarta', 'Magelang', 'Pekalongan'], b: 0 },
+        { no: 6, t: 'Planet terbesar di tata surya adalah …', o: ['Saturnus', 'Neptunus', 'Jupiter', 'Uranus'], b: 2 },
+        { no: 7, t: 'Sinonim kata "gigih" adalah …', o: ['Malas', 'Tekun', 'Ragu', 'Lemah'], b: 1 }
+      ];
+      var elSoal = document.getElementById('soal'), elPil = document.getElementById('pilihan'),
+          elNo = document.getElementById('no-soal'), elBatang = document.getElementById('batang'),
+          elToast = document.getElementById('toast'), elWaktu = document.getElementById('pewaktu'),
+          elJamFitur = document.getElementById('jam-fitur');
+      var opsi = elPil.children, i = 0, detik = 14 * 60 + 52, detikFitur = 15 * 60;
+
+      function fmt(s) { var m = Math.floor(s / 60), d = s % 60; return (m < 10 ? '0' : '') + m + ':' + (d < 10 ? '0' : '') + d; }
+      function tampilkan(q) {
+        elSoal.textContent = q.t; elNo.textContent = 'Soal ' + q.no + ' dari 10';
+        elBatang.style.width = (q.no * 10) + '%';
+        for (var k = 0; k < 4; k++) { opsi[k].classList.remove('dipilih'); opsi[k].querySelector('em').textContent = q.o[k]; }
+      }
+      if (hematGerak) { opsi[1].classList.add('dipilih'); return; }
+
+      setInterval(function () {
+        detik = detik > 600 ? detik - 1 : 14 * 60 + 59; elWaktu.textContent = fmt(detik);
+        detikFitur = detikFitur > 0 ? detikFitur - 1 : 15 * 60; if (elJamFitur) elJamFitur.textContent = fmt(Math.round(detikFitur));
+      }, 1000);
+
+      function siklus() {
+        var q = SOAL[i % SOAL.length];
+        setTimeout(function () { opsi[q.b].classList.add('dipilih'); }, 1500);
+        setTimeout(function () { elToast.classList.add('tampil'); }, 2100);
+        setTimeout(function () { elToast.classList.remove('tampil'); elSoal.style.opacity = elPil.style.opacity = 0; }, 4000);
+        setTimeout(function () { i++; tampilkan(SOAL[i % SOAL.length]); elSoal.style.opacity = elPil.style.opacity = 1; siklus(); }, 4400);
+      }
+      setTimeout(siklus, 1200);
+    })();
+
+    // Kuis mini gaya pelajaran: pilih → PERIKSA → umpan balik → LANJUT. Bisa pakai tombol 1–4 dan Enter.
+    (function () {
+      var SOAL = [
+        { t: 'Berapa hasil dari 15 + 27?', o: ['32', '42', '52', '45'], b: 1 },
+        { t: 'Bahasa Inggris dari "buku" adalah …', o: ['Book', 'Look', 'Cook', 'Box'], b: 0 },
+        { t: 'Teks Proklamasi Kemerdekaan Indonesia dibacakan pada tahun …', o: ['1942', '1949', '1945', '1950'], b: 2 },
+        { t: 'Gas yang kita hirup saat bernapas adalah …', o: ['Karbon dioksida', 'Nitrogen', 'Hidrogen', 'Oksigen'], b: 3 },
+        { t: 'Bangun datar yang punya 3 sisi disebut …', o: ['Segitiga', 'Persegi', 'Trapesium', 'Lingkaran'], b: 0 }
+      ];
+      var PUJI = ['Mantap!', 'Keren!', 'Tepat sekali!', 'Hebat!', 'Luar biasa!'];
+      var $ = function (id) { return document.getElementById(id); };
+      var kotak = $('pelajaran'); if (!kotak) return;
+      var elSoal = $('pel-soal'), elPil = $('pel-pilihan'), elBawah = $('pel-bawah'), elPesan = $('pel-pesan'),
+          elTombol = $('pel-tombol'), elMaju = $('pel-maju'), elWajah = $('pel-wajah'), elUcap = $('pel-ucap');
+      var i, pilih, xp, benar, api, apiTerbaik, mode; // mode: 'pilih' | 'hasil'
+
+      function wajah(src, gaya) {
+        elWajah.src = '/aset/' + src; elWajah.classList.remove('lompat', 'geleng');
+        if (gaya && !hematGerak) { void elWajah.offsetWidth; elWajah.classList.add(gaya); }
+      }
+      function skor() { $('pel-xp').textContent = xp; $('pel-api').textContent = api; }
+      function mulai() {
+        i = 0; xp = 0; benar = 0; api = 0; apiTerbaik = 0;
+        kotak.classList.remove('selesai'); skor(); tampil();
+      }
+      function tampil() {
+        var q = SOAL[i]; pilih = -1; mode = 'pilih';
+        elMaju.style.width = (i / SOAL.length * 100) + '%';
+        elMaju.parentNode.setAttribute('aria-valuenow', i);
+        elSoal.textContent = q.t;
+        elUcap.textContent = 'Soal ' + (i + 1) + ' dari ' + SOAL.length + '. Pilih jawaban yang benar!';
+        wajah('kiko_pikir.png');
+        elPil.innerHTML = '';
+        q.o.forEach(function (teks, k) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'opsi';
+          b.innerHTML = '<kbd>' + (k + 1) + '</kbd><span></span>';
+          b.lastChild.textContent = teks;
+          b.addEventListener('click', function () { pilihOpsi(k); });
+          elPil.appendChild(b);
+        });
+        elBawah.className = 'pel-bawah'; elPesan.textContent = '';
+        elTombol.textContent = 'Periksa'; elTombol.disabled = true;
+      }
+      function pilihOpsi(k) {
+        if (mode !== 'pilih') return;
+        pilih = k;
+        [].forEach.call(elPil.children, function (b, n) { b.classList.toggle('dipilih', n === k); });
+        elTombol.disabled = false;
+      }
+      function periksa() {
+        var q = SOAL[i], tepat = pilih === q.b; mode = 'hasil';
+        [].forEach.call(elPil.children, function (b, n) {
+          b.disabled = true; b.classList.remove('dipilih');
+          if (n === q.b) b.classList.add('benar'); else if (n === pilih) b.classList.add('salah');
+        });
+        if (tepat) {
+          benar++; xp += 10; api++; apiTerbaik = Math.max(apiTerbaik, api);
+          elBawah.className = 'pel-bawah ok';
+          elPesan.innerHTML = '✓ ' + PUJI[i % PUJI.length] + '<small>+10 XP' + (api > 1 ? ' · 🔥 ' + api + ' benar berturut-turut' : '') + '</small>';
+          elUcap.textContent = 'Yes, betul! Lanjut terus 💪';
+          wajah('kiko_senang.png', 'lompat');
+        } else {
+          api = 0;
+          elBawah.className = 'pel-bawah ups';
+          elPesan.innerHTML = 'Kurang tepat<small>Jawaban benar: ' + q.o[q.b] + '</small>';
+          elUcap.textContent = 'Tidak apa-apa, coba ingat lagi ya!';
+          wajah('kiko_pikir.png', 'geleng');
+        }
+        skor(); elTombol.textContent = 'Lanjut'; elTombol.focus({ preventScroll: true });
+      }
+      function lanjut() {
+        i++;
+        if (i < SOAL.length) { tampil(); return; }
+        elMaju.style.width = '100%';
+        $('akhir-xp').textContent = xp;
+        $('akhir-benar').textContent = benar + '/' + SOAL.length;
+        $('akhir-api').textContent = '🔥 ' + apiTerbaik;
+        $('pel-ringkas').textContent = benar === SOAL.length ? 'Sempurna! Semua jawabanmu benar.' : benar >= 3 ? 'Kerja bagus! Tinggal sedikit lagi menuju sempurna.' : 'Awal yang bagus. Latihan terus, pasti makin jago!';
+        setTimeout(function () { kotak.classList.add('selesai'); konfeti(); }, 250);
+      }
+      function konfeti() {
+        if (hematGerak) return;
+        var warna = ['#FF6B00', '#FFB800', '#10B981', '#3B82F6', '#F472B6', '#FF8A1F'];
+        for (var n = 0; n < 46; n++) {
+          var c = document.createElement('i');
+          c.className = 'konfeti';
+          c.style.left = (Math.random() * 100) + '%';
+          c.style.background = warna[n % warna.length];
+          c.style.setProperty('--x', ((Math.random() - 0.5) * 160) + 'px');
+          c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+          c.style.setProperty('--t', (1.4 + Math.random() * 1.4) + 's');
+          c.style.animationDelay = (Math.random() * 0.4) + 's';
+          kotak.appendChild(c);
+          setTimeout(function (el) { return function () { el.remove(); }; }(c), 3400);
+        }
+      }
+      elTombol.addEventListener('click', function () { if (mode === 'pilih') { if (pilih >= 0) periksa(); } else lanjut(); });
+      $('pel-ulang').addEventListener('click', mulai);
+      $('pel-lagi').addEventListener('click', mulai);
+
+      // Pintasan papan ketik, hanya saat kuis terlihat di layar.
+      var terlihat = false;
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { terlihat = es[0].isIntersecting; }, { threshold: 0.4 }).observe(kotak);
+      document.addEventListener('keydown', function (e) {
+        if (!terlihat || kotak.classList.contains('selesai') || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (/^[1-4]$/.test(e.key) && mode === 'pilih') { pilihOpsi(+e.key - 1); e.preventDefault(); }
+        else if (e.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('opsi') === false && !elTombol.disabled && document.activeElement !== elTombol) { elTombol.click(); e.preventDefault(); }
+      });
+      mulai();
+    })();
+
+    // Penyusun soal AI di "Ruang guru": arahan diketik, dikirim, lalu soal jadi.
+    (function () {
+      var el = document.getElementById('teks-ai'), kirim = document.getElementById('kirim-ai'), hasil = document.getElementById('hasil-ai');
+      if (!el) return;
+      var ARAHAN = [
+        'Buat 10 soal pilihan ganda tentang fotosintesis untuk kelas VIII.',
+        'Buat 5 soal esai tentang sistem pencernaan manusia.',
+        'Buat 10 soal tentang pecahan, tingkat kesulitan campuran.'
+      ];
+      var KET = ['Pilihan ganda · 10 soal · Kelas VIII', 'Esai · 5 soal · Kelas VIII', 'Pilihan ganda · 10 soal · Campuran'];
+      var JADI = ['✓ 10 soal siap ditinjau', '✓ 5 soal esai siap ditinjau', '✓ 10 soal siap ditinjau'];
+      if (hematGerak) { el.textContent = ARAHAN[0]; el.classList.remove('kosong'); return; }
+      var meja = el.closest('.meja'), n = 0, jalan = false;
+      function ketik(i) {
+        var teks = ARAHAN[i], k = 0;
+        el.classList.remove('kosong'); hasil.className = 'hasil-ai'; hasil.textContent = KET[i];
+        (function huruf() {
+          el.innerHTML = teks.slice(0, k) + '<span class="kursor-ketik"></span>';
+          if (k++ < teks.length) setTimeout(huruf, 38 + Math.random() * 40);
+          else setTimeout(function () {
+            kirim.classList.add('tekan'); setTimeout(function () { kirim.classList.remove('tekan'); }, 180);
+            hasil.textContent = '⏳ AI sedang merancang soal…';
+            setTimeout(function () { hasil.textContent = JADI[i]; hasil.className = 'hasil-ai siap'; }, 1600);
+            setTimeout(function () { el.textContent = 'Tulis arahan untuk AI…'; el.classList.add('kosong'); }, 3800);
+            setTimeout(function () { ketik(++n % ARAHAN.length); }, 4600);
+          }, 500);
+        })();
+      }
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !jalan) { jalan = true; setTimeout(function () { ketik(0); }, 1200); } });
+      io.observe(meja);
     })();
   </script>
 </body>

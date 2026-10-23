@@ -7,100 +7,97 @@
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <title>Salin Kode Kuisin</title>
+  <link rel="icon" type="image/png" href="/aset/kiko_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FDF8EE;
-      --surface: #FFFFFF;
-      --surface-2: #FFF5EA;
-      --primary: #FF6B00;
-      --primary-shadow: #C24A00;
-      --label: #D95200;
-      --text: #2E1E17;
-      --muted: #756055;
-      --edge: #F6E3CC;
-      --edge-code: #FFD2AE;
-      --success: #10B981;
+      --krem: #FDF8EE; --putih: #FFFFFF; --krem-2: #FFF5EA;
+      --oranye: #FF6B00; --oranye-tua: #D95200; --oranye-bayang: #C24A00;
+      --teks: #2E1E17; --teks-2: #756055; --garis-tebal: #EADACD; --tepi-aksen: #FFD2AE;
+      --lingkar: #FFEBDC; --bayang-gelembung: 0 1px 1.5px rgba(46, 30, 23, .13);
+      --ok-bg: #D1FAE5; --ok-teks: #065F46; --ok-garis: #10B981;
+      --ups-bg: #FEE2E2; --ups-teks: #7F1D1D; --ups-garis: #EF4444;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #1B1410;
-        --surface: #261C16;
-        --surface-2: #2F231B;
-        --label: #FF9A4D;
-        --text: #F6EADF;
-        --muted: #C4AE9F;
-        --edge: #4A382C;
-        --edge-code: #7A4A26;
+        --krem: #1B1410; --putih: #261C16; --krem-2: #2F231B;
+        --oranye-tua: #FF9A4D; --teks: #F6EADF; --teks-2: #C4AE9F; --garis-tebal: #4A382C; --tepi-aksen: #7A4A26;
+        --lingkar: #F6E3CC; --bayang-gelembung: 0 1px 1.5px rgba(0, 0, 0, .5);
+        --ok-bg: #12301F; --ok-teks: #6EE7B7; --ups-bg: #3B1A1A; --ups-teks: #FCA5A5;
       }
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: var(--tinggi-layar, 100vh);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Nunito', system-ui, sans-serif;
+      margin: 0; min-height: var(--tinggi-layar, 100vh);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px 16px; background: var(--krem); color: var(--teks);
+      font-family: 'Nunito', system-ui, sans-serif; font-weight: 600; overflow-x: hidden;
     }
+    .merek { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; text-decoration: none; font-size: 22px; font-weight: 900; color: var(--oranye); }
+    .merek img { width: 32px; height: 32px; border-radius: 9px; }
+
+    /* Kartu stiker (tepi tebal + bayangan bawah khas Kuisin) */
     .kartu {
-      width: 100%;
-      max-width: 420px;
-      background: var(--surface);
-      border: 3px solid var(--edge);
-      border-radius: 32px;
-      box-shadow: 0 7px 0 var(--edge);
-      padding: 28px 22px 26px;
-      text-align: center;
+      width: 100%; max-width: 440px; overflow: hidden;
+      background: var(--putih); border: 2px solid var(--garis-tebal); border-bottom-width: 5px;
+      border-radius: 28px; padding: 22px 22px 24px; text-align: center;
+      animation: datang .4s ease both;
     }
-    .merek { font-size: 28px; font-weight: 900; color: var(--primary); }
-    h1 { margin: 10px 0 6px; font-size: 22px; font-weight: 900; }
-    p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); font-weight: 600; }
-    .kotak {
-      margin: 20px 0 18px;
-      padding: 16px 10px 14px;
-      background: var(--surface-2);
-      border: 2px solid var(--edge-code);
-      border-radius: 22px;
+    @keyframes datang { from { opacity: 0; transform: translateY(10px); } }
+
+    /* Maskot + cincin partikel berputar */
+    .maskot { width: 132px; aspect-ratio: 1; margin: 0 auto 12px; border-radius: 50%; background: var(--lingkar); display: grid; place-items: center; }
+    .maskot img { width: 88%; height: auto; }
+
+    .stiker {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 12px;
+      border: 2px solid var(--ok-garis); border-bottom-width: 4px; background: var(--ok-bg); color: var(--ok-teks);
+      font-size: 13px; font-weight: 900; letter-spacing: .05em; text-transform: uppercase;
     }
-    .label {
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--label);
+    .stiker.ups { border-color: var(--ups-garis); background: var(--ups-bg); color: var(--ups-teks); }
+        h1 { margin: 14px 0 8px; font-size: 27px; font-weight: 900; line-height: 1.2; letter-spacing: -0.01em; }
+    .serif { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -0.02em; color: var(--oranye); }
+    p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--teks-2); }
+    b { font-weight: 900; }
+
+    /* Langkah: daftar bernomor yang tenang */
+    .obrolan { list-style: none; margin: 20px 0 0; padding: 16px 16px; display: grid; gap: 10px; text-align: left; counter-reset: n; background: var(--krem-2); border-radius: 18px; }
+    .obrolan li { counter-increment: n; position: relative; padding-left: 32px; font-size: 15px; line-height: 1.5; color: var(--teks); }
+    .obrolan li::before { content: counter(n); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--oranye); color: #fff; font-size: 12px; font-weight: 900; display: grid; place-items: center; }
+    .obrolan li b, .petunjuk b { color: var(--oranye-tua); }
+    .petunjuk { margin-top: 16px; font-size: 14px; line-height: 1.5; color: var(--teks-2); }
+
+    .kaki { margin-top: 18px; font-size: 13px; color: var(--teks-2); text-align: center; line-height: 1.6; }
+    .kaki b { color: var(--oranye); }
+    .kaki a { color: inherit; font-weight: 800; }
+    .tersembunyi { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+
+    /* Kotak kode: tiap angka jadi ubin stiker */
+    .kotak { margin: 20px 0 18px; padding: 16px 10px 16px; background: var(--krem-2); border: 2px solid var(--tepi-aksen); border-radius: 22px; }
+    .label { font-size: 11px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: var(--oranye-tua); }
     .kode {
-      margin-top: 6px;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 38px;
-      font-weight: 700;
-      letter-spacing: 10px;
-      padding-left: 10px;
-      user-select: all;
-      -webkit-user-select: all;
+      margin: 10px auto 0; display: flex; justify-content: center; gap: 6px; max-width: 320px;
+      user-select: all; -webkit-user-select: all; font-variant-numeric: tabular-nums;
     }
+    .kode span {
+      flex: 1 1 0; min-width: 0; max-width: 44px; height: 54px; display: grid; place-items: center;
+      background: var(--putih); border: 2px solid var(--garis-tebal); border-bottom-width: 4px; border-radius: 12px;
+      font-size: 28px; font-weight: 900; color: var(--teks);
+    }
+    .kode.panjang { gap: 4px; } .kode.panjang span { height: 46px; font-size: 20px; border-radius: 10px; }
     button {
-      width: 100%;
-      padding: 16px;
-      border: 0;
-      border-radius: 20px;
-      border-bottom: 5px solid var(--primary-shadow);
-      background: var(--primary);
-      color: #fff;
-      font: 900 17px 'Nunito', system-ui, sans-serif;
-      cursor: pointer;
+      width: 100%; padding: 16px; border: 0; border-radius: 50px; border-bottom: 5px solid var(--oranye-bayang);
+      background: var(--oranye); color: #fff; font: 900 17px 'Nunito', system-ui, sans-serif; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background .2s;
     }
     button:active { transform: translateY(2px); border-bottom-width: 3px; }
-    button.berhasil { background: var(--success); border-bottom-color: #0B8A60; }
-    .petunjuk { margin-top: 16px; font-size: 14px; }
-    .petunjuk b { color: var(--text); }
-    .tersembunyi { display: none; }
+    button.berhasil { background: #10B981; border-bottom-color: #0B8A60; }
   </style>
   <script>
     // Browser HP dalam mode "Situs desktop" mengabaikan meta viewport dan
@@ -120,11 +117,11 @@
   </script>
 </head>
 <body>
-  <main class="kartu">
-    <div class="merek">Kuisin</div>
+  <a class="merek" href="/"><img src="/aset/kiko_logo.png" alt="">Kuisin</a>
 
+  <main class="kartu">
     <section id="ada-kode">
-      <h1>Salin Kode Verifikasi</h1>
+      <h1>Salin kode <span class="serif">verifikasi</span></h1>
       <p>Ketuk tombol di bawah, lalu kembali ke aplikasi Kuisin.</p>
       <div class="kotak">
         <div class="label">Kode verifikasi</div>
@@ -135,10 +132,12 @@
     </section>
 
     <section id="tanpa-kode" class="tersembunyi">
-      <h1>Kode tidak ditemukan</h1>
+      <h1>Kode tidak <span class="serif">ditemukan.</span></h1>
       <p>Buka halaman ini dari tombol <b>Salin Kode</b> di email Kuisin, atau ketik kodenya langsung di aplikasi.</p>
     </section>
   </main>
+
+  <div class="kaki"><b>Kuisin</b> · Belajar seru, progres terukur.</div>
 
   <script>
     (function () {
@@ -151,11 +150,19 @@
         document.getElementById('tanpa-kode').classList.remove('tersembunyi');
         return;
       }
-      document.getElementById('kode').textContent = kode;
+      // Tiap angka ditampilkan sebagai ubin; tanpa spasi di antaranya, jadi
+      // kalau disalin manual hasilnya tetap angka utuh.
+      var elKode = document.getElementById('kode');
+      if (kode.length > 6) elKode.classList.add('panjang');
+      kode.split('').forEach(function (angka, i) {
+        var s = document.createElement('span');
+        s.textContent = angka;
+        elKode.appendChild(s);
+      });
 
       var tombol = document.getElementById('salin');
       function berhasil() {
-        tombol.textContent = 'Tersalin! Kembali ke Kuisin';
+        tombol.textContent = '✓ Tersalin! Kembali ke Kuisin';
         tombol.classList.add('berhasil');
       }
       function caraLama() {
@@ -177,6 +184,7 @@
         }
       });
     })();
+
   </script>
 </body>
 </html>
