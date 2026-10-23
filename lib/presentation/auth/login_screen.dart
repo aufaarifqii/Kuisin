@@ -306,9 +306,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               // Bagian oranye + Kiko
               Align(
                 alignment: Alignment.topCenter,
-                heightFactor: (264 + topInset) / (300 + topInset),
+                heightFactor: (_kikoTop + _kikoHeight + topInset) /
+                    (_kikoTop + _kikoHeight + 36 + topInset),
                 child: Container(
-                  height: 300 + topInset,
+                  height: _kikoTop + _kikoHeight + 36 + topInset,
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
@@ -344,7 +345,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                       ),
                       Positioned(
-                        top: 40 + topInset,
+                        top: 34 + topInset,
                         left: 0,
                         right: 0,
                         child: Column(
@@ -380,7 +381,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       // Garis potong gambar Kiko pas di tepi atas lembar form,
                       // jadi Kiko terlihat mengintip dari balik form.
                       Positioned(
-                        top: 122 + topInset,
+                        top: _kikoTop + topInset,
                         left: 0,
                         right: 0,
                         child: Center(child: _KikoPeek(mode: mode)),
@@ -526,30 +527,41 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
 enum _KikoMode { open, cover, peek }
 
+/// Lebar kepala Kiko di halaman login (sebelumnya kepala sekitar 115 px).
+const double _kikoSize = 210;
+
+/// Tinggi bagian Kiko yang terlihat di atas form (kepala sampai dagu).
+const double _kikoHeight = _kikoSize * 908 / 877;
+
+/// Jarak atas Kiko di bagian oranye (di bawah judul).
+const double _kikoTop = 108;
+
 /// Kiko mengintip dari balik lembar form: tangan menutup mata saat kata
 /// sandi disembunyikan, dan mengintip saat kata sandi ditampilkan.
 class _KikoPeek extends StatelessWidget {
   const _KikoPeek({required this.mode});
 
-  /// Kiko kini digambar 190 px (sebelumnya 117 px), tangan ikut diperbesar.
-  static const double _handScale = 190 / 117;
   final _KikoMode mode;
 
   @override
   Widget build(BuildContext context) {
-    const away = Offset(0, 1.3);
-    final leftOffset = mode == _KikoMode.open ? away : Offset.zero;
-    final rightOffset = mode == _KikoMode.open
+    // Semua posisi di bawah memakai satuan piksel gambar sumber kiko_intip
+    // (1000 x 908, lebar kepala tanpa pensil 877).
+    const size = _kikoSize;
+    const u = size / 877;
+    const away = Offset(0, 1.25);
+    final leftOffset = mode == _KikoMode.open
         ? away
-        // Mengintip: tangan kanan cukup turun sedikit sampai mata kanan
-        // terlihat. Jangan digeser ke samping — kotak gambar hanya 190 px
-        // dan tangan yang lewat tepinya terpotong lurus oleh ClipRect.
+        // Mengintip: tangan kiri turun sampai mata kiri terlihat (mata kanan
+        // Kiko sedang berkedip).
         : mode == _KikoMode.peek
-            ? const Offset(0, .24)
+            ? const Offset(0, .3)
             : Offset.zero;
-    final rightTurns = mode == _KikoMode.peek ? 6 / 360 : 0.0;
+    final rightOffset = mode == _KikoMode.open ? away : Offset.zero;
+    final leftTurns = mode == _KikoMode.peek ? -8 / 360 : 0.0;
     const dur = Duration(milliseconds: 500);
     const curve = Curves.easeOutBack;
+    final circle = size * 1.15;
 
     return Semantics(
       label: mode == _KikoMode.cover
@@ -558,85 +570,82 @@ class _KikoPeek extends StatelessWidget {
               ? 'Maskot mengintip'
               : 'Maskot membuka mata',
       child: SizedBox(
-        width: 190,
-        height: 142,
+        width: size,
+        height: _kikoHeight,
         child: Stack(
           clipBehavior: Clip.none,
           children: [
             // Lingkaran putih lembut di belakang
             Positioned(
-              left: -12,
-              top: -14,
+              left: (size - circle) / 2,
+              top: -size * .08,
               child: Container(
-                width: 214,
-                height: 214,
+                width: circle,
+                height: circle,
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
                   color: Color(0x47FFFFFF),
                 ),
               ),
             ),
+            // Hanya tepi bawah yang dipotong (garis lembar form); pensil dan
+            // tangan boleh lewat ke samping.
             ClipRect(
+              clipper: const _PotongBawah(),
               child: SizedBox(
-                width: 190,
-                height: 142,
+                width: size,
+                height: _kikoHeight,
                 child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  // Positioned memberi ukuran pasti 190x190 walau kotaknya
-                  // hanya 142 tinggi; sisa bawah (transparan) dipotong ClipRect.
-                  Positioned(
-                    left: 0,
-                    top: 0,
-                    width: 190,
-                    height: 190,
-                    child: AnimatedRotation(
-                      turns: mode == _KikoMode.peek ? -4 / 360 : 0,
-                      duration: dur,
-                      curve: curve,
-                      child: Image.asset(
-                        'assets/images/kiko/kiko_intip.png',
-                        width: 190,
-                        height: 190,
-                        fit: BoxFit.contain,
+                  clipBehavior: Clip.none,
+                  children: [
+                    Positioned(
+                      left: 0,
+                      top: 0,
+                      width: 1000 * u,
+                      height: 908 * u,
+                      child: AnimatedRotation(
+                        turns: mode == _KikoMode.peek ? -4 / 360 : 0,
+                        duration: dur,
+                        curve: curve,
+                        child: Image.asset(
+                          'assets/images/kiko/kiko_intip.png',
+                          fit: BoxFit.contain,
+                        ),
                       ),
                     ),
-                  ),
-                  Positioned(
-                    left: 32,
-                    top: 112,
-                    child: Transform.scale(
-                      scale: _handScale,
-                      alignment: Alignment.topLeft,
+                    // Telapak tepat di atas mata kiri (346, 600) dan kanan
+                    // (645, 570); lengan masuk dari samping bawah.
+                    Positioned(
+                      left: 84 * u,
+                      top: 429 * u,
+                      width: 415 * u,
+                      height: 571 * u,
                       child: AnimatedSlide(
                         offset: leftOffset,
                         duration: dur,
                         curve: curve,
-                        child: const _KikoHand(),
+                        child: AnimatedRotation(
+                          turns: leftTurns,
+                          duration: dur,
+                          curve: curve,
+                          child: const _KikoHand('kiri'),
+                        ),
                       ),
                     ),
-                  ),
-                  Positioned(
-                    left: 111,
-                    top: 96,
-                    child: Transform.scale(
-                      scale: _handScale,
-                      alignment: Alignment.topLeft,
+                    Positioned(
+                      left: 490 * u,
+                      top: 397 * u,
+                      width: 415 * u,
+                      height: 569 * u,
                       child: AnimatedSlide(
                         offset: rightOffset,
                         duration: dur,
                         curve: curve,
-                        child: AnimatedRotation(
-                          turns: rightTurns,
-                          duration: dur,
-                          curve: curve,
-                          child: const _KikoHand(),
-                        ),
+                        child: const _KikoHand('kanan'),
                       ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -646,32 +655,28 @@ class _KikoPeek extends StatelessWidget {
   }
 }
 
+class _PotongBawah extends CustomClipper<Rect> {
+  const _PotongBawah();
+
+  @override
+  Rect getClip(Size size) =>
+      Rect.fromLTRB(-size.width, -size.height, size.width * 2, size.height);
+
+  @override
+  bool shouldReclip(_PotongBawah oldClipper) => false;
+}
+
 class _KikoHand extends StatelessWidget {
-  const _KikoHand();
+  const _KikoHand(this.side);
+
+  /// Sisi layar: 'kiri' atau 'kanan'.
+  final String side;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 44,
-      height: 74,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFFFA23F), AppColors.primary],
-          stops: [0, .7],
-        ),
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(22),
-          topRight: Radius.circular(22),
-          bottomLeft: Radius.circular(14),
-          bottomRight: Radius.circular(14),
-        ),
-        border: Border.all(color: const Color(0xFFE85A00), width: 2),
-        boxShadow: const [
-          BoxShadow(color: Color(0xFFC24A00), offset: Offset(0, 3)),
-        ],
-      ),
+    return Image.asset(
+      'assets/images/kiko/kiko_tangan_$side.png',
+      fit: BoxFit.contain,
     );
   }
 }
