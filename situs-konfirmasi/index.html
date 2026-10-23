@@ -106,7 +106,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-x: clip; }
+    html { scroll-behavior: smooth; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; overflow-x: clip;
       background: var(--krem); color: var(--teks);
@@ -147,7 +147,7 @@
       border: 1.5px solid var(--teks); color: var(--teks); text-decoration: none;
       font-size: 16px; font-weight: 800; transition: background .2s;
     }
-    .hantu:hover { background: var(--putih); }
+    .hantu:hover, .hantu:active { background: var(--putih); }
     .hantu.kecil { padding: 9px 18px; font-size: 15px; }
     .tautan-panah { color: var(--oranye-tua); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
     :focus-visible { outline: 3px solid var(--emas); outline-offset: 3px; }
