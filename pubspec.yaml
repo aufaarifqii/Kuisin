@@ -1,7 +1,7 @@
 name: kuisin
 description: "Belajar seru, progres terukur."
 publish_to: "none"
-version: 1.1.0+1
+version: 1.1.1+1
 
 environment:
   sdk: ">=3.13.4 <4.0.0"
