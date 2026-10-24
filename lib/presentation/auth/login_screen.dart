@@ -546,7 +546,7 @@ class _KikoPeek extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Semua posisi di bawah memakai satuan piksel gambar sumber kiko_intip
-    // (1000 x 908, lebar kepala tanpa pensil 877).
+    // (1000 x 908, lebar kepala 877).
     const size = _kikoSize;
     const u = size / 877;
     const away = Offset(0, 1.25);
@@ -588,8 +588,8 @@ class _KikoPeek extends StatelessWidget {
                 ),
               ),
             ),
-            // Hanya tepi bawah yang dipotong (garis lembar form); pensil dan
-            // tangan boleh lewat ke samping.
+            // Hanya tepi bawah yang dipotong (garis lembar form); tangan boleh
+            // lewat ke samping.
             ClipRect(
               clipper: const _PotongBawah(),
               child: SizedBox(
