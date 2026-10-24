@@ -343,7 +343,12 @@
     .gelembung .judul-langkah { font-weight: 900; }
     .sistem { align-self: center; text-align: center; max-width: 520px; background: var(--emas-lembut); color: var(--info-teks); border-radius: 10px; padding: 8px 14px; font-size: 14px; font-weight: 700; margin: 6px 0; }
     .js .obrolan .muncul-chat { opacity: 0; transform: translateY(12px) scale(.96); transition: opacity .45s, transform .45s cubic-bezier(.2, 1.3, .4, 1); }
-    .js .obrolan.tampak .muncul-chat { opacity: 1; transform: none; }
+    .js .obrolan .muncul-chat.terkirim { opacity: 1; transform: none; }
+    .obrolan .isi-obrolan { position: relative; }
+    .obrolan .ketik-balon { position: absolute; left: 30px; margin: 0; opacity: 0; transform: translateY(8px) scale(.9); transition: opacity .2s, transform .3s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; }
+    .obrolan .ketik-balon.aktif { opacity: 1; transform: none; }
+    .obrolan .kepala-obrolan small { transition: color .2s; }
+    .obrolan .kepala-obrolan small.mengetik-teks { color: var(--teks-2); }
 
     /* Pasang APK */
     .pasang { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
@@ -1261,7 +1266,7 @@
         <div class="obrolan muncul" id="obrolan">
           <div class="kepala-obrolan">
             <img src="/aset/kiko_ikon.png" alt="">
-            <div><b>Kuisin</b><small>● siap membantu</small></div>
+            <div><b>Kuisin</b><small id="status-obrolan">● siap membantu</small></div>
           </div>
           <div class="isi-obrolan">
             <div class="gelembung keluar muncul-chat">Halo! Gimana cara mulai pakai Kuisin? 🙌<span class="waktu">07.00 <span class="centang">✓✓</span></span></div>
@@ -1490,10 +1495,50 @@
       el.forEach(function (e) { io.observe(e); });
     })();
 
-    // Gelembung di obrolan "Cara mulai" muncul satu per satu, seperti pesan masuk.
+    // Obrolan "Cara mulai": pesan masuk satu per satu (didahului titik "mengetik"),
+    // dan diputar ulang setiap kali bagian ini dilihat lagi.
     (function () {
-      var chat = document.querySelectorAll('#obrolan .muncul-chat');
-      chat.forEach(function (c, i) { c.style.transitionDelay = (0.25 + i * 0.45) + 's'; });
+      var kotak = document.getElementById('obrolan'); if (!kotak) return;
+      var isi = kotak.querySelector('.isi-obrolan'), pesan = [].slice.call(kotak.querySelectorAll('.muncul-chat'));
+      var status = document.getElementById('status-obrolan');
+      if (hematGerak || !('IntersectionObserver' in window)) { pesan.forEach(function (p) { p.classList.add('terkirim'); }); return; }
+      var ketik = document.createElement('div');
+      ketik.className = 'gelembung masuk mengetik ketik-balon'; ketik.setAttribute('aria-hidden', 'true');
+      ketik.innerHTML = '<i></i><i></i><i></i>';
+      isi.appendChild(ketik);
+      var giliran = 0, timer = [], sedangMain = false;
+      function tunda(fn, ms) { timer.push(setTimeout(fn, ms)); }
+      function setStatus(mengetik) {
+        status.textContent = mengetik ? '● mengetik…' : '● siap membantu';
+        status.classList.toggle('mengetik-teks', mengetik);
+      }
+      function ulang() {
+        timer.forEach(clearTimeout); timer = []; giliran++; sedangMain = false;
+        pesan.forEach(function (p) { p.classList.remove('terkirim'); });
+        ketik.classList.remove('aktif'); setStatus(false);
+      }
+      function main() {
+        ulang(); sedangMain = true;
+        var t = 350;
+        pesan.forEach(function (p) {
+          var dariKuisin = p.classList.contains('masuk');
+          if (dariKuisin) {
+            tunda(function () { ketik.style.top = p.offsetTop + 'px'; ketik.classList.add('aktif'); setStatus(true); }, t);
+            t += 750;
+            tunda(function () { ketik.classList.remove('aktif'); setStatus(false); p.classList.add('terkirim'); }, t);
+            t += 300;
+          } else {
+            tunda(function () { p.classList.add('terkirim'); }, t);
+            t += 650;
+          }
+        });
+      }
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.intersectionRatio >= 0.3 && !sedangMain) main();       // masuk layar: putar
+          else if (!e.isIntersecting) ulang();                          // benar-benar keluar layar: siapkan ulang
+        });
+      }, { threshold: [0, 0.3] }).observe(kotak);
     })();
 
     // Panggung (HP + gelembung) didesain di ukuran tetap lalu diskalakan agar pas di layar kecil.
