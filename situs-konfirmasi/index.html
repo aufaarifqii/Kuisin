@@ -153,7 +153,7 @@
     :focus-visible { outline: 3px solid var(--emas); outline-offset: 3px; }
 
     /* ============ Navigasi ============ */
-    header { position: sticky; top: 0; z-index: 20; background: var(--putih); }
+    header { position: sticky; top: 0; z-index: 50; background: var(--putih); }
     header .wadah { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
     .merek { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 24px; font-weight: 900; color: var(--oranye); }
     .merek img { width: 36px; height: 36px; border-radius: 10px; }
@@ -663,7 +663,7 @@
     }
     .perangkat::before { content: ""; position: absolute; left: -3px; top: 21%; width: 4px; height: 8%; border-radius: 3px 0 0 3px; background: linear-gradient(90deg, #3A2014, #B5774F 60%, #6B3D25); box-shadow: 0 calc(var(--w) * .21) 0 0 #8C5233; }
     .perangkat::after { content: ""; position: absolute; right: -3px; top: 27%; width: 4px; height: 13%; border-radius: 0 3px 3px 0; background: linear-gradient(90deg, #6B3D25, #B5774F 40%, #3A2014); }
-    .perangkat .kaca { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--w) * .153); border: calc(var(--w) * .032) solid #050505; background: #FDF8EE; transform: translateZ(0); }
+    .perangkat .kaca { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--w) * .153); border: calc(var(--w) * .032) solid #050505; background: #FDF8EE; transform: translateZ(0); clip-path: inset(0 round calc(var(--w) * .153)); isolation: isolate; }
     .perangkat .kaca::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: linear-gradient(118deg, rgba(255, 255, 255, .24) 0%, rgba(255, 255, 255, .07) 24%, rgba(255, 255, 255, 0) 40%), linear-gradient(300deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, 0) 26%); }
     .perangkat .pulau { position: absolute; z-index: 7; top: calc(var(--w) * .03); left: 50%; width: calc(var(--w) * .27); height: calc(var(--w) * .082); transform: translateX(-50%); border-radius: 999px; background: radial-gradient(circle at 76% 50%, #2B3F66 0 calc(var(--w) * .008), #0C1222 calc(var(--w) * .01) calc(var(--w) * .017), transparent calc(var(--w) * .02)), #000; }
     .perangkat .bar-status { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: calc(var(--w) * .135); display: flex; align-items: center; justify-content: space-between; padding: calc(var(--w) * .02) 7% 0 10%; font: 600 calc(var(--w) * .043)/1 'Poppins', system-ui, sans-serif; color: var(--status-teks, #2E1E17); background: var(--status, #FFEBDE); transition: background .5s, color .5s; }
@@ -681,7 +681,7 @@
     .cerita { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
     .cerita-panggung { position: sticky; top: 84px; height: calc(100vh - 110px); max-height: 820px; min-height: 560px; display: grid; place-items: center; }
     .cerita-panggung .cahaya { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, var(--warna-cahaya, #FFB37A), transparent); opacity: .55; filter: blur(10px); transition: background .8s; }
-    .miring3d { position: relative; perspective: 1500px; }
+    .miring3d { position: relative; perspective: 1500px; isolation: isolate; }
     .miring3d .perangkat { transform: rotateY(calc(var(--sudut, -14deg) + var(--ry, 0deg))) rotateX(var(--rx, 3deg)); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
     .perangkat.besar { --w: min(300px, calc((100vh - 190px) / 2.13)); }
     .perangkat.besar .lapis { transition: opacity .55s ease; }
@@ -721,7 +721,7 @@
 
     /* ============ Ruang guru: carousel HP 3D ============ */
     .karusel { margin-top: 12px; }
-    .karusel-panggung { position: relative; height: calc(var(--wk) * 2.13 + 60px); --wk: min(270px, 62vw); perspective: 1600px; touch-action: pan-y; cursor: grab; user-select: none; }
+    .karusel-panggung { position: relative; z-index: 0; isolation: isolate; height: calc(var(--wk) * 2.13 + 60px); --wk: min(270px, 62vw); perspective: 1600px; touch-action: pan-y; cursor: grab; user-select: none; }
     .karusel-panggung:active { cursor: grabbing; }
     .kartu-hp { position: absolute; left: 50%; top: 10px; margin: 0; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .6s, filter .6s; }
     .kartu-hp .perangkat { --w: var(--wk); }
@@ -1793,13 +1793,21 @@
     // ------------------------------------------------------------------
     // Perangkat 3D: isi layar menggulir sendiri, HP miring mengikuti kursor.
     // ------------------------------------------------------------------
-    function geserLayar(img, dari, ke, durasi) {
+    function posisiLayar(img) {
+      // posisi geser yang sedang tampil (termasuk saat animasi masih berjalan)
+      var t = getComputedStyle(img).transform;
+      if (!t || t === 'none') return 0;
+      try { return -new DOMMatrixReadOnly(t).m42; } catch (e) { return 0; }
+    }
+    function geserLayar(img, dari, ke, durasi, dariSekarang) {
       // Geser gambar layar yang tinggi di dalam HP dari posisi "dari" ke "ke" (pecahan tinggi gambar).
+      // dariSekarang: lanjutkan dari posisi yang sedang tampil agar layar tidak melompat.
       var wadah = img.parentNode, maks = Math.max(0, img.offsetHeight - wadah.offsetHeight);
-      if (img.__anim) img.__anim.cancel();
-      var a = Math.min(maks, dari * img.offsetHeight), b = Math.min(maks, ke * img.offsetHeight);
-      if (hematGerak || !img.animate || Math.abs(b - a) < 2) { img.style.transform = 'translateY(' + (-b) + 'px)'; return; }
-      img.style.transform = '';
+      var kini = posisiLayar(img);
+      if (img.__anim) { img.__anim.cancel(); img.__anim = null; }
+      var a = dariSekarang ? kini : Math.min(maks, dari * img.offsetHeight), b = Math.min(maks, ke * img.offsetHeight);
+      img.style.transform = 'translateY(' + (-b) + 'px)';
+      if (hematGerak || !img.animate || Math.abs(b - a) < 2) return;
       img.__anim = img.animate([{ transform: 'translateY(' + (-a) + 'px)' }, { transform: 'translateY(' + (-b) + 'px)' }],
         { duration: durasi || 6000, easing: 'cubic-bezier(.45, 0, .55, 1)', fill: 'forwards', direction: 'normal' });
     }
@@ -1844,7 +1852,7 @@
           if (!hematGerak) { maskot.classList.remove('muncul-maskot'); void maskot.offsetWidth; maskot.classList.add('muncul-maskot'); }
         }
         if (gantiGambar && !hematGerak) { hp.classList.remove('ganti'); void hp.offsetWidth; hp.classList.add('ganti'); }
-        var mulai = function () { geserLayar(img, +d.dari, +d.ke, 7000); };
+        var mulai = function () { geserLayar(img, +d.dari, +d.ke, gantiGambar ? 7000 : 2200, !gantiGambar); };
         if (img.complete) mulai(); else img.addEventListener('load', mulai, { once: true });
       }
       // lebar HP untuk menaruh label di kiri/kanannya
@@ -1942,26 +1950,30 @@
       var tab = [].slice.call(k.querySelectorAll('.karusel-tab button')), ket = [].slice.call(k.querySelectorAll('.karusel-ket p'));
       var n = kartu.length, aktif = 0, timer = null, berhenti = false;
       kartu.forEach(function (c) { var p = c.querySelector('.perangkat'); p.style.setProperty('--status', c.dataset.status); if (c.dataset.statusTeks) p.style.setProperty('--status-teks', c.dataset.statusTeks); });
-      function tata() {
+      var sudahTerlihat = false;
+      function tata(gerakLayar) {
         var lebar = panggung.offsetWidth, w = kartu[0].offsetWidth, jarak = Math.min(w * 0.78, lebar * 0.34);
         kartu.forEach(function (c, i) {
           var o = ((i - aktif) % n + n) % n; if (o > n / 2) o -= n; // -1, 0, 1
           var t = 'translateX(' + (-w / 2 + o * jarak) + 'px) translateZ(' + (o ? -260 : 0) + 'px) rotateY(' + (o * -34) + 'deg)';
-          if (!o) t += ' rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg))';
+          // daftar fungsi transform dibuat sama untuk semua kartu agar transisinya tidak melenceng
+          t += o ? ' rotateY(0deg) rotateX(0deg)' : ' rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg))';
           c.style.transform = t; c.style.zIndex = o ? 1 : 3; c.style.opacity = o ? 0.82 : 1; c.style.filter = o ? 'saturate(.85)' : 'none';
           c.classList.toggle('aktif', !o);
         });
         tab.forEach(function (b, i) { b.setAttribute('aria-selected', i === aktif ? 'true' : 'false'); });
         ket.forEach(function (p, i) { p.classList.toggle('aktif', i === aktif); });
         var intip = document.getElementById('intip-guru');
-        if (intip && !hematGerak && tata.sudah) { intip.classList.remove('lompat'); void intip.offsetWidth; intip.classList.add('lompat'); }
-        tata.sudah = true;
+        if (gerakLayar && intip && !hematGerak && tata.sudah) { intip.classList.remove('lompat'); void intip.offsetWidth; intip.classList.add('lompat'); }
+        if (gerakLayar) tata.sudah = true;
         var img = kartu[aktif].querySelector('.lapis');
-        var mulai = function () { geserLayar(img, 0, 0.32, 9000); };
+        if (!gerakLayar) return;
+        var mulai = function () { geserLayar(img, 0, 0.32, 9000, true); };
         if (img.complete) mulai(); else img.addEventListener('load', mulai, { once: true });
-        kartu.forEach(function (c, i) { if (i !== aktif) geserLayar(c.querySelector('.lapis'), 0, 0, 0); });
+        // HP samping kembali ke atas pelan-pelan, bersamaan dengan putaran carousel
+        kartu.forEach(function (c, i) { if (i !== aktif) geserLayar(c.querySelector('.lapis'), 0, 0, 800, true); });
       }
-      function ke(i, dariPengguna) { aktif = (i + n) % n; tata(); if (dariPengguna) { berhenti = true; clearInterval(timer); } }
+      function ke(i, dariPengguna) { aktif = (i + n) % n; tata(true); if (dariPengguna) { berhenti = true; clearInterval(timer); } }
       kartu.forEach(function (c, i) { c.addEventListener('click', function () { if (i !== aktif) ke(i, true); }); });
       tab.forEach(function (b, i) { b.addEventListener('click', function () { ke(i, true); }); });
       // geser dengan jari / mouse
@@ -1974,9 +1986,13 @@
       function jalan() { clearInterval(timer); if (!berhenti && !hematGerak) timer = setInterval(function () { ke(aktif + 1); }, 6500); }
       panggung.addEventListener('mouseenter', function () { clearInterval(timer); });
       panggung.addEventListener('mouseleave', jalan);
-      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) { tata(); jalan(); } else clearInterval(timer); }, { threshold: 0.3 }).observe(panggung);
-      window.addEventListener('resize', tata);
-      tata();
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { if (!sudahTerlihat) { sudahTerlihat = true; tata(true); } jalan(); } else clearInterval(timer);
+      }, { threshold: 0.3 }).observe(panggung);
+      else tata(true);
+      // HP sering mengirim resize saat bilah alamat muncul/hilang ketika digulir: cukup atur ulang posisi, jangan ulang animasi layar
+      window.addEventListener('resize', function () { tata(false); });
+      tata(false);
     })();
 
     // Penyusun soal AI di "Ruang guru": arahan diketik, dikirim, lalu soal jadi.
