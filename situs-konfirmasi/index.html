@@ -57,7 +57,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* ============ Token warna Kuisin (sama dengan aplikasi) ============ */
     :root {
@@ -110,8 +110,8 @@
     body {
       margin: 0; overflow-x: clip;
       background: var(--krem); color: var(--teks);
-      font-family: 'Nunito', system-ui, sans-serif; font-weight: 600;
-      font-size: 18px; line-height: 1.39;
+      font-family: 'Poppins', system-ui, sans-serif; font-weight: 400;
+      font-size: 17px; line-height: 1.6;
     }
     a { color: inherit; }
     img { display: block; }
@@ -119,10 +119,10 @@
     @media (max-width: 640px) { .wadah { padding: 0 16px; } }
 
     /* ============ Tipografi ============ */
-    h1, h2, h3 { margin: 0; font-weight: 900; letter-spacing: -0.015em; }
-    .display { font-size: clamp(46px, 7vw, 80px); line-height: 1.0; }
-    .judul { font-size: clamp(36px, 5vw, 60px); line-height: 1.08; }
-    .judul-kecil { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; }
+    h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.025em; }
+    .display { font-size: clamp(40px, 6vw, 68px); line-height: 1.05; }
+    .judul { font-size: clamp(30px, 4vw, 46px); line-height: 1.15; }
+    .judul-kecil { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; }
     .oranye { color: var(--oranye); }
     .redup { color: var(--teks-2); }
     .label { display: inline-block; font-size: 14px; font-weight: 900; color: var(--oranye-tua); letter-spacing: .02em; margin-bottom: 14px; }
@@ -302,6 +302,10 @@
     .notif .ikon { flex: none; width: 40px; height: 40px; border-radius: 12px; background: #FEE2E2; display: grid; place-items: center; font-size: 20px; }
     .notif b { display: block; font-size: 15px; }
     .notif span { font-size: 14px; color: var(--teks-2); }
+    .notif .ikon svg { width: 22px; height: 22px; fill: none; stroke: #B91C1C; stroke-width: 2; stroke-linejoin: round; }
+    #demo-aman { transition: box-shadow .3s; }
+    #demo-aman.ketahuan { box-shadow: 0 0 0 2px #EF4444, var(--bayang-gelembung); animation: getar .45s; }
+    @keyframes getar { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 
     /* Ilustrasi 4: grafik */
     .grafik { display: flex; align-items: flex-end; gap: 14px; height: 150px; padding: 0 6px; border-bottom: 2px solid var(--garis); }
@@ -408,7 +412,6 @@
     }
     .ruang-guru .artefak { background: var(--krem); }
     .meja.tampak .artefak { opacity: 1; transform: none; }
-    .meja.tampak .artefak > .apung-isi { animation: ayun 6s ease-in-out infinite; }
     .artefak:nth-child(2) { transition-delay: .12s; } .artefak:nth-child(2) > .apung-isi { animation-delay: -1.5s !important; }
     .artefak:nth-child(3) { transition-delay: .24s; } .artefak:nth-child(3) > .apung-isi { animation-delay: -3s !important; }
     .artefak:nth-child(4) { transition-delay: .36s; } .artefak:nth-child(4) > .apung-isi { animation-delay: -4.5s !important; }
@@ -492,7 +495,7 @@
     .kartu-peach svg .tebak { fill: none; stroke: var(--sienna); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
     .kartu-peach svg .titik { fill: var(--sienna); }
     .kartu-peach svg .titik-tebak { fill: var(--peach-steep); stroke: var(--sienna); stroke-width: 3; }
-    .kartu-peach svg text { fill: var(--sienna); font: 800 13px 'Nunito', system-ui, sans-serif; }
+    .kartu-peach svg text { fill: var(--sienna); font: 800 13px 'Poppins', system-ui, sans-serif; }
     .kartu-peach .label-tebak { font-weight: 900; }
 
     @media (max-width: 900px) {
@@ -541,7 +544,7 @@
     }
     .opsi:hover:not(:disabled) { background: var(--krem-2); }
     .opsi:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
-    .opsi kbd { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--garis-tebal); display: grid; place-items: center; font: 900 13px 'Nunito', sans-serif; color: var(--teks-2); }
+    .opsi kbd { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--garis-tebal); display: grid; place-items: center; font: 800 13px 'Poppins', sans-serif; color: var(--teks-2); }
     .opsi.dipilih { border-color: var(--oranye); background: var(--krem-2); color: var(--oranye-tua); }
     .opsi.dipilih kbd { border-color: var(--oranye); color: var(--oranye-tua); }
     .opsi.benar { border-color: #10B981; background: #D1FAE5; color: #065F46; }
@@ -627,6 +630,28 @@
     .visual-void { position: relative; width: 100%; aspect-ratio: 1; }
     .visual-void canvas { position: absolute; inset: -4%; width: 108%; height: 108%; }
 
+    /* ============ Layar asli aplikasi ============ */
+    .ilustrasi.ada-layar { place-items: start center; padding-top: 7%; }
+    .layar-asli { display: block; width: 58%; max-width: 330px; height: auto; border-radius: 28px; background: #FDF8EE; box-shadow: 0 0 0 1px rgba(46, 30, 23, .07), 0 26px 44px -14px rgba(46, 30, 23, .30); }
+    .ada-layar #demo-aman { position: absolute; left: 7%; right: 7%; bottom: 7%; max-width: none; }
+    .galeri-guru { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 8px; }
+    .galeri-guru figure { margin: 0; }
+    .galeri-guru .layar-asli { width: 100%; max-width: none; aspect-ratio: 720 / 1080; object-fit: cover; object-position: top; }
+    .galeri-guru figcaption { margin-top: 18px; font-size: 15px; color: var(--teks-2); line-height: 1.55; }
+    .galeri-guru figcaption b { display: block; color: var(--teks); font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    @media (max-width: 860px) {
+      .galeri-guru { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+      .galeri-guru figure { scroll-snap-align: center; }
+    }
+    /* Tentang Kuisin */
+    .tentang { display: grid; grid-template-columns: 140px 1fr; gap: 40px; align-items: start; max-width: 860px; }
+    .tentang-maskot { width: 140px; height: auto; }
+    .tentang .judul { margin-bottom: 18px; }
+    .tentang p { margin: 0 0 14px; color: var(--teks-2); max-width: 640px; }
+    .tentang p b { color: var(--teks); font-weight: 700; }
+    .tentang .tanda { margin-top: 22px; color: var(--teks); font-weight: 600; }
+    @media (max-width: 640px) { .tentang { grid-template-columns: 1fr; gap: 16px; } .tentang-maskot { width: 96px; } }
+
     /* Muncul saat digulir */
     .js .muncul { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
     .js .muncul.tampak { opacity: 1; transform: none; }
@@ -669,7 +694,7 @@
         <div>
           <span class="lencana"><b>Gratis</b> Aplikasi kuis untuk sekolah</span>
           <h1 class="display">Belajar seru, <span class="oranye">progres terukur.</span></h1>
-          <p class="sub">Kuisin membantu siswa mengerjakan kuis langsung dari HP, dan membantu guru membuat soal, menilai, serta memantau perkembangan belajar di satu tempat.</p>
+          <p class="sub">Siswa mengerjakan ulangan harian dan latihan dari HP. Pilihan ganda langsung dinilai, esai dinilai guru, dan rekapnya siap dikirim ke wali kelas.</p>
           <div class="aksi">
             <a class="tombol" href="/unduh/kuisin.apk" download>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
@@ -699,14 +724,14 @@
                   <div><span>C</span><em>6x²</em></div>
                   <div><span>D</span><em>9x</em></div>
                 </div>
-                <div class="toast" id="toast">✓ Jawaban tersimpan otomatis</div>
+                <div class="toast" id="toast">✓ Jawaban tersimpan</div>
                 <div class="kuis-bawah"><div>Soal berikutnya</div></div>
                 <i class="indikator"></i>
               </div>
             </div>
 
             <div class="apung" style="left: 4px; top: 70px; --d: .3s;">
-              <div class="gelembung masuk" style="width: 196px;">
+              <div class="gelembung masuk" style="width: 222px;">
                 <span class="pengirim">Bu Rena · Guru Matematika</span>
                 Kuis Bab 3 sudah dibuka ya, waktunya 15 menit 📚
                 <span class="waktu">07.15</span>
@@ -717,22 +742,6 @@
               <div class="gelembung" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 50px;">
                 <div class="avatar-tumpuk"><span style="background:#FF8A65">A</span><span style="background:#FFB800">S</span><span style="background:#10B981">D</span></div>
                 <span style="font-size: 13px; font-weight: 800;">XII MIPA 6 &amp; 28 lainnya</span>
-              </div>
-            </div>
-
-            <div class="apung" style="right: 8px; top: 262px; --d: 1.8s;">
-              <div class="gelembung keluar" style="width: 178px;">
-                Siap Bu, langsung dikerjain! 💪
-                <span class="waktu">07.16 <span class="centang">✓✓</span></span>
-              </div>
-            </div>
-
-            <div class="apung" style="left: -6px; top: 372px; --d: 2.6s;">
-              <div class="gelembung masuk" style="text-align: center; padding: 12px 18px 10px;">
-                <span class="pengirim" style="text-align: left;">Kuisin</span>
-                <div style="font-size: 13px; font-weight: 800; color: var(--teks-2);">Nilai kamu sudah keluar 🎉</div>
-                <div style="font-size: 40px; font-weight: 900; color: var(--oranye); line-height: 1.1;">92</div>
-                <span style="display: inline-block; background: var(--emas-lembut); color: #B07A00; border-radius: 50px; padding: 2px 10px; font-size: 12px; font-weight: 900;">+120 XP</span>
               </div>
             </div>
 
@@ -748,15 +757,8 @@
     <section class="bagian" id="coba" style="padding-top: 40px;">
       <div class="wadah coba">
         <div class="muncul">
-          <span class="label">Coba sekarang, tanpa daftar</span>
-          <h2 class="slogan"><span>gratis.</span><span>seru.</span><span>terukur.</span></h2>
-          <p class="redup">Rasakan sendiri serunya mengerjakan kuis di Kuisin. Jawab 5 soal ini langsung di halaman, kumpulkan XP, dan jaga streak-mu.</p>
-          <div class="stiker-baris">
-            <span class="stiker">⚡ XP</span>
-            <span class="stiker">🔥 Streak</span>
-            <span class="stiker">⏱ Bertimer</span>
-            <span class="stiker">✓ Nilai instan</span>
-          </div>
+          <h2 class="judul" style="margin-bottom: 18px;">Coba satu kuis dulu, tanpa daftar.</h2>
+          <p class="redup">Lima soal singkat. Pilih jawaban, tekan Periksa, dan lihat langsung benar atau salahnya, persis seperti di aplikasi.</p>
         </div>
 
         <div class="pelajaran muncul" id="pelajaran" aria-label="Kuis mini Kuisin">
@@ -800,71 +802,51 @@
     <section class="bagian" id="fitur" style="padding-top: 40px;">
       <div class="wadah">
         <div class="kepala muncul">
-          <span class="label">Kenapa Kuisin?</span>
-          <h2 class="judul">Dari ulangan harian sampai <span class="serif">rekap semester.</span></h2>
-          <p class="redup">Semua yang dibutuhkan siswa dan guru, rapi di satu aplikasi.</p>
+          <h2 class="judul">Ulangan di HP, nilainya langsung masuk rekap.</h2>
+          <p class="redup">Dari siswa mengerjakan soal sampai guru mengirim nilai ke wali kelas.</p>
         </div>
 
         <div class="baris muncul">
-          <div class="ilustrasi" aria-hidden="true">
-            <div class="kartu-mini jam">
-              <svg viewBox="0 0 190 190"><circle class="lintasan" cx="95" cy="95" r="80"/><circle class="sisa" cx="95" cy="95" r="80"/></svg>
-              <div class="angka"><div><small>Sisa waktu</small><span id="jam-fitur">14:59</span></div></div>
-            </div>
-            <span class="chip hijau" style="right: 8%; bottom: 14%;">✓ Tersimpan otomatis</span>
+          <div class="ilustrasi ada-layar">
+            <img class="layar-asli" src="/aset/layar/kuis-pengerjaan.webp?v=1" alt="Layar pengerjaan kuis Kuisin: pewaktu, nomor soal, mode aman aktif, dan pilihan jawaban" loading="lazy" decoding="async">
           </div>
           <div>
-            <span class="label">Waktu</span>
             <h3 class="judul-kecil">Kuis bertimer yang jelas</h3>
             <p>Hitung mundur selalu terlihat dan jawaban tersimpan otomatis. Kalau waktu habis, jawaban yang sudah diisi tetap dikirim.</p>
           </div>
         </div>
 
         <div class="baris muncul">
-          <div class="ilustrasi" aria-hidden="true">
-            <div class="kartu-mini skor">
-              <div class="ket">Kuis Bab 3 · Matematika</div>
-              <div class="nilai">92</div>
-              <div class="ket">9 dari 10 jawaban benar</div>
-              <span class="xp">+120 XP</span>
-            </div>
-            <span class="bintang" style="left: 16%; top: 18%;">⭐</span>
-            <span class="bintang" style="right: 14%; top: 26%; animation-delay: .8s;">🎉</span>
-            <span class="bintang" style="right: 22%; bottom: 14%; animation-delay: 1.6s;">✨</span>
+          <div class="ilustrasi ada-layar">
+            <img class="layar-asli" src="/aset/layar/kuis-hasil.webp?v=1" alt="Layar hasil kuis Kuisin: nilai, status lulus KKM, jumlah benar dan salah, serta XP" loading="lazy" decoding="async">
           </div>
           <div>
-            <span class="label">Penilaian</span>
             <h3 class="judul-kecil">Nilai langsung keluar</h3>
             <p>Soal pilihan ganda dinilai otomatis di server begitu kuis dikirim. Soal esai dinilai guru.</p>
           </div>
         </div>
 
         <div class="baris muncul">
-          <div class="ilustrasi" aria-hidden="true">
-            <div class="kartu-mini notif">
-              <div class="ikon">🛡️</div>
-              <div><b>Mode aman aktif</b><span>Andi keluar dari aplikasi 2× saat mengerjakan kuis. Tercatat untuk guru.</span></div>
+          <div class="ilustrasi ada-layar">
+            <img class="layar-asli" src="/aset/layar/analitik-integritas.webp?v=1" alt="Halaman analitik guru: daftar siswa dengan catatan keluar aplikasi dan ringkasan pelanggaran" loading="lazy" decoding="async">
+            <div class="kartu-mini notif" id="demo-aman">
+              <div class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6z"/></svg></div>
+              <div aria-live="polite"><b id="aman-judul">Coba pindah tab sebentar</b><span id="aman-teks">Lalu kembali ke halaman ini dan lihat apa yang terjadi.</span></div>
             </div>
           </div>
           <div>
-            <span class="label">Kejujuran</span>
             <h3 class="judul-kecil">Mode aman ujian</h3>
-            <p>Siswa yang keluar aplikasi saat kuis tercatat, sehingga ujian lebih jujur dan adil.</p>
+            <p>Kalau siswa keluar dari aplikasi saat kuis berjalan, Kuisin mencatatnya dan guru bisa melihatnya. Coba sendiri di kotak ini: pindah ke tab lain, lalu kembali.</p>
           </div>
         </div>
 
         <div class="baris muncul">
-          <div class="ilustrasi" aria-hidden="true">
-            <div class="kartu-mini">
-              <div style="font-size: 14px; font-weight: 900; margin-bottom: 14px;">Sebaran nilai kelas</div>
-              <div class="grafik"><i style="--t: 30%"></i><i style="--t: 55%"></i><i style="--t: 92%"></i><i style="--t: 70%"></i><i style="--t: 42%"></i></div>
-            </div>
-            <span class="chip" style="right: 9%; bottom: 13%;">📊 Unduh ke Excel</span>
+          <div class="ilustrasi ada-layar">
+            <img class="layar-asli" src="/aset/layar/analitik-ringkas.webp?v=1" alt="Halaman analitik kuis: rata-rata kelas, persentase lulus KKM, partisipasi, dan saran tindak lanjut" loading="lazy" decoding="async">
           </div>
           <div>
-            <span class="label">Data</span>
             <h3 class="judul-kecil">Analitik &amp; rekap nilai</h3>
-            <p>Lihat soal tersulit, sebaran nilai, peringkat, sampai rekap nilai semester yang bisa diunduh ke Excel.</p>
+            <p>Setiap kuis punya halaman analitik: rata-rata kelas, siapa yang belum mengerjakan, soal yang paling banyak salah, dan saran tindak lanjut untuk guru.</p>
           </div>
         </div>
       </div>
@@ -874,12 +856,10 @@
     <section class="bagian" id="peran">
       <div class="wadah">
         <div class="kepala muncul">
-          <span class="label">Untuk siswa dan guru</span>
-          <h2 class="judul">Satu aplikasi, <span class="serif">dua peran.</span></h2>
+          <h2 class="judul">Untuk siswa dan guru</h2>
         </div>
         <div class="peran">
           <div class="muncul">
-            <div class="emoji">🎒</div>
             <h3>Siswa</h3>
             <ul>
               <li><span><b>Gabung kelas</b> cukup dengan kode dari guru.</span></li>
@@ -889,7 +869,6 @@
             </ul>
           </div>
           <div class="muncul">
-            <div class="emoji">🧑‍🏫</div>
             <h3>Guru</h3>
             <ul>
               <li><span><b>Buat kuis</b> pilihan ganda dan esai, atau buat soal otomatis dengan bantuan AI.</span></li>
@@ -902,118 +881,27 @@
       </div>
     </section>
 
-    <!-- ================= Di balik layar (gaya "void" gelap) ================= -->
-    <section class="void" id="cara-kerja">
-      <div class="wadah void-grid">
-        <div class="muncul">
-          <span class="label">Di balik layar</span>
-          <h2 class="void-judul">Setiap jawaban jadi <span class="serif">kemajuan.</span></h2>
-          <p class="void-badan">Begitu siswa menekan kirim, soal pilihan ganda langsung dinilai di server. Nilainya mengalir ke rekap, analisis butir soal, dan perkiraan nilai ujian, jadi guru bisa melihat perkembangan kelas tanpa menghitung manual.</p>
-          <ol class="void-alur">
-            <li><span>01</span><div><b>Siswa menjawab</b><small>Dari HP, dengan pewaktu dan simpan otomatis.</small></div></li>
-            <li><span>02</span><div><b>Dinilai otomatis</b><small>Pilihan ganda dinilai server, esai dinilai guru.</small></div></li>
-            <li><span>03</span><div><b>Guru membaca datanya</b><small>Rekap, butir soal sulit, dan siswa yang perlu dibantu.</small></div></li>
-          </ol>
-        </div>
-        <div class="visual-void" aria-hidden="true"><canvas data-bentuk="otak" data-palet="void" data-interaktif></canvas></div>
-      </div>
-    </section>
-
-    <!-- ================= Ruang guru (gaya editorial + kartu melayang) ================= -->
+    <!-- ================= Ruang guru (layar asli aplikasi) ================= -->
     <section class="bagian ruang-guru" id="ruang-guru">
       <div class="wadah">
         <div class="kepala muncul" style="margin-bottom: 40px;">
-          <span class="label">Ruang guru</span>
-          <h2 class="judul">Data kelas yang <span class="serif">mudah dibaca.</span></h2>
-          <p class="redup">Rekap nilai, analisis butir soal, sampai soal buatan AI, semuanya tersusun dari kuis yang sudah dikerjakan siswa. <a href="#cara-pakai">Mulai sekarang →</a></p>
+          <h2 class="judul">Rekap nilai tanpa salin-tempel Excel.</h2>
+          <p class="redup">Guru mapel menghitung nilai lalu mengirimnya ke wali kelas, dan wali kelas menggabungkan rekap semua mapel jadi satu buku. Ini tampilan aslinya di aplikasi.</p>
         </div>
 
-        <div class="meja muncul" aria-hidden="true">
-          <!-- 1. Tabel rekap -->
-          <div class="artefak" style="left: 0; top: 24px; width: 400px;">
-            <div class="apung-isi">
-              <div class="tag">Rekap nilai · KKM 75</div>
-              <div class="judul-art">Matematika · XII MIPA 6</div>
-              <table class="tabel">
-                <tr><th>Siswa</th><th>Rata-rata</th><th>Status</th></tr>
-                <tr><td>Rena Dwi</td><td class="angka">99<span class="mini"><b style="--n: 99%"></b></span></td><td><span class="status tuntas">Tuntas</span></td></tr>
-                <tr><td>Naina Azkiya</td><td class="angka">98<span class="mini"><b style="--n: 98%"></b></span></td><td><span class="status tuntas">Tuntas</span></td></tr>
-                <tr><td>Aufaa Rifqii</td><td class="angka">50<span class="mini"><b style="--n: 50%"></b></span></td><td><span class="status risiko">Berisiko</span></td></tr>
-              </table>
-            </div>
-          </div>
-
-          <!-- 2. Rata-rata + garis -->
-          <div class="artefak" style="left: 432px; top: 0; width: 320px;">
-            <div class="apung-isi">
-              <div class="tag">Rata-rata kelas</div>
-              <div class="angka-besar">84,6</div>
-              <div class="delta">↑ 6,2 dari kuis lalu</div>
-              <svg class="garis-grafik" viewBox="0 0 280 80" preserveAspectRatio="none">
-                <path class="isi-area" d="M0 65.6 L56 54.8 L112 58.4 L168 44 L224 35.4 L280 13 L280 80 L0 80 Z"/>
-                <path d="M0 65.6 L56 54.8 L112 58.4 L168 44 L224 35.4 L280 13"/>
-                <circle cx="280" cy="13" r="5"/>
-              </svg>
-              <div class="sumbu"><span>K1</span><span>K2</span><span>K3</span><span>K4</span><span>K5</span><span>K6</span></div>
-            </div>
-          </div>
-
-          <!-- 3. Ketuntasan -->
-          <div class="artefak" style="right: 0; top: 36px; width: 300px;">
-            <div class="apung-isi cincin-tuntas">
-              <svg viewBox="0 0 92 92"><circle class="lintas" cx="46" cy="46" r="38"/><circle class="isi-cincin" cx="46" cy="46" r="38"/></svg>
-              <div>
-                <div class="tag">Ketuntasan kelas</div>
-                <div class="angka-besar">78%</div>
-                <div class="tag">25 dari 32 siswa ≥ KKM</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4. Butir soal sulit -->
-          <div class="artefak" style="right: 24px; top: 216px; width: 300px;">
-            <div class="apung-isi butir-sulit">
-              <div><small>Analisis butir soal</small><b>Soal no. 7</b><small>Hanya 38% siswa menjawab benar</small></div>
-              <span class="status risiko">Sulit</span>
-            </div>
-          </div>
-
-          <!-- 5. Penyusun soal AI -->
-          <div class="artefak penyusun" style="left: 300px; top: 296px; width: 520px;">
-            <div class="kepala-ai">
-              <span class="judul-art" style="margin: 0;">✨ Buat dengan AI</span>
-              <span class="lampiran">📄 materi-fotosintesis.pdf</span>
-            </div>
-            <div class="kotak-ketik">
-              <div class="teks-ketik kosong" id="teks-ai">Tulis arahan untuk AI…</div>
-              <div class="kirim" id="kirim-ai">↑</div>
-            </div>
-            <div class="hasil-ai" id="hasil-ai">Pilihan ganda · 10 soal · Kelas VIII</div>
-          </div>
-
-          <!-- Kursor guru -->
-          <div class="kursor-guru satu"><svg viewBox="0 0 18 18"><path d="M2 1 L16 8 L9.5 9.5 L7 16 Z"/></svg><span>Bu Rena</span></div>
-          <div class="kursor-guru dua"><svg viewBox="0 0 18 18"><path d="M2 1 L16 8 L9.5 9.5 L7 16 Z"/></svg><span>Bu Endah</span></div>
-        </div>
-
-        <!-- Kartu peach editorial -->
-        <div class="kartu-peach muncul">
-          <div>
-            <span class="tag">Perkiraan nilai ujian</span>
-            <h3>Tahu lebih awal siapa yang <span class="serif" style="color: inherit;">perlu dibantu.</span></h3>
-            <p>Kuisin memperkirakan nilai UTS/UAS siswa dari nilai hariannya, lalu menandai siswa yang berisiko belum tuntas. Guru bisa mendampingi sebelum ujian tiba.</p>
-            <small>Ini hanya perkiraan untuk membantu guru, bukan penilaian akhir.</small>
-          </div>
-          <svg viewBox="0 0 360 200" aria-hidden="true">
-            <line x1="0" y1="70" x2="360" y2="70" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 6"/>
-            <text x="360" y="62" text-anchor="end">KKM 75</text>
-            <path class="nyata" d="M10 60 L70 82 L130 76 L190 104 L250 118"/>
-            <path class="tebak" d="M250 118 L330 146"/>
-            <circle class="titik" cx="10" cy="60" r="5"/><circle class="titik" cx="70" cy="82" r="5"/><circle class="titik" cx="130" cy="76" r="5"/><circle class="titik" cx="190" cy="104" r="5"/><circle class="titik" cx="250" cy="118" r="5"/>
-            <circle class="titik-tebak" cx="330" cy="146" r="8"/>
-            <text x="234" y="182" class="label-tebak">Perkiraan UTS: 64</text>
-            <text x="10" y="196" style="opacity:.7">Nilai harian</text>
-          </svg>
+        <div class="galeri-guru">
+          <figure class="muncul">
+            <img class="layar-asli" src="/aset/layar/guru-rekap.webp?v=1" alt="Layar Rekap Nilai: tabel nilai ulangan harian, UTS, dan UAS per siswa, dengan tombol Kirim ke wali kelas" loading="lazy" decoding="async">
+            <figcaption><b>Rekap nilai mapel</b>Hitung nilai ulangan harian, UTS, dan UAS, lalu kirim ke wali kelas atau ekspor ke Excel.</figcaption>
+          </figure>
+          <figure class="muncul">
+            <img class="layar-asli" src="/aset/layar/guru-buat-ai.webp?v=1" alt="Layar Buat Soal dengan AI: unggah foto buku, PDF, atau dokumen materi" loading="lazy" decoding="async">
+            <figcaption><b>Buat soal dengan AI</b>Foto halaman buku atau unggah PDF materi, lalu pilih jenis dan jumlah soal yang ingin dibuat.</figcaption>
+          </figure>
+          <figure class="muncul">
+            <img class="layar-asli" src="/aset/layar/guru-prediksi.webp?v=1" alt="Layar Prediksi: perkiraan nilai ujian dan daftar siswa yang perlu dibantu" loading="lazy" decoding="async">
+            <figcaption><b>Prediksi nilai ujian</b>Perkiraan nilai UTS/UAS dari nilai harian, untuk melihat siapa yang perlu didampingi. Hanya perkiraan, bukan penilaian akhir.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -1022,8 +910,7 @@
     <section class="bagian" id="cara-pakai">
       <div class="wadah">
         <div class="kepala muncul">
-          <span class="label">Cara mulai</span>
-          <h2 class="judul">Empat langkah menuju <span class="serif">kuis pertamamu.</span></h2>
+          <h2 class="judul">Mulai dalam empat langkah</h2>
         </div>
         <div class="obrolan muncul" id="obrolan">
           <div class="kepala-obrolan">
@@ -1070,7 +957,6 @@
           </div>
         </div>
         <div class="muncul">
-          <span class="label">Pemasangan</span>
           <h2 class="judul">Cara memasang APK</h2>
           <p class="redup" style="margin: 18px 0 0;">Kuisin belum ada di Play Store, jadi dipasang dari file APK.</p>
           <ol class="urut">
@@ -1087,7 +973,6 @@
     <section class="bagian" id="tanya-jawab">
       <div class="wadah">
         <div class="kepala muncul">
-          <span class="label">Hal yang sering ditanyakan</span>
           <h2 class="judul">Tanya jawab</h2>
         </div>
         <div class="faq muncul">
@@ -1115,19 +1000,29 @@
       </div>
     </section>
 
+    <!-- ================= Tentang Kuisin ================= -->
+    <section class="bagian" id="tentang">
+      <div class="wadah tentang muncul">
+        <img class="tentang-maskot" src="/aset/kiko_senang.png?v=2" alt="" width="120" height="120">
+        <div>
+          <h2 class="judul">Tentang Kuisin</h2>
+          <p>Halo, saya <b>Aufaa Rifqii Eka Prahastya</b>. Kuisin saya buat sendiri karena ingin memudahkan guru membuat soal dan mengelola soal-soalnya, dari menyusun kuis sampai merekap nilai, tanpa pindah-pindah aplikasi.</p>
+          <p>Sejauh ini Kuisin baru dipakai oleh saya dan orang-orang terdekat. Kata mereka aplikasinya sudah cukup bagus, dan mereka juga memberi masukan untuk fitur tambahan.</p>
+          <p>Kalau Anda guru dan ingin mencobanya di kelas, atau punya ide fitur, kirim saja email lewat bagian di bawah.</p>
+          <p class="tanda">Aufaa, pembuat Kuisin</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= Kontak ================= -->
     <section class="bagian" id="kontak">
       <div class="wadah kontak">
         <div class="ilustrasi muncul" aria-hidden="true">
           <img src="/aset/kiko_kagum.png?v=2" alt="">
-          <div class="apung" style="left: 8%; top: 10%; --d: .3s;">
-            <div class="gelembung masuk">Ada yang bisa dibantu? 😊<span class="waktu">sekarang</span></div>
-          </div>
         </div>
         <div class="muncul">
-          <span class="label">Hubungi kami</span>
-          <h2 class="judul">Ada kendala? <span class="serif">Kami bantu.</span></h2>
-          <p class="redup" style="margin: 18px 0 0;">Kirim email, kami balas secepatnya.</p>
+          <h2 class="judul">Ada kendala atau masukan?</h2>
+          <p class="redup" style="margin: 18px 0 0;">Kirim email, saya balas secepatnya.</p>
           <ul>
             <li>Tidak bisa masuk, daftar, atau email tidak datang</li>
             <li>Aplikasi tidak mau terpasang atau terbuka</li>
@@ -1147,14 +1042,10 @@
 
     <!-- ================= Ajakan ================= -->
     <section class="ajakan">
-      <div class="apung" style="left: 8%; top: 22%; --d: .2s;"><div class="gelembung masuk">📢 Kuis baru dari gurumu!</div></div>
-      <div class="apung" style="right: 9%; top: 30%; --d: .7s;"><div class="gelembung keluar">Nilai: 100 🎉</div></div>
-      <div class="apung" style="left: 14%; bottom: 20%; --d: 1.2s;"><div class="gelembung" style="border-radius: 50px; font-weight: 900; color: #B07A00; background: var(--emas-lembut);">⭐ +50 XP</div></div>
-      <div class="apung" style="right: 13%; bottom: 18%; --d: 1.7s;"><div class="gelembung masuk">Peringkat 1 di kelas! 🏆</div></div>
       <div class="wadah muncul" style="position: relative; z-index: 1;">
         <img class="maskot" src="/aset/kiko_semangat.png?v=2" alt="" width="150" height="150">
-        <h2 class="display">Siap mulai <span class="serif">belajar?</span></h2>
-        <p>Unduh Kuisin sekarang dan kerjakan kuis pertamamu.</p>
+        <h2 class="display">Unduh Kuisin</h2>
+        <p>Gratis, untuk HP Android 7.0 ke atas.</p>
         <a class="tombol" href="/unduh/kuisin.apk" download>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
           Unduh Kuisin
@@ -1184,7 +1075,8 @@
           <li><a href="#cara-pakai">Cara pakai</a></li>
           <li><a href="#pasang">Cara pasang APK</a></li>
           <li><a href="#tanya-jawab">Tanya jawab</a></li>
-          <li><a href="#kontak">Hubungi kami</a></li>
+          <li><a href="#tentang">Tentang Kuisin</a></li>
+          <li><a href="#kontak">Hubungi saya</a></li>
         </ul>
       </div>
       <div>
@@ -1353,7 +1245,7 @@
         $('akhir-benar').textContent = benar + '/' + SOAL.length;
         $('akhir-api').textContent = '🔥 ' + apiTerbaik;
         $('pel-ringkas').textContent = benar === SOAL.length ? 'Sempurna! Semua jawabanmu benar.' : benar >= 3 ? 'Kerja bagus! Tinggal sedikit lagi menuju sempurna.' : 'Awal yang bagus. Latihan terus, pasti makin jago!';
-        setTimeout(function () { kotak.classList.add('selesai'); konfeti(); }, 250);
+        setTimeout(function () { kotak.classList.add('selesai'); }, 250);
       }
       function konfeti() {
         if (hematGerak) return;
@@ -1558,6 +1450,21 @@
           hp.style.setProperty('--rx', (-y * 12 + 2).toFixed(2) + 'deg');
         });
         p.addEventListener('pointerleave', function () { hp.classList.remove('ikut'); hp.style.removeProperty('--ry'); hp.style.removeProperty('--rx'); });
+      });
+    })();
+
+    // Demo mode aman: catat saat pengunjung meninggalkan tab, seperti Kuisin mencatat siswa yang keluar aplikasi.
+    (function () {
+      var kotak = document.getElementById('demo-aman'); if (!kotak) return;
+      var judul = document.getElementById('aman-judul'), teks = document.getElementById('aman-teks'), kali = 0, siap = false;
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) siap = true; }).observe(kotak); else siap = true;
+      document.addEventListener('visibilitychange', function () {
+        if (!siap) return;
+        if (document.hidden) { kali++; return; }
+        if (!kali) return;
+        judul.textContent = 'Tercatat: keluar ' + kali + '× saat kuis';
+        teks.textContent = 'Di aplikasi, catatan ini muncul di halaman guru lengkap dengan nama siswanya.';
+        kotak.classList.remove('ketahuan'); void kotak.offsetWidth; kotak.classList.add('ketahuan');
       });
     })();
 
