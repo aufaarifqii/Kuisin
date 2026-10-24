@@ -749,15 +749,14 @@
     @media (max-width: 640px) { .umum .wadah { justify-content: flex-start; text-align: left; padding-left: 16px; font-size: 13.5px; } .umum .pisah { display: none; } }
 
     /* ============ C. Pita fakta berjalan ============ */
-    .pita-fakta { background: #2E1E17; color: #FDF8EE; overflow: hidden; padding: 18px 0; margin-top: 8px; }
+    .pita-fakta { background: #2E1E17; color: #FDF8EE; overflow: hidden; padding: 11px 0; }
     @media (prefers-color-scheme: dark) { .pita-fakta { background: #2F231B; border-block: 1px solid #4A382C; } }
     .pita-fakta .jalur { display: flex; width: max-content; animation: jalan-pita 42s linear infinite; }
-    .pita-fakta:hover .jalur { animation-play-state: paused; }
     .pita-fakta ul { display: flex; list-style: none; margin: 0; padding: 0; }
-    .pita-fakta li { display: flex; align-items: center; gap: 28px; padding-right: 28px; font-size: 19px; font-weight: 600; white-space: nowrap; }
+    .pita-fakta li { display: flex; align-items: center; gap: 26px; padding-right: 26px; font-size: 16px; font-weight: 600; white-space: nowrap; }
     .pita-fakta li::after { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--oranye); transform: rotate(45deg); }
     @keyframes jalan-pita { to { transform: translateX(-50%); } }
-    @media (max-width: 640px) { .pita-fakta { padding: 14px 0; } .pita-fakta li { font-size: 16px; gap: 22px; padding-right: 22px; } }
+    @media (max-width: 640px) { .pita-fakta { padding: 9px 0; } .pita-fakta li { font-size: 14px; gap: 20px; padding-right: 20px; } }
 
     /* ============ A. Kartu panggung fitur ============ */
     :root { --nada-0: #FFE1C7; --nada-1: #CDEFDF; --nada-2: #FCD9D6; --nada-3: #FFEBB0; --nada-b0: #F5C49B; --nada-b1: #A6DCC4; --nada-b2: #EFB7B0; --nada-b3: #F0D27A; --titik-nada: rgba(46, 30, 23, .09); }
@@ -908,6 +907,13 @@
       </div>
     </div>
   </header>
+  <!-- ================= Pita fakta berjalan ================= -->
+  <div class="pita-fakta" role="region" aria-label="Fitur Kuisin">
+    <div class="jalur">
+      <ul><li>Pilihan ganda &amp; esai</li><li>Dinilai otomatis</li><li>Mode aman ujian</li><li>Buat soal dengan AI</li><li>Rekap ke wali kelas</li><li>Ekspor Excel</li><li>Prediksi nilai UTS/UAS</li><li>Android 7.0 ke atas</li><li>Gratis</li></ul>
+      <ul aria-hidden="true"><li>Pilihan ganda &amp; esai</li><li>Dinilai otomatis</li><li>Mode aman ujian</li><li>Buat soal dengan AI</li><li>Rekap ke wali kelas</li><li>Ekspor Excel</li><li>Prediksi nilai UTS/UAS</li><li>Android 7.0 ke atas</li><li>Gratis</li></ul>
+    </div>
+  </div>
 
   <main>
     <!-- ================= Pahlawan ================= -->
@@ -975,13 +981,6 @@
       </div>
     </section>
 
-    <!-- ================= Pita fakta berjalan ================= -->
-    <div class="pita-fakta" role="region" aria-label="Fitur Kuisin">
-      <div class="jalur">
-        <ul><li>Pilihan ganda &amp; esai</li><li>Dinilai otomatis</li><li>Mode aman ujian</li><li>Buat soal dengan AI</li><li>Rekap ke wali kelas</li><li>Ekspor Excel</li><li>Prediksi nilai UTS/UAS</li><li>Android 7.0 ke atas</li><li>Gratis</li></ul>
-        <ul aria-hidden="true"><li>Pilihan ganda &amp; esai</li><li>Dinilai otomatis</li><li>Mode aman ujian</li><li>Buat soal dengan AI</li><li>Rekap ke wali kelas</li><li>Ekspor Excel</li><li>Prediksi nilai UTS/UAS</li><li>Android 7.0 ke atas</li><li>Gratis</li></ul>
-      </div>
-    </div>
 
     <!-- ================= Coba kuis (gaya pelajaran Duolingo) ================= -->
     <section class="bagian" id="coba" style="padding-top: 40px;">
