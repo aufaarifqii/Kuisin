@@ -153,7 +153,9 @@
     :focus-visible { outline: 3px solid var(--emas); outline-offset: 3px; }
 
     /* ============ Navigasi ============ */
-    header { position: sticky; top: 0; z-index: 50; background: var(--putih); }
+    header { position: sticky; top: 0; z-index: 50; background: var(--putih); transition: box-shadow .25s; }
+    header.tergulir { box-shadow: 0 1px 0 var(--garis-tebal), 0 10px 22px -14px rgba(46, 30, 23, .35); }
+    @media (prefers-color-scheme: dark) { header.tergulir { box-shadow: 0 1px 0 var(--garis-tebal), 0 12px 24px -12px rgba(0, 0, 0, .7); } }
     header .wadah { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
     .merek { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 24px; font-weight: 900; color: var(--oranye); }
     .merek img { width: 36px; height: 36px; border-radius: 10px; }
@@ -723,7 +725,7 @@
     .karusel { margin-top: 12px; }
     .karusel-panggung { position: relative; z-index: 0; isolation: isolate; height: calc(var(--wk) * 2.13 + 60px); --wk: min(270px, 62vw); perspective: 1600px; touch-action: pan-y; cursor: grab; user-select: none; }
     .karusel-panggung:active { cursor: grabbing; }
-    .kartu-hp { position: absolute; left: 50%; top: 10px; margin: 0; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .6s, filter .6s; }
+    .kartu-hp { position: absolute; left: 50%; top: 10px; margin: 0; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .6s, filter .6s, z-index 0s linear .32s; }
     .kartu-hp .perangkat { --w: var(--wk); }
     .kartu-hp:not(.aktif) { cursor: pointer; }
     .karusel-panggung .bayang-lantai { bottom: 4px; width: min(300px, 70vw); }
@@ -1421,6 +1423,13 @@
 
     var hematGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Header diberi garis bawah setelah halaman digulir, supaya jelas konten lewat di bawahnya.
+    (function () {
+      var h = document.querySelector('header'); if (!h) return;
+      var cek = function () { h.classList.toggle('tergulir', window.scrollY > 8); };
+      cek(); window.addEventListener('scroll', cek, { passive: true });
+    })();
+
     // Bagian halaman muncul saat masuk layar.
     (function () {
       var el = document.querySelectorAll('.muncul');
@@ -1973,7 +1982,15 @@
         // HP samping kembali ke atas pelan-pelan, bersamaan dengan putaran carousel
         kartu.forEach(function (c, i) { if (i !== aktif) geserLayar(c.querySelector('.lapis'), 0, 0, 800, true); });
       }
-      function ke(i, dariPengguna) { aktif = (i + n) % n; tata(true); if (dariPengguna) { berhenti = true; clearInterval(timer); } }
+      function ke(i, dariPengguna) {
+        aktif = (i + n) % n; tata(true);
+        if (dariPengguna) {
+          berhenti = true; clearInterval(timer);
+          // kalau bagian atas HP sedang tertutup header, geser halaman sedikit agar HP terlihat utuh
+          var atas = panggung.getBoundingClientRect().top, tinggiHeader = (document.querySelector('header') || {}).offsetHeight || 0;
+          if (atas < tinggiHeader + 8) window.scrollBy({ top: atas - tinggiHeader - 16, behavior: hematGerak ? 'auto' : 'smooth' });
+        }
+      }
       kartu.forEach(function (c, i) { c.addEventListener('click', function () { if (i !== aktif) ke(i, true); }); });
       tab.forEach(function (b, i) { b.addEventListener('click', function () { ke(i, true); }); });
       // geser dengan jari / mouse
