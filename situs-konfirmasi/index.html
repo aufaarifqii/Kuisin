@@ -646,13 +646,37 @@
       .galeri-guru figure { scroll-snap-align: center; }
     }
     /* Tentang Kuisin */
-    .tentang { display: grid; grid-template-columns: 140px 1fr; gap: 40px; align-items: start; max-width: 860px; }
-    .tentang-maskot { width: 140px; height: auto; }
-    .tentang .judul { margin-bottom: 18px; }
-    .tentang p { margin: 0 0 14px; color: var(--teks-2); max-width: 640px; }
-    .tentang p b { color: var(--teks); font-weight: 700; }
-    .tentang .tanda { margin-top: 22px; color: var(--teks); font-weight: 600; }
-    @media (max-width: 640px) { .tentang { grid-template-columns: 1fr; gap: 16px; } .tentang-maskot { width: 96px; } }
+    /* Tentang: gaya surat/monograf (kolom sempit rata kiri, garis tipis, cap inisial) */
+    .surat { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 72px; align-items: center; }
+    .surat-kepala { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--teks-2); }
+    .cap { flex: none; width: 34px; height: 34px; border-radius: 4px; background: var(--oranye); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+    .surat-kepala b { display: block; color: var(--teks); font-weight: 600; font-size: 15px; line-height: 1.3; }
+    .surat-kepala small { font-size: 14px; }
+    .surat .judul { margin: 30px 0 0; text-align: left; }
+    .surat-garis { height: 1px; background: var(--garis-tebal); margin: 26px 0 28px; border: 0; }
+    .surat p { margin: 0 0 18px; font-size: 18px; line-height: 1.7; color: var(--teks); }
+    .surat p a { color: var(--oranye-tua); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+    .surat p a:hover { color: var(--oranye); }
+    .surat .tanda { margin-top: 30px; font-size: 16px; color: var(--teks-2); }
+    .surat .tanda b { color: var(--teks); font-weight: 600; }
+    .surat-gambar { position: relative; width: 100%; max-width: 440px; justify-self: center; }
+    .surat-gambar svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .surat-gambar .lembar { stroke: var(--garis-tebal); stroke-width: 1.5; }
+    .surat-gambar .lembar-1 { fill: var(--putih); }
+    .surat-gambar .lembar-2 { fill: var(--krem-2); }
+    .surat-gambar .lembar-3 { fill: var(--peach); }
+    .surat-gambar .baris { stroke: var(--garis-tebal); stroke-width: 6; stroke-linecap: round; }
+    .surat-gambar .baris.aksen { stroke: #FFB37A; }
+    .surat-gambar .arus { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .surat-gambar .arus-emas { stroke: #FFC93D; }
+    .surat-gambar .arus-oranye { stroke: var(--oranye); }
+    .js .surat-gambar .arus { stroke-dasharray: var(--p); stroke-dashoffset: var(--p); transition: stroke-dashoffset 1.8s cubic-bezier(.4, 0, .2, 1); }
+    .js .surat-gambar .arus-oranye { transition-delay: .35s; }
+    .js .surat-gambar.tampak .arus { stroke-dashoffset: 0; }
+    .surat-gambar img { position: absolute; width: 30%; right: 2%; bottom: -4%; animation: ayun 4s ease-in-out infinite; }
+    @media (max-width: 900px) { .surat { grid-template-columns: 1fr; gap: 48px; } .surat-gambar { max-width: 340px; } }
+    @media (max-width: 640px) { .surat p { font-size: 17px; } }
+    @media (prefers-reduced-motion: reduce) { .js .surat-gambar .arus { stroke-dashoffset: 0; } }
 
     /* ============ Perangkat 3D (dipakai di Fitur & Ruang guru) ============ */
     .perangkat {
@@ -1325,14 +1349,41 @@
 
     <!-- ================= Tentang Kuisin ================= -->
     <section class="bagian" id="tentang">
-      <div class="wadah tentang muncul">
-        <img class="tentang-maskot" src="/aset/kiko_senang.png?v=2" alt="" width="120" height="120">
-        <div>
+      <div class="wadah surat">
+        <article class="muncul">
+          <div class="surat-kepala">
+            <span class="cap" aria-hidden="true">AR</span>
+            <div><b>Aufaa Rifqii Eka Prahastya</b><small>Pembuat Kuisin · ditulis Oktober 2026</small></div>
+          </div>
           <h2 class="judul">Tentang Kuisin</h2>
-          <p>Halo, saya <b>Aufaa Rifqii Eka Prahastya</b>. Kuisin saya buat sendiri karena ingin memudahkan guru membuat soal dan mengelola soal-soalnya, dari menyusun kuis sampai merekap nilai, tanpa pindah-pindah aplikasi.</p>
+          <hr class="surat-garis">
+          <p>Halo, saya Aufaa. Kuisin saya buat sendiri karena ingin memudahkan guru membuat soal dan mengelola soal-soalnya, dari menyusun kuis sampai merekap nilai, tanpa pindah-pindah aplikasi.</p>
           <p>Sejauh ini Kuisin baru dipakai oleh saya dan orang-orang terdekat. Kata mereka aplikasinya sudah cukup bagus, dan mereka juga memberi masukan untuk fitur tambahan.</p>
-          <p>Kalau Anda guru dan ingin mencobanya di kelas, atau punya ide fitur, kirim saja email lewat bagian di bawah.</p>
-          <p class="tanda">Aufaa, pembuat Kuisin</p>
+          <p>Kalau Anda guru dan ingin mencobanya di kelas, atau punya ide fitur, <a href="#kontak">kirim saja email ke saya</a>.</p>
+          <p class="tanda"><b>Aufaa</b>, pembuat Kuisin</p>
+        </article>
+
+        <div class="surat-gambar" id="surat-gambar" aria-hidden="true">
+          <svg viewBox="0 0 400 380">
+            <g transform="rotate(-7 200 190)">
+              <rect class="lembar lembar-3" x="92" y="58" width="220" height="272" rx="18"/>
+            </g>
+            <g transform="rotate(4 200 190)">
+              <rect class="lembar lembar-2" x="86" y="50" width="220" height="272" rx="18"/>
+            </g>
+            <rect class="lembar lembar-1" x="80" y="44" width="220" height="272" rx="18"/>
+            <line class="baris aksen" x1="108" y1="84" x2="190" y2="84"/>
+            <line class="baris" x1="108" y1="114" x2="270" y2="114"/>
+            <line class="baris" x1="108" y1="140" x2="250" y2="140"/>
+            <line class="baris" x1="108" y1="180" x2="262" y2="180"/>
+            <line class="baris" x1="108" y1="206" x2="230" y2="206"/>
+            <line class="baris" x1="108" y1="246" x2="240" y2="246"/>
+            <path class="arus arus-emas" d="M14 300 C 90 300, 70 160, 170 150 S 300 60, 372 40"/>
+            <path class="arus arus-emas" d="M352 28 L374 39 L360 60"/>
+            <path class="arus arus-oranye" d="M30 352 C 140 352, 150 250, 240 236 S 330 160, 388 120"/>
+            <path class="arus arus-oranye" d="M366 116 L389 119 L381 141"/>
+          </svg>
+          <img src="/aset/kiko_senang.png?v=2" alt="" width="120" height="120" loading="lazy">
         </div>
       </div>
     </section>
@@ -1949,6 +2000,15 @@
           if (!lihat) jalan = false;
         }, { threshold: 0.25 }).observe(akar);
       }
+    })();
+
+    // Tentang: garis lengkung digambar saat ilustrasi masuk layar.
+    (function () {
+      var el = document.getElementById('surat-gambar'); if (!el) return;
+      [].forEach.call(el.querySelectorAll('.arus'), function (p) { p.style.setProperty('--p', Math.ceil(p.getTotalLength()) + 1); });
+      if (!('IntersectionObserver' in window) || hematGerak) { el.classList.add('tampak'); return; }
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { el.classList.add('tampak'); io.disconnect(); } }, { threshold: 0.35 });
+      io.observe(el);
     })();
 
     // Ruang guru: carousel tiga HP 3D (klik, geser, tombol, atau berganti sendiri).
