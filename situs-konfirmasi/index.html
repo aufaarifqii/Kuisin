@@ -735,6 +735,116 @@
     .karusel-ket p.aktif { display: block; animation: datang .45s ease; }
     .karusel-ket b { color: var(--teks); font-weight: 700; }
 
+    /* ============ E. Bilah pengumuman ============ */
+    .umum { background: var(--oranye); color: #fff; font-size: 14.5px; font-weight: 500; }
+    .umum .wadah { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 42px; padding-right: 52px; padding-left: 52px; text-align: center; }
+    .umum .baru { flex: none; background: #fff; color: var(--oranye-bayang); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 9px; border-radius: 50px; }
+    .umum a { color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; border-bottom: 2px solid rgba(255, 255, 255, .55); }
+    .umum a:hover { border-bottom-color: #fff; }
+    .umum .tutup { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .18); color: #fff; font: 600 15px 'Poppins', system-ui, sans-serif; cursor: pointer; display: grid; place-items: center; }
+    .umum .tutup:hover { background: rgba(255, 255, 255, .3); }
+    .umum[hidden] { display: none; }
+    @media (max-width: 640px) { .umum .wadah { justify-content: flex-start; text-align: left; padding-left: 16px; font-size: 13.5px; } .umum .pisah { display: none; } }
+
+    /* ============ C. Pita fakta berjalan ============ */
+    .pita-fakta { background: #2E1E17; color: #FDF8EE; overflow: hidden; padding: 18px 0; margin-top: 8px; }
+    @media (prefers-color-scheme: dark) { .pita-fakta { background: #2F231B; border-block: 1px solid #4A382C; } }
+    .pita-fakta .jalur { display: flex; width: max-content; animation: jalan-pita 42s linear infinite; }
+    .pita-fakta:hover .jalur { animation-play-state: paused; }
+    .pita-fakta ul { display: flex; list-style: none; margin: 0; padding: 0; }
+    .pita-fakta li { display: flex; align-items: center; gap: 28px; padding-right: 28px; font-size: 19px; font-weight: 600; white-space: nowrap; }
+    .pita-fakta li::after { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--oranye); transform: rotate(45deg); }
+    @keyframes jalan-pita { to { transform: translateX(-50%); } }
+    @media (max-width: 640px) { .pita-fakta { padding: 14px 0; } .pita-fakta li { font-size: 16px; gap: 22px; padding-right: 22px; } }
+
+    /* ============ A. Kartu panggung fitur ============ */
+    :root { --nada-0: #FFE1C7; --nada-1: #CDEFDF; --nada-2: #FCD9D6; --nada-3: #FFEBB0; --nada-b0: #F5C49B; --nada-b1: #A6DCC4; --nada-b2: #EFB7B0; --nada-b3: #F0D27A; --titik-nada: rgba(46, 30, 23, .09); }
+    @media (prefers-color-scheme: dark) { :root { --nada-0: #3D2414; --nada-1: #15332A; --nada-2: #3D1F1F; --nada-3: #3A2F13; --nada-b0: #24140A; --nada-b1: #0C1F18; --nada-b2: #251212; --nada-b3: #221B09; --titik-nada: rgba(255, 255, 255, .06); } }
+    .cerita-panggung { --nada: var(--nada-0); --nada-b: var(--nada-b0); }
+    .cerita-panggung[data-nada="1"] { --nada: var(--nada-1); --nada-b: var(--nada-b1); }
+    .cerita-panggung[data-nada="2"] { --nada: var(--nada-2); --nada-b: var(--nada-b2); }
+    .cerita-panggung[data-nada="3"] { --nada: var(--nada-3); --nada-b: var(--nada-b3); }
+    .cerita-panggung .cahaya { display: none; }
+    .kartu-panggung { position: absolute; left: 50%; top: 50%; width: min(88%, 460px); height: 88%; transform: translate(-50%, -50%); border-radius: 44px; background: var(--nada); box-shadow: 0 8px 0 var(--nada-b); transition: background .7s ease, box-shadow .7s ease; }
+    .kartu-panggung::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(var(--titik-nada) 1.3px, transparent 1.7px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent); mask-image: radial-gradient(closest-side, #000 30%, transparent); }
+    .kartu-panggung .angka { position: absolute; right: 26px; bottom: 16px; font-size: 60px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--nada-b); transition: color .7s ease; }
+    .maskot-panggung { position: absolute; z-index: 5; width: 124px; left: calc(50% - min(44%, 230px) - 34px); bottom: calc(6% - 26px); pointer-events: none; }
+    .maskot-panggung img { width: 100%; height: auto; animation: ayun 4s ease-in-out infinite; filter: drop-shadow(0 10px 12px rgba(46, 30, 23, .18)); }
+    .maskot-panggung.muncul-maskot { animation: maskot-pop .65s cubic-bezier(.2, 1.5, .4, 1); }
+    @keyframes maskot-pop { from { opacity: 0; transform: translateY(26px) scale(.55) rotate(-8deg); } }
+    @media (max-width: 900px) {
+      .kartu-panggung { width: min(92%, 340px); height: 94%; border-radius: 34px; }
+      .kartu-panggung .angka { font-size: 44px; right: 18px; bottom: 12px; }
+      .maskot-panggung { width: 82px; left: calc(50% - min(46%, 170px) - 10px); bottom: calc(3% - 14px); }
+    }
+
+    /* ============ B. Diagram alur nilai ============ */
+    .alur { position: relative; background: var(--putih); border: 2px solid var(--garis-tebal); border-bottom-width: 5px; border-radius: 32px; padding: 56px 44px 36px; }
+    .alur::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background-image: radial-gradient(var(--titik-nada) 1.3px, transparent 1.7px); background-size: 24px 24px; }
+    .alur-graf { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); align-items: center; column-gap: 64px; row-gap: 18px; }
+    .alur-graf > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .alur-graf .jalur-dasar { fill: none; stroke: var(--garis-tebal); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 7; }
+    .alur-graf .jalur-nyala { fill: none; stroke: var(--oranye); stroke-width: 3; stroke-linecap: round; }
+    .alur-graf .titik-alir { fill: var(--oranye); }
+    .alur-graf .halo-alir { fill: var(--oranye); opacity: .2; }
+    .simpul { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--putih); color: var(--teks); border: 2px solid var(--garis-tebal); border-bottom-width: 4px; border-radius: 18px; padding: 11px 14px; font: 600 16px/1.25 'Poppins', system-ui, sans-serif; cursor: pointer; transition: border-color .35s, background .35s, transform .25s; }
+    .simpul small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; color: var(--teks-2); }
+    .simpul .ik { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--peach); color: var(--oranye-tua); display: grid; place-items: center; transition: background .35s, color .35s; }
+    .simpul .ik svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .simpul.nyala { border-color: #FFB37A; }
+    .simpul.nyala .ik { background: var(--oranye); color: #fff; }
+    .simpul:hover, .simpul.pilih { border-color: var(--oranye); background: var(--krem-2); transform: translateY(-2px); }
+    .simpul[data-k="0"] { grid-column: 1; grid-row: 1 / 4; }
+    .simpul[data-k="1"] { grid-column: 2; grid-row: 1 / 4; }
+    .simpul[data-k="2"] { grid-column: 3; grid-row: 1 / 4; }
+    .simpul[data-k="3"] { grid-column: 4; grid-row: 1; }
+    .simpul[data-k="4"] { grid-column: 4; grid-row: 2; }
+    .simpul[data-k="5"] { grid-column: 4; grid-row: 3; }
+    .alur-ket { position: relative; margin: 40px auto 0; max-width: 640px; text-align: center; min-height: 78px; }
+    .alur-ket p { margin: 0; color: var(--teks-2); }
+    .alur-ket b { color: var(--teks); font-weight: 700; }
+    .alur-ket p.ganti-ket { animation: datang .4s ease; }
+    .alur-petunjuk { position: relative; margin: 8px 0 0; text-align: center; font-size: 14px; color: var(--teks-2); }
+    @media (max-width: 1000px) { .alur-graf { column-gap: 40px; } .simpul { font-size: 15px; } .simpul small { display: none; } }
+    @media (max-width: 760px) {
+      .alur { padding: 32px 16px 24px; border-radius: 26px; }
+      .alur-graf { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; column-gap: 8px; row-gap: 34px; }
+      .simpul[data-k="0"], .simpul[data-k="1"], .simpul[data-k="2"] { grid-column: 1 / -1; grid-row: auto; width: min(100%, 300px); justify-self: center; }
+      .simpul[data-k="3"], .simpul[data-k="4"], .simpul[data-k="5"] { grid-row: 4; grid-column: auto; flex-direction: column; text-align: center; gap: 6px; padding: 10px 4px; font-size: 13px; }
+      .simpul small { display: block; }
+      .simpul[data-k="3"] small, .simpul[data-k="4"] small, .simpul[data-k="5"] small { display: none; }
+      .alur-ket { margin-top: 28px; }
+    }
+
+    /* ============ F. Tanya jawab editorial ============ */
+    .faq-editorial { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; }
+    .faq-editorial .sisi { position: sticky; top: 110px; }
+    .faq-editorial .sisi .redup { margin: 18px 0 0; max-width: 320px; }
+    .faq-editorial .sisi a { color: var(--oranye-tua); font-weight: 700; }
+    .faq-editorial .faq { max-width: none; margin: 0; gap: 0; border-top: 1.5px solid var(--garis-tebal); }
+    .faq-editorial details { background: none; border-radius: 0; padding: 26px 0; border-bottom: 1.5px solid var(--garis-tebal); }
+    .faq-editorial summary { font-size: clamp(19px, 2vw, 23px); font-weight: 600; letter-spacing: -.01em; line-height: 1.35; }
+    .faq-editorial summary:hover { color: var(--oranye-tua); }
+    .faq-editorial summary::after { background: none; border: 1.5px solid var(--garis-tebal); color: var(--teks); font-weight: 400; transition: transform .25s, background .25s, border-color .25s, color .25s; }
+    .faq-editorial details[open] summary::after { background: var(--oranye); border-color: var(--oranye); color: #fff; }
+    .faq-editorial details p { margin-top: 12px; max-width: 600px; font-size: 16.5px; animation: datang-teks .35s ease; }
+    @keyframes datang-teks { from { opacity: 0; transform: translateY(-6px); } }
+    @media (max-width: 860px) { .faq-editorial { grid-template-columns: 1fr; gap: 28px; } .faq-editorial .sisi { position: static; text-align: center; } .faq-editorial .sisi .redup { margin-inline: auto; } }
+
+    /* ============ G. Maskot mengintip ============ */
+    .intip-tepi { position: absolute; z-index: 0; overflow: hidden; pointer-events: none; }
+    .intip-tepi img { position: absolute; left: 0; top: 14px; width: 100%; height: auto; transition: top .45s cubic-bezier(.2, 1.4, .4, 1); }
+    .wadah-pelajaran { position: relative; }
+    .wadah-pelajaran .pelajaran { z-index: 1; }
+    .wadah-pelajaran .intip-tepi { right: 34px; top: -66px; width: 104px; height: 66px; }
+    .wadah-pelajaran:hover .intip-tepi img { top: 0; }
+    .ruang-guru { position: relative; }
+    .ruang-guru > .intip-tepi { left: max(24px, calc(50% - 560px)); top: -72px; width: 110px; height: 72px; }
+    .ruang-guru > .intip-tepi img { top: 6px; }
+    .ruang-guru > .intip-tepi.lompat img { animation: intip-lompat .7s cubic-bezier(.2, 1.4, .4, 1); }
+    @keyframes intip-lompat { 40% { top: -8px; } }
+    @media (max-width: 640px) { .wadah-pelajaran .intip-tepi { right: 20px; width: 84px; height: 54px; top: -54px; } .wadah-pelajaran .intip-tepi img { top: 11px; } .ruang-guru > .intip-tepi { width: 90px; height: 60px; top: -60px; } }
+
     /* Muncul saat digulir */
     .js .muncul { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
     .js .muncul.tampak { opacity: 1; transform: none; }
@@ -745,11 +855,38 @@
       .js .muncul, .js .obrolan .muncul-chat { opacity: 1; transform: none; }
       .grafik i { height: var(--t); }
       .artefak { opacity: 1; transform: none; }
+      .pita-fakta .jalur { width: auto; flex-wrap: wrap; justify-content: center; padding: 0 16px; } .pita-fakta ul + ul { display: none; } .pita-fakta ul { flex-wrap: wrap; justify-content: center; row-gap: 6px; }
       .garis-grafik path { stroke-dashoffset: 0; } .cincin-tuntas .isi-cincin { stroke-dashoffset: 52.6; } .tabel .mini b { width: var(--n); }
     }
   </style>
 </head>
 <body>
+  <div class="umum" id="umum">
+    <div class="wadah">
+      <span class="baru">Baru</span>
+      <span><span id="umum-teks">Versi terbaru Kuisin sudah bisa diunduh</span><span class="pisah"> · </span> <a href="/unduh/kuisin.apk" download>Unduh →</a></span>
+      <button class="tutup" type="button" id="umum-tutup" aria-label="Tutup pengumuman">✕</button>
+    </div>
+  </div>
+  <script>
+    // Pengumuman versi: nomor versi diambil dari teks unduhan (diperbarui tool/rilis_apk.sh).
+    // Sekali ditutup, bilah tidak muncul lagi sampai ada versi baru.
+    (function () {
+      var bilah = document.getElementById('umum'), simpan = null;
+      try { simpan = localStorage.getItem('kuisin-umum-tutup'); } catch (e) {}
+      if (simpan) bilah.hidden = true; // sembunyikan sejak awal agar tidak berkedip
+      document.addEventListener('DOMContentLoaded', function () {
+        var info = document.querySelector('.info-unduh'), m = info && info.textContent.match(/Versi ([0-9.]+)/);
+        var versi = m ? m[1] : '';
+        if (versi) document.getElementById('umum-teks').textContent = 'Kuisin ' + versi + ' sudah bisa diunduh';
+        bilah.hidden = !!simpan && simpan === versi;
+        document.getElementById('umum-tutup').addEventListener('click', function () {
+          bilah.hidden = true;
+          try { localStorage.setItem('kuisin-umum-tutup', versi); } catch (e) {}
+        });
+      });
+    })();
+  </script>
   <header>
     <div class="wadah">
       <a class="merek" href="/"><img src="/aset/kiko_ikon.png" alt="">Kuisin</a>
@@ -836,6 +973,14 @@
       </div>
     </section>
 
+    <!-- ================= Pita fakta berjalan ================= -->
+    <div class="pita-fakta" role="region" aria-label="Fitur Kuisin">
+      <div class="jalur">
+        <ul><li>Pilihan ganda &amp; esai</li><li>Dinilai otomatis</li><li>Mode aman ujian</li><li>Buat soal dengan AI</li><li>Rekap ke wali kelas</li><li>Ekspor Excel</li><li>Prediksi nilai UTS/UAS</li><li>Android 7.0 ke atas</li><li>Gratis</li></ul>
+        <ul aria-hidden="true"><li>Pilihan ganda &amp; esai</li><li>Dinilai otomatis</li><li>Mode aman ujian</li><li>Buat soal dengan AI</li><li>Rekap ke wali kelas</li><li>Ekspor Excel</li><li>Prediksi nilai UTS/UAS</li><li>Android 7.0 ke atas</li><li>Gratis</li></ul>
+      </div>
+    </div>
+
     <!-- ================= Coba kuis (gaya pelajaran Duolingo) ================= -->
     <section class="bagian" id="coba" style="padding-top: 40px;">
       <div class="wadah coba">
@@ -844,7 +989,9 @@
           <p class="redup">Lima soal singkat. Pilih jawaban, tekan Periksa, dan lihat langsung benar atau salahnya, persis seperti di aplikasi.</p>
         </div>
 
-        <div class="pelajaran muncul" id="pelajaran" aria-label="Kuis mini Kuisin">
+        <div class="wadah-pelajaran muncul">
+        <div class="intip-tepi" aria-hidden="true"><img src="/aset/kiko_senang.png?v=2" alt="" width="104" height="104" loading="lazy"></div>
+        <div class="pelajaran" id="pelajaran" aria-label="Kuis mini Kuisin">
           <div class="pel-atas">
             <button class="pel-tutup" type="button" id="pel-ulang" aria-label="Ulangi dari awal">✕</button>
             <div class="pel-maju" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><b id="pel-maju"></b></div>
@@ -878,6 +1025,7 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
@@ -892,6 +1040,7 @@
         <div class="cerita" id="cerita">
           <div class="cerita-panggung" aria-hidden="true">
             <div class="cahaya"></div>
+            <div class="kartu-panggung"><span class="angka" id="angka-panggung">01</span></div>
             <div class="miring3d">
               <div class="perangkat besar" id="hp-cerita">
                 <div class="kaca">
@@ -907,6 +1056,7 @@
               </div>
             </div>
             <div class="bayang-lantai"></div>
+            <div class="maskot-panggung" id="maskot-panggung"><img src="/aset/kiko_pikir.png?v=2" alt="" width="124" height="124"></div>
 
             <div class="anotasi-grup" data-i="0">
               <span class="anotasi kanan" style="top: 9%; --d: .15s;"><i></i>Pewaktu selalu terlihat</span>
@@ -932,17 +1082,17 @@
           </div>
 
           <div class="cerita-langkah">
-            <article class="langkah-fitur" data-i="0" data-layar="kuis-pengerjaan" data-dari="0" data-ke="0" data-warna="#FFB37A" data-sudut="-14" data-status="#FFEBDE">
+            <article class="langkah-fitur" data-i="0" data-maskot="pikir" data-layar="kuis-pengerjaan" data-dari="0" data-ke="0" data-warna="#FFB37A" data-sudut="-14" data-status="#FFEBDE">
               <span class="nomor-fitur">01</span>
               <h3 class="judul-kecil">Kuis bertimer yang jelas</h3>
               <p>Hitung mundur selalu terlihat dan jawaban tersimpan otomatis. Kalau waktu habis, jawaban yang sudah diisi tetap dikirim.</p>
             </article>
-            <article class="langkah-fitur" data-i="1" data-layar="kuis-hasil" data-dari="0" data-ke="0.05" data-warna="#7EE0B8" data-sudut="12" data-status="#FF811A" data-status-teks="#fff">
+            <article class="langkah-fitur" data-i="1" data-maskot="senang" data-layar="kuis-hasil" data-dari="0" data-ke="0.05" data-warna="#7EE0B8" data-sudut="12" data-status="#FF811A" data-status-teks="#fff">
               <span class="nomor-fitur">02</span>
               <h3 class="judul-kecil">Nilai langsung keluar</h3>
               <p>Soal pilihan ganda dinilai otomatis di server begitu kuis dikirim. Soal esai dinilai guru.</p>
             </article>
-            <article class="langkah-fitur" data-i="2" data-layar="analitik" data-dari="0.655" data-ke="0.80" data-warna="#F9A8A8" data-sudut="-10" data-status="#FFEBDE">
+            <article class="langkah-fitur" data-i="2" data-maskot="ups" data-layar="analitik" data-dari="0.655" data-ke="0.80" data-warna="#F9A8A8" data-sudut="-10" data-status="#FFEBDE">
               <span class="nomor-fitur">03</span>
               <h3 class="judul-kecil">Mode aman ujian</h3>
               <p>Kalau siswa keluar dari aplikasi saat kuis berjalan, Kuisin mencatatnya dan guru bisa melihatnya. Coba sendiri: pindah ke tab lain, lalu kembali.</p>
@@ -951,7 +1101,7 @@
                 <div aria-live="polite"><b id="aman-judul">Coba pindah tab sebentar</b><span id="aman-teks">Lalu kembali ke halaman ini dan lihat apa yang terjadi.</span></div>
               </div>
             </article>
-            <article class="langkah-fitur" data-i="3" data-layar="analitik" data-dari="0" data-ke="0.30" data-warna="#FFD27A" data-sudut="10" data-status="#FFEBDE">
+            <article class="langkah-fitur" data-i="3" data-maskot="kagum" data-layar="analitik" data-dari="0" data-ke="0.30" data-warna="#FFD27A" data-sudut="10" data-status="#FFEBDE">
               <span class="nomor-fitur">04</span>
               <h3 class="judul-kecil">Analitik &amp; rekap nilai</h3>
               <p>Setiap kuis punya halaman analitik: rata-rata kelas, siapa yang belum mengerjakan, soal yang paling banyak salah, dan saran tindak lanjut untuk guru.</p>
@@ -990,8 +1140,38 @@
       </div>
     </section>
 
+    <!-- ================= Alur nilai (diagram) ================= -->
+    <section class="bagian" id="alur" style="padding-bottom: 60px;">
+      <div class="wadah">
+        <div class="kepala muncul" style="margin-bottom: 48px;">
+          <h2 class="judul">Dari jawaban siswa sampai buku rekap.</h2>
+          <p class="redup">Nilai berpindah sendiri dari satu langkah ke langkah berikutnya. Arahkan kursor atau ketuk tiap langkah untuk penjelasannya.</p>
+        </div>
+        <div class="alur muncul" id="alur-nilai">
+          <div class="alur-graf">
+            <svg aria-hidden="true"><g class="dasar"></g><g class="nyala"></g><g class="alir"></g></svg>
+            <button class="simpul" type="button" data-k="0" aria-describedby="alur-ket"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span>Siswa mengerjakan<small>Kuis dari HP</small></span></button>
+            <button class="simpul" type="button" data-k="1" aria-describedby="alur-ket"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.6"/></svg></span><span>Dinilai<small>PG otomatis, esai oleh guru</small></span></button>
+            <button class="simpul" type="button" data-k="2" aria-describedby="alur-ket"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></svg></span><span>Rekap mapel<small>Disusun guru mapel</small></span></button>
+            <button class="simpul" type="button" data-k="3" aria-describedby="alur-ket"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><span>Wali kelas<small>Gabung semua mapel</small></span></button>
+            <button class="simpul" type="button" data-k="4" aria-describedby="alur-ket"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5M9.5 12l4 5M13.5 12l-4 5"/></svg></span><span>Ekspor Excel<small>Unduh rekap</small></span></button>
+            <button class="simpul" type="button" data-k="5" aria-describedby="alur-ket"><span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="m5 15 4.5-4.5 3.5 3L19 7"/><path d="M15 7h4v4"/></svg></span><span>Prediksi<small>Nilai UTS/UAS</small></span></button>
+          </div>
+          <div class="alur-ket" id="alur-ket" aria-live="polite">
+            <p data-k="0"><b>Siswa mengerjakan.</b> Kuis dikerjakan dari HP dengan pewaktu. Jawaban tersimpan sendiri selama mengerjakan, dan tetap terkirim kalau waktu habis.</p>
+            <p data-k="1" hidden><b>Dinilai.</b> Pilihan ganda dinilai otomatis di server begitu kuis dikirim. Soal esai dan lampiran jawaban dinilai guru.</p>
+            <p data-k="2" hidden><b>Rekap mapel.</b> Guru mapel menghitung nilai ulangan harian, UTS, dan UAS setiap siswa dalam satu tabel.</p>
+            <p data-k="3" hidden><b>Wali kelas.</b> Rekap mapel dikirim ke wali kelas, yang menggabungkan semua mapel jadi satu buku rekap.</p>
+            <p data-k="4" hidden><b>Ekspor Excel.</b> Rekap nilai bisa diekspor ke Excel kalau guru butuh salinannya di luar aplikasi.</p>
+            <p data-k="5" hidden><b>Prediksi.</b> Perkiraan nilai UTS/UAS dari nilai harian, untuk melihat siapa yang perlu didampingi. Hanya perkiraan, bukan penilaian akhir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= Ruang guru (layar asli aplikasi) ================= -->
     <section class="bagian ruang-guru" id="ruang-guru">
+      <div class="intip-tepi" id="intip-guru" aria-hidden="true"><img src="/aset/kiko_kagum.png?v=2" alt="" width="110" height="110" loading="lazy"></div>
       <div class="wadah">
         <div class="kepala muncul" style="margin-bottom: 40px;">
           <h2 class="judul">Rekap nilai tanpa salin-tempel Excel.</h2>
@@ -1112,9 +1292,10 @@
 
     <!-- ================= Tanya jawab ================= -->
     <section class="bagian" id="tanya-jawab">
-      <div class="wadah">
-        <div class="kepala muncul">
+      <div class="wadah faq-editorial">
+        <div class="sisi muncul">
           <h2 class="judul">Tanya jawab</h2>
+          <p class="redup">Pertanyaan yang paling sering masuk. Belum terjawab? <a href="#kontak">Hubungi saya</a>.</p>
         </div>
         <div class="faq muncul">
           <details>
@@ -1639,6 +1820,9 @@
       var panggung = cerita.querySelector('.cerita-panggung'), miring = cerita.querySelector('.miring3d'), hp = document.getElementById('hp-cerita');
       var langkah = [].slice.call(cerita.querySelectorAll('.langkah-fitur')), grup = [].slice.call(cerita.querySelectorAll('.anotasi-grup'));
       var titik = [].slice.call(cerita.querySelectorAll('.titik-langkah i')), lapis = {}, aktif = -1;
+      var angka = document.getElementById('angka-panggung'), maskot = document.getElementById('maskot-panggung'), maskotImg = maskot.querySelector('img');
+      // muat dulu semua ekspresi agar pergantian tidak berkedip
+      langkah.forEach(function (el) { var im = new Image(); im.src = '/aset/kiko_' + (el.dataset.maskot || 'pikir') + '.png?v=2'; });
       [].forEach.call(hp.querySelectorAll('.lapis'), function (img) { lapis[img.dataset.layar] = img; });
       function setel(i) {
         if (i === aktif) return;
@@ -1652,6 +1836,13 @@
         hp.style.setProperty('--status-teks', d.statusTeks || '#2E1E17');
         miring.style.setProperty('--sudut', d.sudut + 'deg');
         panggung.style.setProperty('--warna-cahaya', d.warna);
+        panggung.dataset.nada = i;
+        angka.textContent = ('0' + (i + 1)).slice(-2);
+        var src = '/aset/kiko_' + (d.maskot || 'pikir') + '.png?v=2';
+        if (maskotImg.getAttribute('src') !== src) {
+          maskotImg.setAttribute('src', src);
+          if (!hematGerak) { maskot.classList.remove('muncul-maskot'); void maskot.offsetWidth; maskot.classList.add('muncul-maskot'); }
+        }
         if (gantiGambar && !hematGerak) { hp.classList.remove('ganti'); void hp.offsetWidth; hp.classList.add('ganti'); }
         var mulai = function () { geserLayar(img, +d.dari, +d.ke, 7000); };
         if (img.complete) mulai(); else img.addEventListener('load', mulai, { once: true });
@@ -1667,6 +1858,81 @@
       }
       setel(0);
       ikutKursor(panggung, miring, 16);
+    })();
+
+    // Alur nilai: garis antar langkah digambar dari posisi kotak, lalu titik oranye mengalir di atasnya.
+    (function () {
+      var akar = document.getElementById('alur-nilai'); if (!akar) return;
+      var graf = akar.querySelector('.alur-graf'), svg = graf.querySelector('svg'), NS = 'http://www.w3.org/2000/svg';
+      var gDasar = svg.querySelector('.dasar'), gNyala = svg.querySelector('.nyala'), gAlir = svg.querySelector('.alir');
+      var simpul = [].slice.call(graf.querySelectorAll('.simpul')), ket = [].slice.call(akar.querySelectorAll('.alur-ket p'));
+      // [dari, ke, mulai, selesai] dalam satu putaran (0..1)
+      var SISI = [[0, 1, 0.04, 0.24], [1, 2, 0.26, 0.46], [2, 3, 0.48, 0.70], [2, 4, 0.52, 0.74], [2, 5, 0.56, 0.78]];
+      var NYALA = [0, 0.24, 0.46, 0.70, 0.74, 0.78], PUTARAN = 5200;
+      var garis = [];
+      function buat(tag, kelas, induk) { var el = document.createElementNS(NS, tag); el.setAttribute('class', kelas); induk.appendChild(el); return el; }
+      SISI.forEach(function () {
+        var g = { dasar: buat('path', 'jalur-dasar', gDasar), nyala: buat('path', 'jalur-nyala', gNyala) };
+        g.halo = buat('circle', 'halo-alir', gAlir); g.halo.setAttribute('r', 11);
+        g.titik = buat('circle', 'titik-alir', gAlir); g.titik.setAttribute('r', 5.5);
+        garis.push(g);
+      });
+      function gambar() {
+        var b0 = graf.getBoundingClientRect();
+        SISI.forEach(function (s, i) {
+          var a = simpul[s[0]].getBoundingClientRect(), b = simpul[s[1]].getBoundingClientRect(), d;
+          if (b.left >= a.right - 4) { // mendatar
+            var x1 = a.right - b0.left, y1 = a.top + a.height / 2 - b0.top, x2 = b.left - b0.left, y2 = b.top + b.height / 2 - b0.top, mx = (x1 + x2) / 2;
+            d = 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2;
+          } else { // menurun
+            var x1v = a.left + a.width / 2 - b0.left, y1v = a.bottom - b0.top, x2v = b.left + b.width / 2 - b0.left, y2v = b.top - b0.top, my = (y1v + y2v) / 2;
+            d = 'M' + x1v + ' ' + y1v + ' C' + x1v + ' ' + my + ' ' + x2v + ' ' + my + ' ' + x2v + ' ' + y2v;
+          }
+          var g = garis[i];
+          g.dasar.setAttribute('d', d); g.nyala.setAttribute('d', d);
+          g.pjg = g.nyala.getTotalLength();
+          g.nyala.style.strokeDasharray = g.pjg;
+          g.nyala.style.strokeDashoffset = hematGerak ? 0 : g.pjg;
+        });
+        if (hematGerak) { gAlir.style.display = 'none'; simpul.forEach(function (el) { el.classList.add('nyala'); }); }
+      }
+      function bingkai(t) {
+        var pudar = t > 0.88 ? 1 - (t - 0.88) / 0.12 : 1;
+        gNyala.style.opacity = pudar;
+        SISI.forEach(function (s, i) {
+          var g = garis[i], p = Math.max(0, Math.min(1, (t - s[2]) / (s[3] - s[2])));
+          g.nyala.style.strokeDashoffset = g.pjg * (1 - p);
+          var tampak = p > 0 && p < 1;
+          g.titik.style.opacity = g.halo.style.opacity = tampak ? '' : 0;
+          if (tampak) {
+            var q = g.nyala.getPointAtLength(g.pjg * p);
+            g.titik.setAttribute('cx', q.x); g.titik.setAttribute('cy', q.y);
+            g.halo.setAttribute('cx', q.x); g.halo.setAttribute('cy', q.y);
+          }
+        });
+        simpul.forEach(function (el, k) { var on = t >= NYALA[k] && t < 0.9; if (el.classList.contains('nyala') !== on) el.classList.toggle('nyala', on); });
+      }
+      var jalan = false, t0 = 0;
+      function putar(now) { if (!jalan) return; bingkai(((now - t0) % PUTARAN) / PUTARAN); requestAnimationFrame(putar); }
+      function pilih(k) {
+        simpul.forEach(function (el, i) { el.classList.toggle('pilih', i === k); });
+        ket.forEach(function (p, i) { var on = i === k; if (on && p.hidden) { p.classList.remove('ganti-ket'); void p.offsetWidth; p.classList.add('ganti-ket'); } p.hidden = !on; });
+      }
+      simpul.forEach(function (el, k) {
+        el.addEventListener('pointerenter', function () { pilih(k); });
+        el.addEventListener('focus', function () { pilih(k); });
+        el.addEventListener('click', function () { pilih(k); });
+      });
+      gambar();
+      window.addEventListener('resize', gambar);
+      if (window.ResizeObserver) new ResizeObserver(gambar).observe(graf);
+      if (!hematGerak && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          var lihat = es[0].isIntersecting;
+          if (lihat && !jalan) { jalan = true; t0 = performance.now(); requestAnimationFrame(putar); }
+          if (!lihat) jalan = false;
+        }, { threshold: 0.25 }).observe(akar);
+      }
     })();
 
     // Ruang guru: carousel tiga HP 3D (klik, geser, tombol, atau berganti sendiri).
@@ -1687,6 +1953,9 @@
         });
         tab.forEach(function (b, i) { b.setAttribute('aria-selected', i === aktif ? 'true' : 'false'); });
         ket.forEach(function (p, i) { p.classList.toggle('aktif', i === aktif); });
+        var intip = document.getElementById('intip-guru');
+        if (intip && !hematGerak && tata.sudah) { intip.classList.remove('lompat'); void intip.offsetWidth; intip.classList.add('lompat'); }
+        tata.sudah = true;
         var img = kartu[aktif].querySelector('.lapis');
         var mulai = function () { geserLayar(img, 0, 0.32, 9000); };
         if (img.complete) mulai(); else img.addEventListener('load', mulai, { once: true });
