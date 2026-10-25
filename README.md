@@ -66,7 +66,7 @@ Email reset berisi **kode** (diketik di layar *Masukkan Kode*, bisa dari perangk
 | Reset Password | `reset_password.html` | `{{ .Token }} adalah kode verifikasi Kuisin-mu` |
 | Confirm signup | `confirmation.html` | `Aktifkan akun Kuisin-mu` |
 
-Folder [`situs-konfirmasi/`](situs-konfirmasi/) di-deploy otomatis ke Vercel di domain `https://www.kuisinku.my.id` (Root Directory = `situs-konfirmasi`; DNS di IDCloudHost) setiap kali `main` di-push. Halaman utamanya dipakai sebagai **Site URL** Supabase (konfirmasi email), dan `/salin/` dipakai tombol **Salin Kode** di email reset.
+Folder [`situs-konfirmasi/`](situs-konfirmasi/) di-deploy otomatis ke Vercel di domain `https://www.kuisin.my.id` (Root Directory = `situs-konfirmasi`; DNS di Rumahweb) setiap kali `main` di-push. Halaman utamanya dipakai sebagai **Site URL** Supabase (konfirmasi email), dan `/salin/` dipakai tombol **Salin Kode** di email reset.
 
 Pengaturan yang harus cocok dengan teks template (**Authentication → Sign In / Providers → Email**): **Email OTP length = 6**, **Email OTP expiration = 900** detik (15 menit). Email dikirim lewat SMTP sendiri (Gmail + App Password) di **Authentication → Emails → SMTP Settings**.
 
@@ -88,7 +88,7 @@ flutter run \
 bash tool/rilis_apk.sh
 ```
 
-Skrip ini membuat APK rilis (nama versi dari `pubspec.yaml`, nomor build = jumlah commit Git sehingga selalu naik), menyalinnya ke `situs-konfirmasi/unduh/kuisin.apk`, dan memperbarui tulisan versi di halaman utama. Uji dulu di HP sungguhan (`adb install -r …`), lalu commit & push; Vercel menayangkannya di `https://www.kuisinku.my.id/unduh/kuisin.apk`.
+Skrip ini membuat APK rilis (nama versi dari `pubspec.yaml`, nomor build = jumlah commit Git sehingga selalu naik), menyalinnya ke `situs-konfirmasi/unduh/kuisin.apk`, dan memperbarui tulisan versi di halaman utama. Uji dulu di HP sungguhan (`adb install -r …`), lalu commit & push; Vercel menayangkannya di `https://www.kuisin.my.id/unduh/kuisin.apk`.
 
 **Kunci tanda tangan rilis.** APK ditandatangani keystore di luar repo (`C:\Users\TUF\kuisin-kunci\kuisin-rilis.jks`); lokasi dan sandinya ada di `android/key.properties` (tidak di-commit). **Cadangkan folder `kuisin-kunci` di tempat aman.** Bila kunci ini hilang, versi baru tidak bisa memperbarui aplikasi yang sudah terpasang: semua siswa harus menghapus Kuisin dulu. Build rilis sengaja gagal bila `key.properties` tidak ada.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build APK rilis dan siapkan untuk situs (www.kuisinku.my.id/unduh/kuisin.apk).
+# Build APK rilis dan siapkan untuk situs (www.kuisin.my.id/unduh/kuisin.apk).
 #
 #   bash tool/rilis_apk.sh
 #

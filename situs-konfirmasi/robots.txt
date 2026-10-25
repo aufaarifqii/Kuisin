@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.kuisinku.my.id/sitemap.xml
+Sitemap: https://www.kuisin.my.id/sitemap.xml
