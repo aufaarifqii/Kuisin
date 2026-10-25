@@ -29,6 +29,17 @@
       ],
       "destination": "https://www.kuisin.my.id/$1",
       "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?kuisinku\\.my\\.id"
+        }
+      ],
+      "destination": "https://www.kuisin.my.id/$1",
+      "permanent": true
     }
   ]
 }
