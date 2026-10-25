@@ -42,7 +42,7 @@ class KikoView extends StatelessWidget {
       semanticLabel: 'Maskot ${mood.name}',
     );
     if (!animate) return img;
-    return PopIn(
+    return PopIn(always: true,
       delay: const Duration(milliseconds: 150),
       child: Bob(child: img),
     );

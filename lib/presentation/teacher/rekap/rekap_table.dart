@@ -275,7 +275,7 @@ class _RekapTableState extends State<RekapTable> {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 10,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w800,
                   letterSpacing: .3,
                   color: context.warna.aksenTeks,
                 ),
@@ -399,7 +399,7 @@ class _RekapTableState extends State<RekapTable> {
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
           fontSize: 10.5,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w800,
           letterSpacing: .3,
           color: context.warna.aksenTeks,
         ),
@@ -481,7 +481,7 @@ class _Teks extends StatelessWidget {
         style: TextStyle(
           height: maxBaris > 1 ? 1.15 : null,
           fontSize: ukuran ?? (kepala ? 11 : 12),
-          fontWeight: kepala || tebal ? FontWeight.w900 : FontWeight.w600,
+          fontWeight: kepala || tebal ? FontWeight.w800 : FontWeight.w600,
           letterSpacing: kepala ? .3 : 0,
           color: warna ?? (kepala ? context.warna.aksenTeks : context.warna.teks),
         ),

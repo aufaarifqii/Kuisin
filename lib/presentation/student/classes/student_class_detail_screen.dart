@@ -69,7 +69,7 @@ class StudentClassDetailScreen extends ConsumerWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [context.warna.aksenLembut, context.warna.latar],
+            colors: [context.warna.latar, context.warna.latar],
             stops: [0, 0.32],
           ),
         ),
@@ -125,7 +125,7 @@ class StudentClassDetailScreen extends ConsumerWidget {
                               classRoom?.name ?? 'Detail Kelas',
                               style: const TextStyle(
                                 fontSize: 28,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w800,
                                 color: Colors.white,
                               ),
                             ),
@@ -174,7 +174,7 @@ class StudentClassDetailScreen extends ConsumerWidget {
               alignment: Alignment.centerLeft,
               child: Text(
                 'Mata Pelajaran & Kuis',
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
               ),
             ),
           ),
@@ -195,7 +195,7 @@ class StudentClassDetailScreen extends ConsumerWidget {
                               'Belum ada Mata Pelajaran',
                               style: TextStyle(
                                 fontSize: 17,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
                             Gap(6),
@@ -363,7 +363,7 @@ class _SubjectCardState extends ConsumerState<_SubjectCard> {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontSize: 16,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
                         Text(

@@ -45,7 +45,7 @@ Future<void> tampilkanAkun(
                     nama.isNotEmpty ? nama.characters.first.toUpperCase() : '?',
                     style: const TextStyle(
                       fontSize: 22,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w800,
                       color: AppColors.primary,
                     ),
                   ),
@@ -59,7 +59,7 @@ Future<void> tampilkanAkun(
                         nama,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                       ),
                       Text(
                         email,
@@ -142,7 +142,7 @@ Future<void> _pilihTampilan(BuildContext context) {
               children: [
                 const Text(
                   'Tampilan',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                 ),
                 const Gap(12),
                 for (final (mode, ikon, label) in pilihan) ...[
@@ -353,7 +353,7 @@ Future<void> _gantiSandi(BuildContext context, String email) async {
               sibuk = false;
               galat = e.message.contains('different from the old')
                   ? 'Kata sandi baru harus berbeda dari yang lama.'
-                  : 'Kata sandi terlalu lemah. Gunakan minimal 8 karakter berisi huruf dan angka.';
+                  : 'Kata sandi terlalu lemah. Gunakan minimal 8 karakter berisi huruf kecil, huruf besar, dan angka.';
             });
           } catch (e) {
             setDialog(() {
@@ -395,7 +395,7 @@ Future<void> _gantiSandi(BuildContext context, String email) async {
                   KuisinTextField(
                     controller: baruCtrl,
                     label: 'Kata Sandi Baru',
-                    hint: 'Min. 8 karakter, huruf & angka',
+                    hint: 'Min. 8 karakter, huruf besar, kecil & angka',
                     obscureText: sembunyi,
                     prefixIcon: Icons.lock_reset_outlined,
                     textInputAction: TextInputAction.next,

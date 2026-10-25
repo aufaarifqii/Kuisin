@@ -213,7 +213,7 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
                     'Masukkan Kode',
                     style: TextStyle(
                       fontSize: 22,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w800,
                       color: Colors.white,
                     ),
                   ),
@@ -283,7 +283,7 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 20,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
                 const Gap(6),
@@ -328,14 +328,14 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
                     ],
                     style: const TextStyle(
                       fontSize: 26,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w800,
                       letterSpacing: 6,
                     ),
                     decoration: InputDecoration(
                       hintText: _isClass ? 'A8K9X2' : 'BI0LOG1',
                       hintStyle: TextStyle(
                         fontSize: 26,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w800,
                         letterSpacing: 6,
                         color: context.tepiNada(const Color(0xFFD9C9BA)),
                       ),
@@ -424,7 +424,7 @@ class _CodeEntryScreenState extends ConsumerState<CodeEntryScreen> {
                               : (_foundQuiz?.title ?? 'Kuis'),
                           style: const TextStyle(
                             fontSize: 16,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
                         if (!_isClass && _foundQuiz != null) ...[

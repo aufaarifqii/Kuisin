@@ -168,7 +168,7 @@ class AttemptResultScreen extends ConsumerWidget {
                                   alignment: Alignment.center,
                                   children: [
                                     _dot(96, const Color(0x59FFFFFF)),
-                                    PopIn(
+                                    PopIn(always: true,
                                       delay:
                                           const Duration(milliseconds: 100),
                                       duration:
@@ -182,20 +182,20 @@ class AttemptResultScreen extends ConsumerWidget {
                                 ),
                               ),
                               const Gap(2),
-                              FadeUp(
+                              FadeUp(always: true,
                                 delay: const Duration(milliseconds: 400),
                                 child: Text(
                                   title,
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
                                     fontSize: 21,
-                                    fontWeight: FontWeight.w900,
+                                    fontWeight: FontWeight.w800,
                                     color: Colors.white,
                                     height: 1.25,
                                   ),
                                 ),
                               ),
-                              FadeUp(
+                              FadeUp(always: true,
                                 delay: const Duration(milliseconds: 550),
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(
@@ -229,12 +229,12 @@ class AttemptResultScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (isGraded)
-                  FadeUp(
+                  FadeUp(always: true,
                     delay: const Duration(milliseconds: 500),
                     child: _ScoreCard(percentage: percentage),
                   )
                 else
-                  FadeUp(
+                  FadeUp(always: true,
                     delay: const Duration(milliseconds: 500),
                     child: _PendingCard(isPending: isPending),
                   ),
@@ -244,7 +244,7 @@ class AttemptResultScreen extends ConsumerWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: FadeUp(
+                      child: FadeUp(always: true,
                         delay: const Duration(milliseconds: 900),
                         child: _StatTile(
                           icon: Icons.repeat_rounded,
@@ -259,7 +259,7 @@ class AttemptResultScreen extends ConsumerWidget {
                     ),
                     const Gap(10),
                     Expanded(
-                      child: FadeUp(
+                      child: FadeUp(always: true,
                         delay: const Duration(milliseconds: 1050),
                         child: _StatTile(
                           icon: Icons.timer_outlined,
@@ -274,7 +274,7 @@ class AttemptResultScreen extends ConsumerWidget {
                     ),
                     const Gap(10),
                     Expanded(
-                      child: FadeUp(
+                      child: FadeUp(always: true,
                         delay: const Duration(milliseconds: 1200),
                         child: _StatTile(
                           icon: Icons.star_rounded,
@@ -293,7 +293,7 @@ class AttemptResultScreen extends ConsumerWidget {
                 ),
                 const Gap(12),
 
-                FadeUp(
+                FadeUp(always: true,
                   delay: const Duration(milliseconds: 1350),
                   child: Wrap(
                     spacing: 8,
@@ -333,7 +333,7 @@ class AttemptResultScreen extends ConsumerWidget {
                 ),
                 const Gap(20),
 
-                FadeUp(
+                FadeUp(always: true,
                   delay: const Duration(milliseconds: 1500),
                   child: Button3D(
                     label: 'Kembali ke Beranda',
@@ -444,7 +444,7 @@ class _StatTile extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 17,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w800,
               height: 1.2,
               color: fg,
             ),
@@ -517,7 +517,7 @@ class _ScoreCard extends StatelessWidget {
                         percentage == null ? '—' : '${v.round()}',
                         style: const TextStyle(
                           fontSize: 30,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w800,
                           height: 1,
                         ),
                       ),
@@ -543,7 +543,7 @@ class _ScoreCard extends StatelessWidget {
                 Row(
                   children: [
                     for (var i = 0; i < 3; i++)
-                      PopIn(
+                      PopIn(always: true,
                         delay: Duration(milliseconds: 1100 + i * 300),
                         child: AppIcon(
                           Icons.star_rounded,
@@ -556,7 +556,7 @@ class _ScoreCard extends StatelessWidget {
                   ],
                 ),
                 const Gap(8),
-                PopIn(
+                PopIn(always: true,
                   delay: const Duration(milliseconds: 1900),
                   child: _Chip(
                     icon: passed

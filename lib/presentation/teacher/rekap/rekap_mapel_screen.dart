@@ -209,7 +209,7 @@ class _BelumAdaMapel extends StatelessWidget {
             Gap(14),
             Text(
               'Belum ada mata pelajaran',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
             ),
             Gap(6),
             Text(
@@ -246,11 +246,10 @@ class _PilihMapel extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'MATA PELAJARAN',
+          'Mata pelajaran',
           style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w800,
-            letterSpacing: .6,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
             color: context.warna.teksKedua,
           ),
         ),

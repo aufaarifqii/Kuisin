@@ -184,11 +184,10 @@ class _Judul extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Text(
-        teks.toUpperCase(),
+        teks,
         style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w800,
-          letterSpacing: .6,
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
           color: context.warna.teksKedua,
         ),
       ),
@@ -213,15 +212,13 @@ class _Pengantar extends StatelessWidget {
       padding: EdgeInsets.all(16),
       child: Row(
         children: [
-          KikoView(mood: KikoMood.pikir, size: 60, animate: false),
-          Gap(12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Siapa yang perlu dibantu?',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
                 ),
                 Gap(4),
                 Text(
@@ -252,7 +249,7 @@ class _KolomKkm extends StatelessWidget {
         onChanged: (_) => onDiubah?.call(),
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
         decoration: InputDecoration(
           labelText: 'KKM',
           isDense: true,
@@ -283,7 +280,7 @@ class _Mulai extends StatelessWidget {
         children: [
           const Text(
             'Ayo mulai',
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900),
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
           ),
           const Gap(4),
           Text(
@@ -468,7 +465,7 @@ class _BelumBisaMenebak extends StatelessWidget {
           const Text(
             'Belum bisa menebak nilai',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900),
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
           ),
           const Gap(6),
           Text(
@@ -497,7 +494,7 @@ class _BelumAdaNilai extends StatelessWidget {
           Text(
             'Belum ada nilai harian',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900),
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
           ),
           Gap(6),
           Text(
@@ -532,7 +529,7 @@ class _RingkasanStatus extends StatelessWidget {
             children: [
               Text(
                 '${jumlah[s]}',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: teks),
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: teks),
               ),
               Text(
                 s.label,
@@ -595,7 +592,7 @@ class _KartuSiswa extends StatelessWidget {
                 nilai == null ? '–' : nilai.round().toString(),
                 style: TextStyle(
                   fontSize: 18,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w800,
                   color: sorot && nilai != null && nilai < kkm ? _merah : context.warna.teks,
                 ),
               ),
@@ -620,7 +617,7 @@ class _KartuSiswa extends StatelessWidget {
                   siswa.fullName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900),
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
                 ),
               ),
               const Gap(8),
@@ -827,7 +824,7 @@ class _DetailTeknis extends StatelessWidget {
           shape: const RoundedRectangleBorder(),
           title: const Text(
             'Detail teknis (untuk laporan)',
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
           ),
           subtitle: Text(
             'Empat algoritma ML: kegunaan masing-masing, data latih, dan '
@@ -961,7 +958,7 @@ class _BagianAlgoritma extends StatelessWidget {
                   '$nomor',
                   style: const TextStyle(
                     fontSize: 12,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     color: Colors.white,
                   ),
                 ),
@@ -970,7 +967,7 @@ class _BagianAlgoritma extends StatelessWidget {
               Expanded(
                 child: Text(
                   nama,
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900),
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
                 ),
               ),
             ],
@@ -1023,7 +1020,7 @@ class _BarisMetrik extends StatelessWidget {
                     _persen(v),
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w800,
                       color: context.warna.aksenTeks,
                     ),
                   ),
@@ -1066,7 +1063,7 @@ class _Matriks extends StatelessWidget {
                   '$n',
                   style: TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     color: benar ? context.teksNada(const Color(0xFF059669)) : _merah,
                   ),
                 ),
@@ -1116,7 +1113,7 @@ class _Matriks3 extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 11.5,
-                fontWeight: tebal ? FontWeight.w900 : FontWeight.w700,
+                fontWeight: tebal ? FontWeight.w800 : FontWeight.w700,
               ),
             ),
           ),
@@ -1155,7 +1152,7 @@ class _KartuRegresi extends StatelessWidget {
                 nilai,
                 style: TextStyle(
                   fontSize: 20,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w800,
                   color: context.warna.aksenTeks,
                 ),
               ),
@@ -1261,7 +1258,7 @@ class _BarisBobot extends StatelessWidget {
               '${bobot > 0 ? '+' : ''}${_koma(bobot)}',
               style: TextStyle(
                 fontSize: 12,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w800,
                 color: warna,
               ),
             ),
@@ -1299,7 +1296,7 @@ class _KataPenentu extends StatelessWidget {
               TextSpan(children: [
                 TextSpan(
                   text: '${label[i]}: ',
-                  style: const TextStyle(fontWeight: FontWeight.w900),
+                  style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
                 TextSpan(text: kata[i].join(', ')),
               ]),

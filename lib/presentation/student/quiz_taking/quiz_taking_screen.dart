@@ -93,7 +93,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 20,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     color: darks[level],
                   ),
                 ),
@@ -353,7 +353,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
         backgroundColor: Colors.transparent,
         elevation: 0,
         insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-        child: PopIn(
+        child: PopIn(always: true,
           child: Stack(
             clipBehavior: Clip.none,
             alignment: Alignment.topCenter,
@@ -378,7 +378,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             fontSize: 22,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w800,
                             height: 1.3),
                       ),
                       const Gap(2),
@@ -410,7 +410,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                   style: TextStyle(
                                     fontSize: 44,
                                     height: 1,
-                                    fontWeight: FontWeight.w900,
+                                    fontWeight: FontWeight.w800,
                                     color: context.warna.aksenTeks,
                                   ),
                                 ),
@@ -483,7 +483,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                             for (var k = 0;
                                 k < unanswered.length && k < shown;
                                 k++)
-                              PopIn(
+                              PopIn(always: true,
                                 delay: Duration(milliseconds: 200 + 80 * k),
                                 child: GestureDetector(
                                   onTap: () => Navigator.pop(ctx, unanswered[k]),
@@ -648,7 +648,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
             Expanded(
               child: Text(
                 'Mode Anti-Kecurangan',
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
               ),
             ),
           ],
@@ -695,7 +695,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
               Gap(12),
               Text(
                 'Menyiapkan soal...',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
               ),
             ],
           ),
@@ -765,7 +765,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                 Expanded(
                   child: Text(
                     'Mode Anti-Kecurangan',
-                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
                   ),
                 ),
               ],
@@ -794,7 +794,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [context.warna.aksenLembut, context.warna.latar],
+                  colors: [context.warna.latar, context.warna.latar],
                   stops: [0, 0.3],
                 ),
               ),
@@ -1106,11 +1106,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'JAWABANMU',
+                                  'Jawabanmu',
                                   style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 0.7,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
                                     color: context.warna.teksKedua,
                                   ),
                                 ),
@@ -1301,7 +1300,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                         'Mengirim jawabanmu...',
                         style: TextStyle(
                           fontSize: 18,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w800,
                           color: context.warna.teks,
                         ),
                       ),
@@ -1338,11 +1337,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
       children: [
         if (currentAttachments.isNotEmpty) ...[
           Text(
-            'FILE TERLAMPIR',
+            'File terlampir',
             style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.7,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
               color: context.warna.teksKedua,
             ),
           ),
@@ -1453,11 +1451,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
 
         if (currentAttachments.length < 10) ...[
           Text(
-            'LAMPIRAN (OPSIONAL)',
+            'Lampiran (opsional)',
             style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.7,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
               color: context.warna.teksKedua,
             ),
           ),

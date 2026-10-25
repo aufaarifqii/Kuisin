@@ -101,7 +101,7 @@ class _IconPickerSheetState extends State<_IconPickerSheet> {
           const Gap(14),
           Text(
             widget.title,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
           ),
           const Gap(2),
           Text(
@@ -245,11 +245,10 @@ class IconPickerField extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    label.toUpperCase(),
+                    label,
                     style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: .6,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
                       color: context.warna.teksKedua,
                     ),
                   ),

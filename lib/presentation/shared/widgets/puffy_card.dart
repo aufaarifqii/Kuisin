@@ -34,7 +34,7 @@ class PuffyCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: shadowColor ?? context.warna.bayanganKartu,
-            offset: const Offset(0, 4),
+            offset: const Offset(0, 2),
           ),
         ],
       ),

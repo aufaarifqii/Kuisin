@@ -384,7 +384,7 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                                       : Text(label,
                                           style: TextStyle(
                                               fontSize: 16,
-                                              fontWeight: FontWeight.w900,
+                                              fontWeight: FontWeight.w800,
                                               color: context.warna.aksenTeks)),
                                 ),
                               ),

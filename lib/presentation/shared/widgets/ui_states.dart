@@ -226,7 +226,7 @@ class _FullLoadingState extends State<FullLoading>
             Text(
               widget.title,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
             ),
             const Gap(4),
             Text(
@@ -368,7 +368,7 @@ class _ErrorStateState extends State<ErrorState> {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
           ),
           const Gap(6),
           Text(

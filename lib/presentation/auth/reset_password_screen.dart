@@ -69,7 +69,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             ? 'Kata sandi baru harus berbeda dari yang lama.'
             : e.message.toLowerCase().contains('password')
                 ? 'Kata sandi terlalu lemah. Gunakan minimal 8 karakter '
-                    'berisi huruf dan angka.'
+                    'berisi huruf kecil, huruf besar, dan angka.'
                 : 'Sesi reset sudah habis. Minta kode baru dari halaman masuk.';
       });
     } catch (_) {
@@ -110,7 +110,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   const Text(
                     'Buat Kata Sandi Baru',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
                   ),
                   const Gap(6),
                   Text(
@@ -126,7 +126,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   KuisinTextField(
                     controller: _passwordCtrl,
                     label: 'Kata Sandi Baru',
-                    hint: 'Min. 8 karakter, huruf & angka',
+                    hint: 'Min. 8 karakter, huruf besar, kecil & angka',
                     obscureText: _obscure,
                     textInputAction: TextInputAction.next,
                     prefixIcon: Icons.lock_outline,

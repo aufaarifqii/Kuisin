@@ -36,7 +36,7 @@ class QuizAnalyticsScreen extends ConsumerWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [context.warna.aksenLembut, context.warna.latar],
+            colors: [context.warna.latar, context.warna.latar],
             stops: [0, 0.25],
           ),
         ),
@@ -66,7 +66,7 @@ class QuizAnalyticsScreen extends ConsumerWidget {
                             'Belum ada data analitik',
                             style: TextStyle(
                               fontSize: 18,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w800,
                             ),
                           ),
                           Gap(6),
@@ -182,7 +182,7 @@ class QuizAnalyticsScreen extends ConsumerWidget {
                                           '${i + 1}',
                                           style: const TextStyle(
                                             fontSize: 12,
-                                            fontWeight: FontWeight.w900,
+                                            fontWeight: FontWeight.w800,
                                             color: Colors.white,
                                           ),
                                         ),
@@ -233,7 +233,7 @@ class QuizAnalyticsScreen extends ConsumerWidget {
                                         '${item.accuracyPercentage.round()}%',
                                         style: TextStyle(
                                           fontSize: 15,
-                                          fontWeight: FontWeight.w900,
+                                          fontWeight: FontWeight.w800,
                                           color: accent,
                                         ),
                                       ),
@@ -435,23 +435,25 @@ class _SummaryCard extends StatelessWidget {
   const _SummaryCard({required this.analytics});
   final QuizAnalytics analytics;
 
-  Widget _mini(String label, String value, Color bg, Color border, Color fg) =>
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: border, width: 2),
-        ),
+  Widget _mini(BuildContext context, String label, String value, Color bg,
+          Color border, Color fg) =>
+      // Aturan visual v3.1: tanpa kotak warna, warna cukup di angka.
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(label,
                 style: TextStyle(
-                    fontSize: 11, fontWeight: FontWeight.w700, color: fg)),
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: context.warna.teksKedua)),
             Text(value,
-                style: const TextStyle(
-                    fontSize: 20, fontWeight: FontWeight.w900, height: 1.2)),
+                style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    height: 1.2,
+                    color: fg)),
           ],
         ),
       );
@@ -493,7 +495,7 @@ class _SummaryCard extends StatelessWidget {
                     Text(avgText,
                         style: const TextStyle(
                             fontSize: 26,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w800,
                             height: 1)),
                     Text('rata-rata',
                         style: TextStyle(
@@ -512,7 +514,7 @@ class _SummaryCard extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: _mini(
+                      child: _mini(context,
                           'Lulus',
                           '${analytics.passingRate.round()}%',
                           context.latarNada(const Color(0xFFD1FAE5)),
@@ -521,7 +523,7 @@ class _SummaryCard extends StatelessWidget {
                     ),
                     const Gap(8),
                     Expanded(
-                      child: _mini(
+                      child: _mini(context,
                           'Tertinggi',
                           '${analytics.highestScore.round()}',
                           context.latarNada(const Color(0xFFFFF3CD)),
@@ -533,7 +535,7 @@ class _SummaryCard extends StatelessWidget {
                 const Gap(8),
                 SizedBox(
                   width: double.infinity,
-                  child: _mini(
+                  child: _mini(context,
                       'Terendah',
                       '${analytics.lowestScore.round()}',
                       context.latarNada(const Color(0xFFFEE2E2)),
@@ -586,7 +588,7 @@ class _Podium extends StatelessWidget {
               name[0].toUpperCase(),
               style: TextStyle(
                 fontSize: first ? 18 : 15,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w800,
                 color: first ? const Color(0xFF1A1200) : context.warna.aksenTeks,
               ),
             ),
@@ -618,7 +620,7 @@ class _Podium extends StatelessWidget {
                       '${st.percentage.round()}',
                       style: TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w800,
                         color: textColor,
                       ),
                     )
@@ -634,19 +636,15 @@ class _Podium extends StatelessWidget {
   Widget build(BuildContext context) {
     StudentAttemptSummary? at(int i) => i < students.length ? students[i] : null;
     return PuffyCard(
-      color: context.warna.aksenLembut,
-      borderColor: context.warna.tepiAksen,
-      shadowColor: context.tepiNada(const Color(0xFFFFC79B)),
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'PERINGKAT TERATAS',
+            'Peringkat teratas',
             style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              letterSpacing: .6,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
               color: context.teksNada(const Color(0xFF4A1C00)),
             ),
           ),
@@ -702,7 +700,7 @@ class _SectionTitle extends StatelessWidget {
                 title,
                 style: const TextStyle(
                   fontSize: 15,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
               Text(
@@ -764,7 +762,7 @@ class _RankRow extends StatelessWidget {
                   '${rank + 1}',
                   style: TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     color: isTop3 ? Colors.white : context.warna.teksKedua,
                   ),
                 ),
@@ -837,7 +835,7 @@ class _RankRow extends StatelessWidget {
                   '${student.score.round()} (${student.percentage.round()}%)',
                   style: TextStyle(
                     fontSize: 13,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     color: pass ? AppColors.success : AppColors.error,
                   ),
                 ),
@@ -1245,7 +1243,7 @@ class _BarisPercobaan extends StatelessWidget {
                   nama,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w900),
+                  style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
                 ),
               ),
               if (p.perluDicek)

@@ -42,7 +42,7 @@ class TeacherClassListScreen extends ConsumerWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [context.warna.aksenLembut, context.warna.latar],
+            colors: [context.warna.latar, context.warna.latar],
             stops: [0, 0.3],
           ),
         ),
@@ -147,25 +147,6 @@ class _ClassHero extends StatelessWidget {
             ),
           ),
           Positioned(
-            right: -60,
-            top: -70,
-            child: Container(
-              width: 190,
-              height: 190,
-              decoration: const BoxDecoration(
-                color: Color(0x1FFFFFFF),
-                shape: BoxShape.circle,
-              ),
-            ),
-          ),
-          Positioned(
-            right: 8,
-            bottom: 10,
-            child: const Bob(
-              child: KikoView(mood: KikoMood.semangat, size: 96),
-            ),
-          ),
-          Positioned(
             right: 4,
             top: top + 2,
             child: IconButton(
@@ -176,7 +157,7 @@ class _ClassHero extends StatelessWidget {
           ),
           Positioned(
             left: 20,
-            right: 130,
+            right: 60,
             top: top + 20,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -185,7 +166,7 @@ class _ClassHero extends StatelessWidget {
                   'Kelas Saya',
                   style: TextStyle(
                     fontSize: 28,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     color: Colors.white,
                     height: 1.2,
                   ),
@@ -255,7 +236,7 @@ class _EmptyClasses extends StatelessWidget {
             Gap(16),
             Text(
               'Belum ada kelas',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
             ),
             Gap(6),
             Text(
@@ -342,11 +323,9 @@ class _ClassCard extends ConsumerWidget {
     final hasDesc = classRoom.description != null &&
         classRoom.description!.trim().isNotEmpty;
 
+    // Kartu putih; warna kelas cukup di kotak ikon (aturan visual v3.1).
     return PuffyCard(
-      color: tint.card,
-      borderColor: tint.border,
-      shadowColor: tint.shadow,
-      radius: 26,
+      radius: 24,
       padding: const EdgeInsets.all(14),
       onTap: () {
         Navigator.push(
@@ -364,7 +343,7 @@ class _ClassCard extends ConsumerWidget {
             children: [
               KuisinIconBox(
                 iconKey: KuisinIcons.resolve(classRoom.icon, 'users'),
-                bg: context.warna.permukaan,
+                bg: tint.card,
                 fg: tint.icon,
               ),
               const Gap(12),
@@ -376,7 +355,7 @@ class _ClassCard extends ConsumerWidget {
                       classRoom.name,
                       style: const TextStyle(
                         fontSize: 17,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w800,
                         height: 1.3,
                       ),
                       maxLines: 1,
@@ -426,9 +405,9 @@ class _ClassCard extends ConsumerWidget {
                 isOwner ? const Color(0xFFFF6B00) : context.latarNada(const Color(0xFFFFF3CD)),
                 isOwner ? Colors.white : context.teksNada(const Color(0xFF4A3200)),
               ),
-              _chip('${classRoom.studentCount} siswa', context.warna.permukaan,
+              _chip('${classRoom.studentCount} siswa', context.warna.latar,
                   context.teksNada(const Color(0xFF4A1C00))),
-              _chip(classRoom.periode.label, context.warna.permukaan,
+              _chip(classRoom.periode.label, context.warna.latar,
                   context.teksNada(const Color(0xFF4A1C00))),
             ],
           ),
@@ -436,9 +415,9 @@ class _ClassCard extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
             decoration: BoxDecoration(
-              color: context.warna.permukaan,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: tint.border, width: 2),
+              color: context.warna.latar,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: tint.border, width: 1.5),
             ),
             child: Row(
               children: [

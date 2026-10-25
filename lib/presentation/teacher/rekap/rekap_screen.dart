@@ -4,8 +4,6 @@ import 'package:gap/gap.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_icon.dart';
-import '../../shared/widgets/kiko_view.dart';
-import '../../shared/widgets/motion.dart';
 import 'prediksi_screen.dart';
 import 'rekap_kelas_screen.dart';
 import 'rekap_mapel_screen.dart';
@@ -228,20 +226,8 @@ class _Hero extends StatelessWidget {
             ),
           ),
           Positioned(
-            right: -60,
-            top: -70,
-            child: Container(
-              width: 190,
-              height: 190,
-              decoration: const BoxDecoration(
-                color: Color(0x1FFFFFFF),
-                shape: BoxShape.circle,
-              ),
-            ),
-          ),
-          Positioned(
             left: 20,
-            right: 130,
+            right: 60,
             top: MediaQuery.viewPaddingOf(context).top + 28,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -250,7 +236,7 @@ class _Hero extends StatelessWidget {
                   'Rekap Nilai',
                   style: TextStyle(
                     fontSize: 28,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     color: Colors.white,
                     height: 1.2,
                   ),
@@ -265,13 +251,6 @@ class _Hero extends StatelessWidget {
                   ),
                 ),
               ],
-            ),
-          ),
-          const Positioned(
-            right: 8,
-            bottom: 8,
-            child: Bob(
-              child: KikoView(mood: KikoMood.semangat, size: 96),
             ),
           ),
         ],

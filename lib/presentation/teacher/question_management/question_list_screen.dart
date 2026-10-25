@@ -105,94 +105,66 @@ class _QuestionListScreenState extends ConsumerState<QuestionListScreen> {
     final totalPoints = questions.fold<double>(0, (sum, q) => sum + q.points);
     final mcCount = questions.where((q) => q.isMultipleChoice).length;
     final essayCount = questions.length - mcCount;
-    const heroHeight = 196.0;
 
     return Scaffold(
       backgroundColor: context.warna.latar,
       body: Column(
         children: [
-          // Hero
-          Container(
-            height: heroHeight + topInset,
-            width: double.infinity,
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFFFF8A1F), Color(0xFFFF5500)],
-              ),
-              borderRadius: BorderRadius.vertical(bottom: Radius.circular(36)),
-            ),
-            child: Stack(
-              clipBehavior: Clip.none,
+          // Header terang: Kelola Soal adalah layar turunan (aturan visual v3.1)
+          Padding(
+            padding: EdgeInsets.fromLTRB(8, topInset + 6, 20, 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Positioned(
-                  right: -60,
-                  top: -70,
-                  child: Container(
-                    width: 190,
-                    height: 190,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Color(0x1FFFFFFF),
+                Row(
+                  children: [
+                    IconButton(
+                      tooltip: 'Kembali',
+                      onPressed: () => Navigator.maybePop(context),
+                      icon: AppIcon(Icons.arrow_back_rounded,
+                          color: context.warna.teks),
                     ),
-                  ),
-                ),
-                Positioned(
-                  left: 4,
-                  top: topInset + 4,
-                  child: IconButton(
-                    tooltip: 'Kembali',
-                    onPressed: () => Navigator.maybePop(context),
-                    icon: const AppIcon(Icons.arrow_back_rounded,
-                        color: Colors.white),
-                  ),
-                ),
-                Positioned(
-                  left: 24,
-                  top: topInset + 56,
-                  width: 230,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Kelola Soal',
-                        style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                          height: 1.2,
-                        ),
-                      ),
-                      Text(
-                        quizAsync.maybeWhen(
-                          data: (quiz) => quiz.title,
-                          orElse: () => '',
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const Gap(12),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 6,
+                    const Gap(4),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _heroPill('${questions.length} soal'),
-                          _heroPill('${totalPoints.toStringAsFixed(totalPoints.truncateToDouble() == totalPoints ? 0 : 1)} poin'),
+                          const Text(
+                            'Kelola Soal',
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              height: 1.3,
+                            ),
+                          ),
+                          Text(
+                            quizAsync.maybeWhen(
+                              data: (quiz) => quiz.title,
+                              orElse: () => '',
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: context.warna.teksKedua,
+                            ),
+                          ),
                         ],
                       ),
+                    ),
+                  ],
+                ),
+                const Gap(8),
+                Padding(
+                  padding: const EdgeInsets.only(left: 12),
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      _heroPill('${questions.length} soal'),
+                      _heroPill('${totalPoints.toStringAsFixed(totalPoints.truncateToDouble() == totalPoints ? 0 : 1)} poin'),
                     ],
                   ),
-                ),
-                Positioned(
-                  right: 10,
-                  top: topInset + 40,
-                  child: const KikoView(mood: KikoMood.semangat, size: 110),
                 ),
               ],
             ),
@@ -217,7 +189,7 @@ class _QuestionListScreenState extends ConsumerState<QuestionListScreen> {
                   },
                   child: SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(20, 22, 20, 28),
+                    padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -348,15 +320,16 @@ class _QuestionListScreenState extends ConsumerState<QuestionListScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0x33FFFFFF),
+        color: context.warna.permukaan,
         borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: context.warna.tepi, width: 1.5),
       ),
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
-          fontWeight: FontWeight.w800,
-          color: Colors.white,
+          fontWeight: FontWeight.w700,
+          color: context.warna.teks,
         ),
       ),
     );

@@ -308,7 +308,7 @@ class _DetailHero extends StatelessWidget {
                   classRoom.name,
                   style: const TextStyle(
                     fontSize: 26,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     color: Colors.white,
                     height: 1.2,
                   ),
@@ -560,7 +560,7 @@ class _Empty extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
             ),
             const Gap(6),
             Text(
@@ -634,7 +634,7 @@ class _Initial extends StatelessWidget {
         text,
         style: TextStyle(
           fontSize: 16,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w800,
           color: tone.fg,
         ),
       ),
@@ -813,7 +813,7 @@ class _SubjectsTab extends ConsumerWidget {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
                         Text(
@@ -1006,7 +1006,7 @@ class _StudentsTab extends ConsumerWidget {
                 const Gap(8),
                 const Text(
                   'Akses Siswa Dibatasi',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                 ),
                 const Gap(4),
                 Text(

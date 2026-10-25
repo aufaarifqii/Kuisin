@@ -37,7 +37,7 @@ class DesignPage extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [gradientTop ?? context.warna.aksenLembut, context.warna.latar],
+            colors: [context.warna.latar, context.warna.latar],
             stops: const [0, 0.28],
           ),
         ),
@@ -63,7 +63,7 @@ class DesignPage extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
                                 fontSize: 20,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w800,
                                 height: 1.2)),
                         Text(subtitle,
                             maxLines: 1,
@@ -165,11 +165,10 @@ class FormLabel extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) => Text(
-        text.toUpperCase(),
+        text,
         style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w800,
-          letterSpacing: .6,
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
           color: context.warna.teksKedua,
         ),
       );
@@ -290,7 +289,7 @@ class StepperCard extends StatelessWidget {
                   Text(value,
                       style: const TextStyle(
                           fontSize: 20,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w800,
                           height: 1.2)),
                 ],
               ),

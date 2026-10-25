@@ -154,7 +154,7 @@ class _VerifyResetCodeScreenState extends State<VerifyResetCodeScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [context.warna.aksenLembut, context.warna.latar],
+            colors: [context.warna.latar, context.warna.latar],
             stops: [0, 0.3],
           ),
         ),
@@ -193,7 +193,7 @@ class _VerifyResetCodeScreenState extends State<VerifyResetCodeScreen> {
                 const Text(
                   'Masukkan Kode',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
                 ),
                 const Gap(6),
                 Text.rich(
@@ -235,11 +235,10 @@ class _VerifyResetCodeScreenState extends State<VerifyResetCodeScreen> {
                   child: Column(
                     children: [
                       Text(
-                        'KODE DARI EMAIL',
+                        'Kode dari email',
                         style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 1.5,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
                           color: context.warna.aksenTeks,
                         ),
                       ),

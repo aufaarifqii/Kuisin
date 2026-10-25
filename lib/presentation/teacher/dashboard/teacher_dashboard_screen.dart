@@ -7,7 +7,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/router/app_router.dart';
-import '../../shared/widgets/kiko_view.dart';
 import '../../shared/widgets/akun_sheet.dart';
 import '../../shared/widgets/motion.dart';
 import '../../shared/widgets/puffy_card.dart';
@@ -239,7 +238,7 @@ class _DashboardTab extends ConsumerWidget {
     required String displayName,
     required int pending,
   }) {
-    const heroHeight = 208.0;
+    const heroHeight = 176.0;
     return Container(
                   height: heroHeight + topInset,
                   decoration: const BoxDecoration(
@@ -255,21 +254,9 @@ class _DashboardTab extends ConsumerWidget {
                     clipBehavior: Clip.none,
                     children: [
                       Positioned(
-                        right: -60,
-                        top: -70,
-                        child: Container(
-                          width: 200,
-                          height: 200,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Color(0x1FFFFFFF),
-                          ),
-                        ),
-                      ),
-                      Positioned(
                         left: 20,
+                        right: 112,
                         top: topInset + 18,
-                        width: 230,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -283,12 +270,12 @@ class _DashboardTab extends ConsumerWidget {
                             ),
                             const Gap(2),
                             Text(
-                              'Halo,\n$displayName!',
+                              'Halo, $displayName!',
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 28,
-                                fontWeight: FontWeight.w900,
+                                fontSize: 26,
+                                fontWeight: FontWeight.w800,
                                 color: Colors.white,
                                 height: 1.2,
                               ),
@@ -306,11 +293,6 @@ class _DashboardTab extends ConsumerWidget {
                             ),
                           ],
                         ),
-                      ),
-                      const Positioned(
-                        right: 6,
-                        bottom: 6,
-                        child: KikoView(mood: KikoMood.semangat, size: 112),
                       ),
                       Positioned(
                         right: 16,
@@ -371,7 +353,7 @@ class _DashboardTab extends ConsumerWidget {
         '${_days[now.weekday - 1]}, ${now.day} ${_months[now.month - 1]} ${now.year}';
     final pending = pendingAsync.maybeWhen(data: (l) => l.length, orElse: () => 0);
     final displayName = teacherName.isNotEmpty ? teacherName : 'Bapak/Ibu Guru';
-    const heroHeight = 208.0;
+    const heroHeight = 176.0;
 
     return Scaffold(
       backgroundColor: context.warna.latar,
@@ -436,7 +418,7 @@ class _DashboardTab extends ConsumerWidget {
                               '$pending',
                               style: const TextStyle(
                                 fontSize: 22,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
                           ),
@@ -485,64 +467,52 @@ class _DashboardTab extends ConsumerWidget {
                     ),
                     const Gap(18),
 
-                    // Statistik
-                    Row(
-                      children: [
-                        Expanded(
-                          child: PopIn(
- delay: const Duration(milliseconds: 120),
- child: _StatCard(
-                            icon: Icons.menu_book_rounded,
-                            label: 'Total Kuis',
-                            value: quizzesAsync.maybeWhen(
-                              data: (l) => '${l.length}',
-                              orElse: () => '—',
+                    // Statistik: satu kartu putih bersekat (aturan visual v3.1)
+                    PuffyCard(
+                      radius: 24,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      child: IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(
+                              child: _StatCell(
+                                label: 'Kuis',
+                                value: quizzesAsync.maybeWhen(
+                                  data: (l) => '${l.length}',
+                                  orElse: () => '—',
+                                ),
+                                onTap: () => onSwitchTab(1),
+                              ),
                             ),
-                            bg: context.warna.aksenLembut,
-                            fg: context.teksNada(AppColors.onPrimaryContainer),
-                            iconColor: context.warna.aksenTeks,
-                            onTap: () => onSwitchTab(1),
-                          )
- ),
-                        ),
-                        const Gap(10),
-                        Expanded(
-                          child: PopIn(
- delay: const Duration(milliseconds: 210),
- child: _StatCard(
-                            icon: Icons.groups_rounded,
-                            label: 'Total Kelas',
-                            value: classesAsync.maybeWhen(
-                              data: (l) => '${l.length}',
-                              orElse: () => '—',
+                            VerticalDivider(
+                                width: 1.5, thickness: 1.5, color: context.warna.tepi),
+                            Expanded(
+                              child: _StatCell(
+                                label: 'Kelas',
+                                value: classesAsync.maybeWhen(
+                                  data: (l) => '${l.length}',
+                                  orElse: () => '—',
+                                ),
+                                onTap: () => onSwitchTab(2),
+                              ),
                             ),
-                            bg: context.latarNada(AppColors.secondaryContainer),
-                            fg: context.teksNada(AppColors.onSecondaryContainer),
-                            iconColor: context.teksNada(const Color(0xFF92400E)),
-                            onTap: () => onSwitchTab(2),
-                          )
- ),
-                        ),
-                        const Gap(10),
-                        Expanded(
-                          child: PopIn(
- delay: const Duration(milliseconds: 300),
- child: _StatCard(
-                            icon: Icons.groups_outlined,
-                            label: 'Siswa',
-                            value: classesAsync.maybeWhen(
-                              data: (l) =>
-                                  '${l.fold<int>(0, (sum, c) => sum + c.studentCount)}',
-                              orElse: () => '—',
+                            VerticalDivider(
+                                width: 1.5, thickness: 1.5, color: context.warna.tepi),
+                            Expanded(
+                              child: _StatCell(
+                                label: 'Siswa',
+                                value: classesAsync.maybeWhen(
+                                  data: (l) =>
+                                      '${l.fold<int>(0, (sum, c) => sum + c.studentCount)}',
+                                  orElse: () => '—',
+                                ),
+                                onTap: () => onSwitchTab(2),
+                              ),
                             ),
-                            bg: context.warna.suksesLembut,
-                            fg: context.teksNada(const Color(0xFF065F46)),
-                            iconColor: context.teksNada(const Color(0xFF065F46)),
-                            onTap: () => onSwitchTab(2),
-                          )
- ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                     const Gap(18),
 
@@ -624,14 +594,23 @@ class _DashboardTab extends ConsumerWidget {
                           );
                         }
                         final recent = list.take(3).toList();
-                        return Column(
+                        // Satu kartu putih, baris dipisah garis.
+                        return PuffyCard(
+                          radius: 22,
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Column(
                           children: [
-                            for (final q in recent) ...[
-                              PuffyCard(
-                                radius: 22,
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 16, vertical: 14),
+                            for (final (i, q) in recent.indexed) ...[
+                              if (i > 0)
+                                Divider(
+                                    height: 1.5,
+                                    thickness: 1.5,
+                                    color: context.warna.tepi),
+                              InkWell(
                                 onTap: () => onSwitchTab(1),
+                                child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 12),
                                 child: Row(
                                   children: [
                                     Expanded(
@@ -666,9 +645,10 @@ class _DashboardTab extends ConsumerWidget {
                                   ],
                                 ),
                               ),
-                              const Gap(12),
+                              ),
                             ],
                           ],
+                          ),
                         );
                       },
                       orElse: () => const SizedBox.shrink(),
@@ -684,59 +664,48 @@ class _DashboardTab extends ConsumerWidget {
   }
 }
 
-class _StatCard extends StatelessWidget {
-  const _StatCard({
-    required this.icon,
+/// Satu angka di strip statistik dashboard — tanpa kotak warna sendiri.
+class _StatCell extends StatelessWidget {
+  const _StatCell({
     required this.label,
     required this.value,
-    required this.bg,
-    required this.fg,
-    required this.iconColor,
     this.onTap,
   });
 
-  final IconData icon;
   final String label;
   final String value;
-  final Color bg;
-  final Color fg;
-  final Color iconColor;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return PuffyCard(
-      color: bg,
-      borderColor: context.warna.permukaan,
-      shadowColor: Colors.black.withAlpha(18),
-      radius: 22,
-      padding: const EdgeInsets.all(12),
+    return InkWell(
       onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          AppIcon(icon, color: iconColor, size: 22),
-          const Gap(4),
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.w900,
-              color: fg,
-              height: 1.2,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              value,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                height: 1.2,
+              ),
             ),
-          ),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: fg,
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: context.warna.teksKedua,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

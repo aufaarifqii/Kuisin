@@ -9,7 +9,6 @@ import '../../shared/widgets/kiko_view.dart';
 import '../../shared/widgets/puffy_card.dart';
 import 'essay_grading_screen.dart';
 import 'grading_providers.dart';
-import '../../shared/widgets/motion.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../../core/theme/warna_kuisin.dart';
 
@@ -112,20 +111,8 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                   ),
                 ),
                 Positioned(
-                  right: -60,
-                  top: -70,
-                  child: Container(
-                    width: 190,
-                    height: 190,
-                    decoration: const BoxDecoration(
-                      color: Color(0x1FFFFFFF),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ),
-                Positioned(
                   left: 20,
-                  right: 130,
+                  right: 60,
                   top: MediaQuery.viewPaddingOf(context).top + 28,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,7 +121,7 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                         'Penilaian',
                         style: TextStyle(
                           fontSize: 28,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w800,
                           color: Colors.white,
                           height: 1.2,
                         ),
@@ -149,18 +136,6 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                         ),
                       ),
                     ],
-                  ),
-                ),
-                Positioned(
-                  right: 8,
-                  bottom: 8,
-                  child: Bob(
-                    child: KikoView(
-                      mood: (items != null && items.isEmpty)
-                          ? KikoMood.senang
-                          : KikoMood.semangat,
-                      size: 96,
-                    ),
                   ),
                 ),
                 Positioned(
@@ -193,7 +168,7 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                             'Semua esai sudah dinilai',
                             style: TextStyle(
                               fontSize: 18,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w800,
                             ),
                           ),
                           Gap(6),
@@ -259,11 +234,9 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                       final count = rows.fold<int>(
                           0, (sum, r) => sum + r.pendingEssayCount);
 
+                      // Kartu putih; warna grup cukup di kotak ikon.
                       return PuffyCard(
-                        color: tone.card,
-                        borderColor: tone.border,
-                        shadowColor: tone.shadow,
-                        radius: 26,
+                        radius: 24,
                         padding: EdgeInsets.zero,
                         child: Column(
                           children: [
@@ -284,7 +257,7 @@ class _GradingListScreenState extends ConsumerState<GradingListScreen> {
                                       width: 44,
                                       height: 44,
                                       decoration: BoxDecoration(
-                                        color: context.warna.permukaan,
+                                        color: tone.card,
                                         borderRadius:
                                             BorderRadius.circular(14),
                                       ),
@@ -438,7 +411,7 @@ class _GradingRow extends StatelessWidget {
                         : 'S',
                     style: TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w800,
                       color: tone.fg,
                     ),
                   ),

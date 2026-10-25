@@ -137,7 +137,7 @@ class _SplashScreenState extends State<SplashScreen>
                         'Kuisin',
                         style: GoogleFonts.poppins(
                           fontSize: 44,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w800,
                           color: Colors.white,
                           letterSpacing: -0.5,
                         ),

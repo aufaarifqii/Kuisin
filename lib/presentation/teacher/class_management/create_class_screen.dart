@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/periode.dart';
 import '../../shared/widgets/button_3d.dart';
-import '../../shared/widgets/kiko_view.dart';
 import '../../shared/widgets/kuisin_text_field.dart';
 import 'class_providers.dart';
 import '../../shared/widgets/app_icon.dart';
@@ -85,42 +84,32 @@ class _CreateClassScreenState extends ConsumerState<CreateClassScreen> {
       backgroundColor: context.warna.latar,
       body: Column(
         children: [
-          Container(
-            width: double.infinity,
+          // Header terang: Buat Kelas adalah layar turunan (aturan visual v3.1)
+          Padding(
             padding: EdgeInsets.fromLTRB(
-              12,
-              MediaQuery.viewPaddingOf(context).top + 8,
+              8,
+              MediaQuery.viewPaddingOf(context).top + 6,
               20,
-              20,
-            ),
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFFFF8A1F), Color(0xFFFF5500)],
-              ),
-              borderRadius:
-                  BorderRadius.vertical(bottom: Radius.circular(32)),
+              0,
             ),
             child: Row(
               children: [
                 IconButton(
                   tooltip: 'Kembali',
-                  icon: const AppIcon(Icons.arrow_back_rounded,
-                      color: Colors.white),
+                  icon: AppIcon(Icons.arrow_back_rounded,
+                      color: context.warna.teks),
                   onPressed: () => context.pop(),
                 ),
+                const Gap(4),
                 const Expanded(
                   child: Text(
                     'Buat Kelas Baru',
                     style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                 ),
-                const KikoView(mood: KikoMood.semangat, size: 64),
               ],
             ),
           ),
@@ -133,7 +122,7 @@ class _CreateClassScreenState extends ConsumerState<CreateClassScreen> {
                   const Text(
                     'Informasi Kelas',
                     style:
-                        TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+                        TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                   ),
                   const Gap(4),
                   Text(

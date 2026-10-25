@@ -98,7 +98,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     }
     if (message.contains('weak password') || message.contains('Password')) {
       return 'Kata sandi terlalu lemah. Gunakan minimal 8 karakter berisi '
-          'huruf dan angka.';
+          'huruf kecil, huruf besar, dan angka.';
     }
     return 'Terjadi kesalahan. Silakan coba lagi.';
   }
@@ -136,18 +136,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   clipBehavior: Clip.none,
                   children: [
                     Positioned(
-                      left: -80,
-                      top: -90,
-                      child: Container(
-                        width: 240,
-                        height: 240,
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Color(0x1FFFFFFF),
-                        ),
-                      ),
-                    ),
-                    Positioned(
                       left: 24,
                       right: 150,
                       top: 56 + topInset,
@@ -161,7 +149,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                 .headlineLarge
                                 ?.copyWith(
                                   color: Colors.white,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w800,
                                   height: 1.15,
                                 ),
                           ),
@@ -234,7 +222,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     KuisinTextField(
                       controller: _passwordCtrl,
                       label: AppStrings.password,
-                      hint: 'Min. 8 karakter, huruf & angka',
+                      hint: 'Min. 8 karakter, huruf besar, kecil & angka',
                       obscureText: _obscurePassword,
                       textInputAction: TextInputAction.next,
                       prefixIcon: Icons.lock_outline,

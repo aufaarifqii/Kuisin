@@ -7,7 +7,6 @@ import '../../../core/constants/app_enums.dart';
 import '../../shared/widgets/kuisin_text_field.dart';
 import '../class_management/class_providers.dart';
 import '../../shared/widgets/app_icon.dart';
-import '../../shared/widgets/kiko_view.dart';
 import '../../shared/widgets/ui_states.dart';
 import '../../../core/theme/warna_kuisin.dart';
 
@@ -17,7 +16,7 @@ BoxDecoration quizFormBackground(BuildContext context) => BoxDecoration(
   gradient: LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [context.warna.aksenLembut, context.warna.latar],
+    colors: [context.warna.latar, context.warna.latar],
     stops: [0, 0.22],
   ),
 );
@@ -89,7 +88,6 @@ class QuizFormHero extends StatelessWidget {
               ],
             ),
           ),
-          const KikoView(mood: KikoMood.semangat, size: 56),
         ],
       ),
     );
@@ -179,11 +177,10 @@ class QuizSectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text.toUpperCase(),
+        text,
         style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w800,
-          letterSpacing: .6,
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
           color: context.warna.teksKedua,
         ),
       );
@@ -479,7 +476,7 @@ class _JenisQuizPickerState extends State<JenisQuizPicker> {
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 17,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                   ),
                   decoration: InputDecoration(
                     labelText: 'Bobot',
@@ -598,7 +595,7 @@ class _JenisQuizPickerState extends State<JenisQuizPicker> {
               '$tampil',
               style: TextStyle(
                 fontSize: 13,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w800,
                 color: on ? AppColors.primary : context.warna.teksKedua,
               ),
             ),

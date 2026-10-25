@@ -2,24 +2,30 @@ import 'package:flutter/material.dart';
 
 bool _reduced(BuildContext c) => MediaQuery.maybeOf(c)?.disableAnimations ?? false;
 
-/// Muncul sambil naik pelan (fade + geser ke atas). Dipakai untuk kartu/daftar.
+/// Muncul sambil naik pelan (fade + geser ke atas).
+///
+/// Aturan visual v3.1: animasi masuk hanya untuk momen yang bermakna
+/// (hasil kuis, umpan balik ujian). Di layar biasa widget ini langsung
+/// menampilkan [child]; set [always] ke true untuk tetap menganimasikan.
 class FadeUp extends StatelessWidget {
   const FadeUp({
     super.key,
     required this.child,
+    this.always = false,
     this.delay = Duration.zero,
     this.duration = const Duration(milliseconds: 450),
     this.offset = 18,
   });
 
   final Widget child;
+  final bool always;
   final Duration delay;
   final Duration duration;
   final double offset;
 
   @override
   Widget build(BuildContext context) {
-    if (_reduced(context)) return child;
+    if (!always || _reduced(context)) return child;
     return _Delayed(
       delay: delay,
       builder: (go) => TweenAnimationBuilder<double>(
@@ -36,22 +42,26 @@ class FadeUp extends StatelessWidget {
   }
 }
 
-/// Muncul dengan membesar sedikit memantul (untuk kartu statistik).
+/// Muncul dengan membesar sedikit memantul.
+///
+/// Sama seperti [FadeUp]: hanya beranimasi bila [always] true.
 class PopIn extends StatelessWidget {
   const PopIn({
     super.key,
     required this.child,
+    this.always = false,
     this.delay = Duration.zero,
     this.duration = const Duration(milliseconds: 500),
   });
 
   final Widget child;
+  final bool always;
   final Duration delay;
   final Duration duration;
 
   @override
   Widget build(BuildContext context) {
-    if (_reduced(context)) return child;
+    if (!always || _reduced(context)) return child;
     return _Delayed(
       delay: delay,
       builder: (go) => TweenAnimationBuilder<double>(

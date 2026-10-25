@@ -696,7 +696,7 @@ class _AiQuestionGeneratorSheetState
                               i < letters.length ? letters[i] : '${i + 1}',
                               style: TextStyle(
                                   fontSize: 13,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w800,
                                   color: ok
                                       ? Colors.white
                                       : context.warna.aksenTeks),
@@ -772,7 +772,16 @@ class _AiQuestionGeneratorSheetState
         FadeUp(
           child: Row(
             children: [
-              const PopIn(child: KikoView(mood: KikoMood.senang, size: 84)),
+              Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: context.warna.suksesLembut,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: const AppIcon(Icons.check_rounded,
+                    size: 28, color: Color(0xFF0B8A5F)),
+              ),
               const Gap(12),
               Expanded(
                 child: Column(
@@ -780,7 +789,7 @@ class _AiQuestionGeneratorSheetState
                   children: [
                     const Text('Selesai disortir!',
                         style: TextStyle(
-                            fontSize: 21, fontWeight: FontWeight.w900)),
+                            fontSize: 21, fontWeight: FontWeight.w800)),
                     Text('$kept soal masuk, $dropped dibuang.',
                         style: TextStyle(
                             fontSize: 13,
@@ -820,7 +829,7 @@ class _AiQuestionGeneratorSheetState
                     child: Text('${i + 1}',
                         style: const TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w800,
                             color: Colors.white)),
                   ),
                   const Gap(10),
@@ -863,7 +872,7 @@ class _AiQuestionGeneratorSheetState
               bertahap
                   ? 'Sudah $_progresSelesai dari $target soal...'
                   : 'Sedang membuat soal...',
-              style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w900),
+              style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
               textAlign: TextAlign.center,
             ),
             const Gap(6),
@@ -943,7 +952,7 @@ class _AiQuestionGeneratorSheetState
                   maxLength: 3,
                   style: const TextStyle(
                     fontSize: 22,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     height: 1.1,
                   ),
                   decoration: InputDecoration(
@@ -1063,47 +1072,20 @@ class _AiQuestionGeneratorSheetState
       padding: EdgeInsets.fromLTRB(
           16, 18, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
       children: [
-        FadeUp(
-          child: Row(
-            children: [
-              const Bob(child: KikoView(mood: KikoMood.semangat, size: 72)),
-              const Gap(10),
-              Expanded(
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  decoration: BoxDecoration(
-                    color: context.latarNada(const Color(0xFFFFF8DC)),
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(18),
-                      topRight: Radius.circular(18),
-                      bottomRight: Radius.circular(18),
-                      bottomLeft: Radius.circular(6),
-                    ),
-                    border:
-                        Border.all(color: context.tepiNada(const Color(0xFFFBEBA8)), width: 2),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Siapkan bahan materinya',
-                          style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
-                              color: context.teksNada(const Color(0xFF4A3200)))),
-                      Text(
-                          'Foto buku, PDF, atau tulis materinya. AI akan membaca lalu membuatkan soalnya.',
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              height: 1.45,
-                              color: context.teksNada(const Color(0xFF4A3200)))),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
+        // Petunjuk singkat tanpa maskot (aturan visual v3.1)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Unggah materi',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+            const Gap(2),
+            Text(
+                'Foto buku, PDF, atau tulis materinya. AI akan membaca lalu membuatkan soalnya.',
+                style: TextStyle(
+                    fontSize: 13,
+                    height: 1.45,
+                    color: context.warna.teksKedua)),
+          ],
         ),
         const Gap(14),
 

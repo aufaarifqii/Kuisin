@@ -165,7 +165,7 @@ class _BukanWaliKelas extends StatelessWidget {
             Gap(14),
             Text(
               'Anda belum jadi wali kelas',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
             ),
             Gap(6),
             Text(
@@ -234,11 +234,10 @@ class _PilihKelas extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'KELAS YANG ANDA WALIKAN',
+          'Kelas yang Anda walikan',
           style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w800,
-            letterSpacing: .6,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
             color: context.warna.teksKedua,
           ),
         ),

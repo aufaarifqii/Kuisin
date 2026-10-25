@@ -125,7 +125,7 @@ class _SheetExcelState extends State<_SheetExcel> {
             children: [
               const Text(
                 'Ekspor ke Excel',
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
               ),
               const Gap(4),
               Text(

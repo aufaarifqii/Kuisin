@@ -321,30 +321,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     clipBehavior: Clip.none,
                     children: [
                       Positioned(
-                        left: -90,
-                        top: -100,
-                        child: Container(
-                          width: 260,
-                          height: 260,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Color(0x1FFFFFFF),
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        right: -60,
-                        top: 90 + topInset,
-                        child: Container(
-                          width: 180,
-                          height: 180,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Color(0x1AFFFFFF),
-                          ),
-                        ),
-                      ),
-                      Positioned(
                         top: 34 + topInset,
                         left: 0,
                         right: 0,
@@ -358,7 +334,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   ?.copyWith(
                                     color: Colors.white,
                                     fontSize: 44,
-                                    fontWeight: FontWeight.w900,
+                                    fontWeight: FontWeight.w800,
                                     letterSpacing: -.5,
                                     height: 1.1,
                                   ),

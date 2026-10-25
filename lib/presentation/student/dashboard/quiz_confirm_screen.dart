@@ -5,7 +5,6 @@ import '../../../core/constants/app_colors.dart';
 import '../../../domain/entities/quiz.dart';
 import '../../shared/widgets/button_3d.dart';
 import '../../shared/widgets/kiko_view.dart';
-import '../../shared/widgets/motion.dart';
 import '../../shared/widgets/puffy_card.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../../core/theme/warna_kuisin.dart';
@@ -23,7 +22,6 @@ class QuizConfirmScreen extends StatefulWidget {
 
 class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
   bool _agreed = false;
-  int _statIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -107,7 +105,7 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
                                           fontSize: 24,
-                                          fontWeight: FontWeight.w900,
+                                          fontWeight: FontWeight.w800,
                                           height: 1.25,
                                           color: Colors.white,
                                         ),
@@ -129,14 +127,21 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
                           left: 20,
                           right: 20,
                           top: 200 + top - 34,
-                          child: Row(
+                          child: PuffyCard(
+                            radius: 24,
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: IntrinsicHeight(
+                            child: Row(
                             children: [
                               _stat('${quiz.questionCount}', 'Soal',
                                   context.warna.aksenLembut,
                                   context.warna.tepiAksen,
                                   context.tepiNada(const Color(0xFFFFC79B)),
                                   context.teksNada(const Color(0xFF4A1C00))),
-                              const Gap(12),
+                              VerticalDivider(
+                                  width: 1.5,
+                                  thickness: 1.5,
+                                  color: context.warna.tepi),
                               _stat(
                                   quiz.hasTimeLimit
                                       ? '${quiz.timeLimitMinutes}'
@@ -146,13 +151,18 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
                                   context.tepiNada(const Color(0xFFFFE08A)),
                                   context.tepiNada(const Color(0xFFFFD35A)),
                                   context.teksNada(const Color(0xFF4A3200))),
-                              const Gap(12),
+                              VerticalDivider(
+                                  width: 1.5,
+                                  thickness: 1.5,
+                                  color: context.warna.tepi),
                               _stat('${quiz.maxAttempts}x', 'Maks. coba',
                                   context.latarNada(const Color(0xFFD1FAE5)),
                                   context.tepiNada(const Color(0xFFA7F0CC)),
                                   context.tepiNada(const Color(0xFF86E6B8)),
                                   context.teksNada(const Color(0xFF065F46))),
                             ],
+                          ),
+                          ),
                           ),
                         ),
                       ],
@@ -313,11 +323,10 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
   }
 
   Widget _label(String text) => Text(
-        text.toUpperCase(),
+        text,
         style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 0.8,
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
           color: context.warna.teksKedua,
         ),
       );
@@ -352,31 +361,24 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
 
   Widget _stat(String value, String label, Color bg, Color border,
       Color shadow, Color fg) {
+    // Aturan visual v3.1: angka di kartu putih bersekat, tanpa kotak warna.
     return Expanded(
-      child: PopIn(
-        delay: Duration(milliseconds: 150 + 90 * (_statIndex++ % 3)),
-        child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: border, width: 2),
-          boxShadow: [BoxShadow(color: shadow, offset: const Offset(0, 4))],
-        ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(value,
-                style: TextStyle(
-                    fontSize: 22, fontWeight: FontWeight.w900, color: fg)),
+                style: const TextStyle(
+                    fontSize: 22, fontWeight: FontWeight.w800, height: 1.2)),
             Text(label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                    fontSize: 12, fontWeight: FontWeight.w700, color: fg)),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: context.warna.teksKedua)),
           ],
         ),
-      ),
       ),
     );
   }

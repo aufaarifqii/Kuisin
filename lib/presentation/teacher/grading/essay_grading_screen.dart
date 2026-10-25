@@ -148,9 +148,8 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
   }
 
   static TextStyle _label(BuildContext context) => TextStyle(
-    fontSize: 11,
-    fontWeight: FontWeight.w800,
-    letterSpacing: .6,
+    fontSize: 13,
+    fontWeight: FontWeight.w700,
     color: context.warna.teksKedua,
   );
 
@@ -231,7 +230,7 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
                   studentName.isNotEmpty ? studentName[0].toUpperCase() : 'S',
                   style: TextStyle(
                     fontSize: 15,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     color: context.warna.aksenTeks,
                   ),
                 ),
@@ -303,7 +302,7 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('JAWABAN SISWA', style: _label(context)),
+                Text('Jawaban siswa', style: _label(context)),
                 const Gap(8),
                 Text(
                   hasText
@@ -380,7 +379,7 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Expanded(
-                  child: Text('NILAI UNTUK JAWABAN INI', style: _label(context))),
+                  child: Text('Nilai untuk jawaban ini', style: _label(context))),
               Text.rich(
                 TextSpan(
                   children: [
@@ -389,7 +388,7 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
                       style: TextStyle(
                         fontSize: 44,
                         height: 1,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w800,
                         color: context.warna.aksenTeks,
                       ),
                     ),
@@ -478,7 +477,7 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [context.warna.aksenLembut, context.warna.latar],
+            colors: [context.warna.latar, context.warna.latar],
             stops: [0, 0.2],
           ),
         ),

@@ -11,7 +11,6 @@ import '../../../domain/entities/quiz.dart';
 import '../../shared/widgets/ui_states.dart';
 import '../../shared/widgets/empty_state_widget.dart';
 import '../../shared/widgets/button_3d.dart';
-import '../../shared/widgets/kiko_view.dart';
 import '../../shared/widgets/puffy_card.dart';
 import 'quiz_providers.dart';
 import '../../shared/widgets/app_icon.dart';
@@ -63,18 +62,6 @@ class _TeacherQuizListScreenState extends ConsumerState<TeacherQuizListScreen> {
                 clipBehavior: Clip.none,
                 children: [
                   Positioned(
-                    right: -60,
-                    top: -70,
-                    child: Container(
-                      width: 190,
-                      height: 190,
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Color(0x1FFFFFFF),
-                      ),
-                    ),
-                  ),
-                  Positioned(
                     left: 24,
                     top: topInset + 36,
                     width: 230,
@@ -85,7 +72,7 @@ class _TeacherQuizListScreenState extends ConsumerState<TeacherQuizListScreen> {
                           'Kuis Saya',
                           style: TextStyle(
                             fontSize: 28,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w800,
                             color: Colors.white,
                             height: 1.2,
                           ),
@@ -101,11 +88,6 @@ class _TeacherQuizListScreenState extends ConsumerState<TeacherQuizListScreen> {
                         ),
                       ],
                     ),
-                  ),
-                  Positioned(
-                    right: 14,
-                    top: topInset + 14,
-                    child: const KikoView(mood: KikoMood.semangat, size: 100),
                   ),
                 ],
               ),

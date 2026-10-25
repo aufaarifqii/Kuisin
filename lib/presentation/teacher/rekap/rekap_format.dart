@@ -79,7 +79,7 @@ class _SheetGender extends StatelessWidget {
           children: [
             const Text(
               'Jenis kelamin',
-              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 4),
             Text(
@@ -168,7 +168,7 @@ class _Pilihan extends StatelessWidget {
               kode,
               style: TextStyle(
                 fontSize: 24,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w800,
                 color: aktif
                     ? context.teksNada(AppColors.onPrimaryContainer)
                     : context.warna.teksKedua,

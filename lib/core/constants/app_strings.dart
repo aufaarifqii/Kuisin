@@ -142,7 +142,7 @@ class AppStrings {
       'Kata sandi minimal 8 karakter';
   static const String errorPasswordMismatch = 'Kata sandi tidak cocok';
   static const String errorPasswordWeak =
-      'Kata sandi harus berisi huruf dan angka';
+      'Kata sandi harus berisi huruf kecil, huruf besar, dan angka';
   static const String errorNetworkGeneral =
       'Terjadi gangguan jaringan. Silakan coba lagi.';
   static const String errorUnauthorized =

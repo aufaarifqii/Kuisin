@@ -14,7 +14,6 @@ import '../../../domain/entities/quiz_attempt.dart';
 import '../../shared/widgets/empty_state_widget.dart';
 import '../../shared/widgets/akun_sheet.dart';
 import '../../shared/widgets/button_3d.dart';
-import '../../shared/widgets/kiko_view.dart';
 import '../../shared/widgets/puffy_card.dart';
 import '../../shared/widgets/motion.dart';
 import '../../shared/widgets/ui_states.dart';
@@ -227,7 +226,7 @@ class _StudentDashboardScreenState
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [context.warna.aksenLembut, context.warna.latar],
+              colors: [context.warna.latar, context.warna.latar],
               stops: [0, 0.3],
             ),
           ),
@@ -459,7 +458,7 @@ class __AvailableQuizzesTabState
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 20,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w800,
                             color: context.warna.teks,
                           ),
                         ),
@@ -495,18 +494,6 @@ class __AvailableQuizzesTabState
                           ),
                         ),
                       ],
-                    ),
-                  ),
-                  SizedBox(
-                    width: 84,
-                    height: 56,
-                    child: OverflowBox(
-                      maxWidth: 92,
-                      maxHeight: 92,
-                      child: const Bob(
-                        child:
-                            KikoView(size: 92, mood: KikoMood.semangat),
-                      ),
                     ),
                   ),
                 ],
@@ -657,9 +644,6 @@ class __AvailableQuizzesTabState
                           return SizedBox(
                             width: 150,
                             child: PuffyCard(
-                              color: tone[0],
-                              borderColor: tone[1],
-                              shadowColor: tone[2],
                               radius: 24,
                               padding: const EdgeInsets.all(12),
                               onTap: () => Navigator.push(
@@ -677,7 +661,7 @@ class __AvailableQuizzesTabState
                                         KuisinIcons.resolve(c.icon, 'users'),
                                     size: 40,
                                     radius: 14,
-                                    bg: context.warna.permukaan,
+                                    bg: tone[0],
                                     fg: fgs[i % fgs.length],
                                   ),
                                   const Gap(6),
@@ -947,7 +931,7 @@ class _RecentAttemptRow extends StatelessWidget {
                   '${pct.round()}',
                   textAlign: TextAlign.right,
                   style: const TextStyle(
-                      fontSize: 20, fontWeight: FontWeight.w900),
+                      fontSize: 20, fontWeight: FontWeight.w800),
                 ),
               ),
             ],
@@ -999,7 +983,7 @@ class _Hero extends StatelessWidget {
                   title,
                   style: const TextStyle(
                     fontSize: 26,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     color: Colors.white,
                   ),
                 ),
@@ -1017,8 +1001,6 @@ class _Hero extends StatelessWidget {
               ],
             ),
           ),
-          const Gap(8),
-          const Bob(child: KikoView(size: 96, mood: KikoMood.senang)),
         ],
       ),
     );
@@ -1106,10 +1088,7 @@ class _ClassesTab extends ConsumerWidget {
                     return FadeUp(
                       delay: Duration(milliseconds: 60 * (i > 6 ? 6 : i)),
                       child: PuffyCard(
-                        color: tone[0],
-                        borderColor: tone[1],
-                        shadowColor: tone[2],
-                        radius: 26,
+                        radius: 24,
                         padding: const EdgeInsets.all(14),
                         onTap: () => Navigator.push(
                           ctx,
@@ -1124,7 +1103,7 @@ class _ClassesTab extends ConsumerWidget {
                               iconKey: KuisinIcons.resolve(c.icon, 'users'),
                               size: 56,
                               radius: 18,
-                              bg: context.warna.permukaan,
+                              bg: tone[0],
                             ),
                             const Gap(12),
                             Expanded(
@@ -1137,7 +1116,7 @@ class _ClassesTab extends ConsumerWidget {
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                       fontSize: 17,
-                                      fontWeight: FontWeight.w900,
+                                      fontWeight: FontWeight.w800,
                                       color: context.warna.teks,
                                     ),
                                   ),
@@ -1223,32 +1202,29 @@ class _AttemptsHistoryTab extends ConsumerStatefulWidget {
 class _AttemptsHistoryTabState extends ConsumerState<_AttemptsHistoryTab> {
   AttemptStatus? _filter;
 
-  Widget _summaryTile(String value, String label, Color bg, Color border,
-      Color shadow, Color fg) {
+  Widget _summaryTile(String value, String label, {Color? valueColor}) {
     return Expanded(
-      child: PopIn(
-        child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: border, width: 2),
-          boxShadow: [BoxShadow(color: shadow, offset: const Offset(0, 4))],
-        ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(value,
                 style: TextStyle(
-                    fontSize: 20, fontWeight: FontWeight.w900, color: fg)),
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    height: 1.15,
+                    color: valueColor ?? context.warna.teks)),
             Text(label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                    fontSize: 11, fontWeight: FontWeight.w700, color: fg)),
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: context.warna.teksKedua)),
           ],
         ),
-      ),
       ),
     );
   }
@@ -1322,21 +1298,23 @@ class _AttemptsHistoryTabState extends ConsumerState<_AttemptsHistoryTab> {
                 left: 20,
                 right: 20,
                 height: 74,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _summaryTile('$finished', 'Percobaan',
-                        context.warna.aksenLembut, context.warna.tepiAksen,
-                        context.tepiNada(const Color(0xFFFFC79B)), context.teksNada(const Color(0xFF4A1C00))),
-                    const Gap(10),
-                    _summaryTile(avg, 'Rata-rata', context.latarNada(const Color(0xFFD1FAE5)),
-                        context.tepiNada(const Color(0xFFA7F0CC)), context.tepiNada(const Color(0xFF86E6B8)),
-                        context.teksNada(const Color(0xFF065F46))),
-                    const Gap(10),
-                    _summaryTile('$pending', 'Menunggu nilai',
-                        context.latarNada(const Color(0xFFFFF3CD)), context.tepiNada(const Color(0xFFFFE08A)),
-                        context.tepiNada(const Color(0xFFFFD35A)), context.teksNada(const Color(0xFF4A3200))),
-                  ],
+                // Ringkasan: satu kartu putih bersekat (aturan visual v3.1)
+                child: PuffyCard(
+                  radius: 22,
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _summaryTile('$finished', 'Percobaan'),
+                      VerticalDivider(
+                          width: 1.5, thickness: 1.5, color: context.warna.tepi),
+                      _summaryTile(avg, 'Rata-rata',
+                          valueColor: context.teksNada(const Color(0xFF0B8A5F))),
+                      VerticalDivider(
+                          width: 1.5, thickness: 1.5, color: context.warna.tepi),
+                      _summaryTile('$pending', 'Menunggu nilai'),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -1559,7 +1537,7 @@ class _AttemptsHistoryTabState extends ConsumerState<_AttemptsHistoryTab> {
                                                   : '${pct.round()}',
                                               style: TextStyle(
                                                 fontSize: 22,
-                                                fontWeight: FontWeight.w900,
+                                                fontWeight: FontWeight.w800,
                                                 color: tileFg,
                                               ),
                                             )
