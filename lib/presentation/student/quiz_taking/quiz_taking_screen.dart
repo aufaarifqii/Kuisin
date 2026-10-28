@@ -1,5 +1,6 @@
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
+import '../../shared/widgets/teks_rumus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -1014,7 +1015,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                         // Question Text
                         PuffyCard(
                           padding: const EdgeInsets.all(20),
-                          child: Text(
+                          child: TeksRumus(
                             currentQ.text,
                             style: const TextStyle(
                               fontSize: 16,
@@ -1080,7 +1081,7 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                       ),
                                       const Gap(12),
                                       Expanded(
-                                        child: Text(
+                                        child: TeksRumus(
                                           opt.text,
                                           style: TextStyle(
                                             fontSize: 15,

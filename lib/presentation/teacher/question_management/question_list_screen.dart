@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../shared/widgets/teks_rumus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 
@@ -587,7 +588,7 @@ class _TimelineRow extends StatelessWidget {
                       ],
                     ),
                     const Gap(12),
-                    Text(
+                    TeksRumus(
                       question.text,
                       maxLines: expanded ? null : 2,
                       overflow:
@@ -730,7 +731,7 @@ class _PembahasanBox extends StatelessWidget {
               size: 18, color: AppColors.info),
           const Gap(8),
           Expanded(
-            child: Text(
+            child: TeksRumus(
               teks,
               style: TextStyle(
                 fontSize: 12.5,
@@ -776,7 +777,7 @@ class _OptionRow extends StatelessWidget {
             ),
             const Gap(8),
             Expanded(
-              child: Text(
+              child: TeksRumus(
                 text,
                 style: TextStyle(
                   fontSize: 13,

@@ -1,7 +1,7 @@
 name: kuisin
 description: "Belajar seru, progres terukur."
 publish_to: "none"
-version: 1.1.1+1
+version: 1.1.2+1
 
 environment:
   sdk: ">=3.13.4 <4.0.0"
@@ -43,6 +43,7 @@ dependencies:
   open_file: ^4.0.0
   excel: ^4.0.6
   shared_preferences: ^2.5.6
+  flutter_math_fork: ^0.7.4
 dev_dependencies:
   flutter_test:
     sdk: flutter

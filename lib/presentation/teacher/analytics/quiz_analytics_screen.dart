@@ -1,5 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import '../../shared/widgets/teks_rumus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 
@@ -189,7 +190,7 @@ class QuizAnalyticsScreen extends ConsumerWidget {
                                       ),
                                       const Gap(10),
                                       Expanded(
-                                        child: Text(
+                                        child: TeksRumus(
                                           item.text,
                                           style: const TextStyle(
                                             fontSize: 13,

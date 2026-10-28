@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../shared/widgets/teks_rumus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -282,7 +283,7 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
               children: [
                 Text('SOAL ESAI · MAKS. ${_fmt(maxP)} POIN', style: _label(context)),
                 const Gap(6),
-                Text(
+                TeksRumus(
                   essay.questionText,
                   style: const TextStyle(
                     fontSize: 14,

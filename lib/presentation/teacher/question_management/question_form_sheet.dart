@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../shared/widgets/teks_rumus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 
@@ -305,6 +306,7 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                         ? 'Teks soal wajib diisi'
                         : null,
                   ),
+                  PratinjauRumus(_textController),
                 ],
               ),
             ),
@@ -350,7 +352,9 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                       final isCorrect = _selectedCorrectIndex == index;
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 10),
-                        child: Row(
+                        child: Column(
+                          children: [
+                        Row(
                           children: [
                             GestureDetector(
                               onTap: () => setState(
@@ -422,6 +426,13 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                             ],
                           ],
                         ),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 54),
+                          child: PratinjauRumus(_optionControllers[index],
+                              fontSize: 13),
+                        ),
+                          ],
+                        ),
                       );
                     }),
                   ],
@@ -467,6 +478,7 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                         'jadi 8 × 5 = 40 cm². Opsi 26 adalah keliling, bukan luas.',
                     maxLines: 4,
                   ),
+                  PratinjauRumus(_explanationController, fontSize: 12.5),
                   const Gap(8),
                   Text(
                     'Siswa baru bisa membaca pembahasan setelah kamu membukanya di halaman Kelola Soal.',

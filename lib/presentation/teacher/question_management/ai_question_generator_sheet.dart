@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import '../../shared/widgets/teks_rumus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:image_picker/image_picker.dart';
@@ -99,17 +100,27 @@ class _AiQuestionGeneratorSheetState
     }
   }
 
+  /// Sisi terpanjang foto materi. Gemini memperkecil gambar ke kisaran ini
+  /// sebelum membacanya, jadi foto kamera ukuran penuh (3–5 MB, diunggah
+  /// ulang di setiap tahap) hanya memperlambat tanpa menambah mutu soal.
+  static const double _sisiFotoMaks = 1600;
+
   Future<void> _pickImages(ImageSource source) async {
     try {
       final picker = ImagePicker();
       if (source == ImageSource.gallery) {
-        final pickedList = await picker.pickMultiImage(imageQuality: 80);
+        final pickedList = await picker.pickMultiImage(
+            imageQuality: 80, maxWidth: _sisiFotoMaks, maxHeight: _sisiFotoMaks);
         if (pickedList.isNotEmpty) {
           final xFiles = pickedList.map((e) => XFile(e.path)).toList();
           await _processPickedFiles(xFiles);
         }
       } else {
-        final picked = await picker.pickImage(source: source, imageQuality: 80);
+        final picked = await picker.pickImage(
+            source: source,
+            imageQuality: 80,
+            maxWidth: _sisiFotoMaks,
+            maxHeight: _sisiFotoMaks);
         if (picked != null) {
           await _processPickedFiles([XFile(picked.path)]);
         }
@@ -668,7 +679,7 @@ class _AiQuestionGeneratorSheetState
                   ],
                 ),
                 const Gap(14),
-                Text(q.text,
+                TeksRumus(q.text,
                     style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
@@ -709,7 +720,7 @@ class _AiQuestionGeneratorSheetState
                           ),
                           const Gap(12),
                           Expanded(
-                            child: Text(q.options[i],
+                            child: TeksRumus(q.options[i],
                                 style: TextStyle(
                                     fontSize: 14,
                                     fontWeight:
@@ -732,7 +743,7 @@ class _AiQuestionGeneratorSheetState
                       color: context.latarNada(const Color(0xFFFFF8DC)),
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: Text(q.explanation!,
+                    child: TeksRumus(q.explanation!,
                         style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -839,7 +850,7 @@ class _AiQuestionGeneratorSheetState
                   ),
                   const Gap(10),
                   Expanded(
-                    child: Text(q.text,
+                    child: TeksRumus(q.text,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(

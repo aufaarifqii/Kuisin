@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../../shared/widgets/teks_rumus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -749,7 +750,7 @@ class _PembahasanCardState extends State<_PembahasanCard> {
             ],
           ),
           const Gap(10),
-          Text(
+          TeksRumus(
             s.text,
             maxLines: _buka ? null : 2,
             overflow: _buka ? TextOverflow.visible : TextOverflow.ellipsis,
@@ -802,7 +803,7 @@ class _PembahasanCardState extends State<_PembahasanCard> {
                       size: 18, color: AppColors.info),
                   const Gap(8),
                   Expanded(
-                    child: Text(
+                    child: TeksRumus(
                       (s.explanation ?? '').trim().isEmpty
                           ? 'Guru belum menulis pembahasan untuk soal ini.'
                           : s.explanation!.trim(),
@@ -878,7 +879,7 @@ class _OpsiPembahasan extends StatelessWidget {
                     : context.tepiNada(AppColors.outline)),
             const Gap(8),
             Expanded(
-              child: Text(
+              child: TeksRumus(
                 teks,
                 style: TextStyle(
                   fontSize: 13,
