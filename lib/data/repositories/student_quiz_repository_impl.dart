@@ -1,4 +1,5 @@
 import '../../domain/entities/class_room.dart';
+import '../../domain/entities/pembahasan.dart';
 import '../../domain/entities/question.dart';
 import '../../domain/entities/quiz.dart';
 import '../../domain/entities/quiz_attempt.dart';
@@ -53,6 +54,11 @@ class StudentQuizRepositoryImpl implements StudentQuizRepository {
   @override
   Future<List<AttemptAnswer>> getAttemptAnswers(String attemptId) async {
     return await _remoteDataSource.getAttemptAnswers(attemptId);
+  }
+
+  @override
+  Future<PembahasanPercobaan> getPembahasan(String attemptId) async {
+    return await _remoteDataSource.getPembahasan(attemptId);
   }
 
   @override

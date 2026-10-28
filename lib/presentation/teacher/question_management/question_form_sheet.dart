@@ -31,6 +31,7 @@ class QuestionFormSheet extends ConsumerStatefulWidget {
 class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _textController;
+  late TextEditingController _explanationController;
   double _points = 1.0;
 
   late QuestionType _questionType;
@@ -45,6 +46,8 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
     super.initState();
     _questionType = widget.question?.type ?? QuestionType.multipleChoice;
     _textController = TextEditingController(text: widget.question?.text ?? '');
+    _explanationController =
+        TextEditingController(text: widget.question?.explanation ?? '');
     _points = widget.question?.points ?? 1.0;
 
     if (_isEditing && widget.question!.options.isNotEmpty) {
@@ -69,6 +72,7 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
   @override
   void dispose() {
     _textController.dispose();
+    _explanationController.dispose();
     for (final c in _optionControllers) {
       c.dispose();
     }
@@ -135,6 +139,7 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
               points: points,
               orderIndex: widget.question!.orderIndex,
               options: optionsList,
+              explanation: _explanationController.text,
             );
       } else {
         // Add new question
@@ -152,6 +157,7 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
               correctOptionIndex: _questionType == QuestionType.multipleChoice
                   ? _selectedCorrectIndex
                   : null,
+              explanation: _explanationController.text,
             );
       }
 
@@ -436,6 +442,40 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                   ],
                 ),
               ),
+            const Gap(14),
+            FormCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const FormLabel('Pembahasan (opsional)'),
+                  const Gap(4),
+                  Text(
+                    isMc
+                        ? 'Jelaskan kenapa kuncinya benar dan di mana siswa biasanya keliru.'
+                        : 'Tulis poin jawaban yang diharapkan sebagai acuan siswa.',
+                    style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: context.warna.teksKedua),
+                  ),
+                  const Gap(8),
+                  DesignField(
+                    controller: _explanationController,
+                    hint: 'Contoh: Luas persegi panjang = panjang × lebar, '
+                        'jadi 8 × 5 = 40 cm². Opsi 26 adalah keliling, bukan luas.',
+                    maxLines: 4,
+                  ),
+                  const Gap(8),
+                  Text(
+                    'Siswa baru bisa membaca pembahasan setelah kamu membukanya di halaman Kelola Soal.',
+                    style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: context.warna.teksKedua),
+                  ),
+                ],
+              ),
+            ),
             const Gap(14),
             StepperCard(
               label: 'Bobot poin',

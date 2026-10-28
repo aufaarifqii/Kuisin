@@ -21,6 +21,7 @@ class QuizModel extends Quiz {
     super.icon,
     super.jenis,
     super.bobot,
+    super.tampilkanPembahasan = false,
   });
 
   factory QuizModel.fromJson(Map<String, dynamic> json) {
@@ -63,6 +64,7 @@ class QuizModel extends Quiz {
       icon: json['icon'] as String?,
       jenis: QuizJenis.fromString(json['jenis'] as String?),
       bobot: (json['bobot'] as num?)?.toDouble(),
+      tampilkanPembahasan: json['tampilkan_pembahasan'] as bool? ?? false,
     );
   }
 

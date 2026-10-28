@@ -8,6 +8,7 @@ abstract class QuizRemoteDataSource {
   Future<QuizModel> createQuiz(Map<String, dynamic> quizData, List<String>? targetSubjectIds);
   Future<QuizModel> updateQuiz(String quizId, Map<String, dynamic> quizData, List<String>? targetSubjectIds);
   Future<void> updateQuizStatus(String quizId, QuizStatus status);
+  Future<void> setTampilkanPembahasan(String quizId, bool tampil);
   Future<void> deleteQuiz(String quizId);
   Future<List<String>> getQuizAssignedSubjectIds(String quizId);
 }
@@ -115,6 +116,14 @@ class QuizRemoteDataSourceImpl implements QuizRemoteDataSource {
     await _supabase
         .from('quizzes')
         .update({'status': status.value})
+        .eq('id', quizId);
+  }
+
+  @override
+  Future<void> setTampilkanPembahasan(String quizId, bool tampil) async {
+    await _supabase
+        .from('quizzes')
+        .update({'tampilkan_pembahasan': tampil})
         .eq('id', quizId);
   }
 

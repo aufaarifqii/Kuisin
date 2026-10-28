@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../data/datasources/student_quiz_remote_datasource.dart';
 import '../../data/repositories/student_quiz_repository_impl.dart';
 import '../../domain/entities/class_room.dart';
+import '../../domain/entities/pembahasan.dart';
 import '../../domain/entities/quiz.dart';
 import '../../domain/entities/quiz_attempt.dart';
 import '../../domain/repositories/student_quiz_repository.dart';
@@ -57,6 +58,13 @@ final studentAttemptDetailProvider =
     FutureProvider.autoDispose.family<QuizAttempt, String>((ref, attemptId) async {
   final repo = ref.watch(studentQuizRepositoryProvider);
   return await repo.getAttempt(attemptId);
+});
+
+/// Pembahasan per soal untuk satu percobaan (kosong bila guru belum membuka).
+final pembahasanPercobaanProvider = FutureProvider.autoDispose
+    .family<PembahasanPercobaan, String>((ref, attemptId) async {
+  final repo = ref.watch(studentQuizRepositoryProvider);
+  return await repo.getPembahasan(attemptId);
 });
 
 /// Controller for student actions: Join Class, Start Attempt

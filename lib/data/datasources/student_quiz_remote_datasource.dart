@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../domain/entities/pembahasan.dart';
 import '../models/class_room_model.dart';
+import '../models/pembahasan_model.dart';
 import '../models/question_model.dart';
 import '../models/quiz_attempt_model.dart';
 import '../models/quiz_model.dart';
@@ -15,6 +17,7 @@ abstract class StudentQuizRemoteDataSource {
   Future<QuizAttemptModel> getAttempt(String attemptId);
   Future<List<QuestionModel>> getAttemptQuestions(String quizId);
   Future<List<AttemptAnswerModel>> getAttemptAnswers(String attemptId);
+  Future<PembahasanPercobaan> getPembahasan(String attemptId);
   Future<void> saveAnswer({
     required String attemptId,
     required String questionId,
@@ -260,6 +263,17 @@ class StudentQuizRemoteDataSourceImpl implements StudentQuizRemoteDataSource {
     return (response as List<dynamic>)
         .map((json) => AttemptAnswerModel.fromJson(json as Map<String, dynamic>))
         .toList();
+  }
+
+  @override
+  Future<PembahasanPercobaan> getPembahasan(String attemptId) async {
+    // RPC memeriksa sendiri: milik siswa ini, sudah selesai, dan dibuka guru.
+    final response = await _supabase.rpc(
+      'pembahasan_percobaan',
+      params: {'p_attempt_id': attemptId},
+    );
+    if (response is! Map) return const PembahasanPercobaan(dibuka: false);
+    return pembahasanDariJson(Map<String, dynamic>.from(response));
   }
 
   @override

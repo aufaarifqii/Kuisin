@@ -92,6 +92,11 @@ class QuizRepositoryImpl implements QuizRepository {
   }
 
   @override
+  Future<void> setTampilkanPembahasan(String quizId, bool tampil) async {
+    await _remoteDataSource.setTampilkanPembahasan(quizId, tampil);
+  }
+
+  @override
   Future<void> deleteQuiz(String quizId) async {
     await _remoteDataSource.deleteQuiz(quizId);
   }

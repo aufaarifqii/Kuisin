@@ -90,6 +90,52 @@ class _QuestionListScreenState extends ConsumerState<QuestionListScreen> {
     }
   }
 
+  Future<void> _ubahPembahasan(bool buka) async {
+    if (buka) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (dCtx) => AlertDialog(
+          title: const Text('Buka pembahasan?'),
+          content: const Text(
+            'Siswa yang sudah selesai bisa melihat kunci jawaban dan '
+            'pembahasan tiap soal. Selama terbuka, kuis ini tidak bisa '
+            'dikerjakan lagi. Sebaiknya buka setelah semua siswa selesai.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dCtx, false),
+              child: const Text('Batal'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dCtx, true),
+              child: const Text('Buka'),
+            ),
+          ],
+        ),
+      );
+      if (ok != true) return;
+    }
+    try {
+      await ref
+          .read(quizControllerProvider.notifier)
+          .setTampilkanPembahasan(widget.quizId, buka);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(buka
+              ? 'Pembahasan dibuka untuk siswa.'
+              : 'Pembahasan ditutup kembali.'),
+        ));
+      }
+    } catch (err) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(pesanGalat(err, 'Gagal mengubah pembahasan.')),
+          backgroundColor: AppColors.error,
+        ));
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final quizAsync = ref.watch(quizDetailProvider(widget.quizId));
@@ -232,6 +278,19 @@ class _QuestionListScreenState extends ConsumerState<QuestionListScreen> {
                             ),
                           ),
                         ],
+                        const Gap(14),
+                        quizAsync.maybeWhen(
+                          data: (quiz) => _PembahasanSwitch(
+                            terbuka: quiz.tampilkanPembahasan,
+                            jumlahPembahasan: list
+                                .where((q) =>
+                                    (q.explanation ?? '').isNotEmpty)
+                                .length,
+                            jumlahSoal: list.length,
+                            onChanged: _ubahPembahasan,
+                          ),
+                          orElse: () => const SizedBox.shrink(),
+                        ),
                         const Gap(22),
 
                         // Garis waktu soal
@@ -548,6 +607,10 @@ class _TimelineRow extends StatelessWidget {
                             correct: opt.id == question.correctOptionId,
                           ),
                       ],
+                      if ((question.explanation ?? '').isNotEmpty) ...[
+                        const Gap(10),
+                        _PembahasanBox(teks: question.explanation!),
+                      ],
                       const Gap(16),
                       Row(
                         children: [
@@ -582,6 +645,98 @@ class _TimelineRow extends StatelessWidget {
                     ],
                   ],
                 ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PembahasanSwitch extends StatelessWidget {
+  const _PembahasanSwitch({
+    required this.terbuka,
+    required this.jumlahPembahasan,
+    required this.jumlahSoal,
+    required this.onChanged,
+  });
+
+  final bool terbuka;
+  final int jumlahPembahasan;
+  final int jumlahSoal;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return PuffyCard(
+      radius: 20,
+      padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
+      borderColor: terbuka ? AppColors.success : context.warna.tepi,
+      child: Row(
+        children: [
+          AppIcon(
+            terbuka ? Icons.lock_open_rounded : Icons.lock_outline_rounded,
+            color: terbuka ? AppColors.success : context.warna.teksKedua,
+          ),
+          const Gap(12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  terbuka
+                      ? 'Pembahasan terbuka untuk siswa'
+                      : 'Pembahasan masih tertutup',
+                  style: const TextStyle(
+                      fontSize: 13.5, fontWeight: FontWeight.w800),
+                ),
+                const Gap(2),
+                Text(
+                  '$jumlahPembahasan dari $jumlahSoal soal punya pembahasan',
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: context.warna.teksKedua,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Switch(value: terbuka, onChanged: onChanged),
+        ],
+      ),
+    );
+  }
+}
+
+class _PembahasanBox extends StatelessWidget {
+  const _PembahasanBox({required this.teks});
+  final String teks;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: context.warna.infoLembut,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const AppIcon(Icons.lightbulb_outline_rounded,
+              size: 18, color: AppColors.info),
+          const Gap(8),
+          Expanded(
+            child: Text(
+              teks,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+                height: 1.45,
+                color: context.warna.teks,
               ),
             ),
           ),

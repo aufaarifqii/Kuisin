@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_enums.dart';
 import '../../../core/router/app_router.dart';
+import '../../../domain/entities/pembahasan.dart';
 import '../../../domain/entities/quiz_attempt.dart';
 import '../../shared/widgets/app_icon.dart';
 import '../../shared/widgets/button_3d.dart';
@@ -333,6 +334,10 @@ class AttemptResultScreen extends ConsumerWidget {
                 ),
                 const Gap(20),
 
+                if (!attempt.status.isActive) ...[
+                  _PembahasanSection(attemptId: attempt.id),
+                ],
+
                 FadeUp(always: true,
                   delay: const Duration(milliseconds: 1500),
                   child: Button3D(
@@ -584,6 +589,315 @@ class _ScoreCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Daftar pembahasan per soal. Diam (tidak tampil) saat memuat atau galat,
+/// karena pembahasan adalah pelengkap, bukan isi utama layar hasil.
+class _PembahasanSection extends ConsumerWidget {
+  const _PembahasanSection({required this.attemptId});
+  final String attemptId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final async = ref.watch(pembahasanPercobaanProvider(attemptId));
+    final data = async.valueOrNull;
+    if (data == null) return const SizedBox.shrink();
+
+    if (!data.dibuka) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 20),
+        child: PuffyCard(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              AppIcon(Icons.lock_outline_rounded,
+                  color: context.warna.teksKedua),
+              const Gap(12),
+              Expanded(
+                child: Text(
+                  'Pembahasan soal akan muncul di sini setelah guru membukanya.',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    height: 1.4,
+                    color: context.warna.teksKedua,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    if (data.soal.isEmpty) return const SizedBox.shrink();
+
+    final pg = data.soal.where((s) => s.isMultipleChoice).toList();
+    final benar = pg.where((s) => s.benar).length;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const Text(
+                'Pembahasan',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+              ),
+              const Spacer(),
+              if (pg.isNotEmpty)
+                Text(
+                  '$benar/${pg.length} PG benar',
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w800,
+                    color: context.warna.aksenTeks,
+                  ),
+                ),
+            ],
+          ),
+          const Gap(4),
+          Text(
+            'Soal yang keliru sudah terbuka. Ketuk soal lain untuk melihat pembahasannya.',
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: context.warna.teksKedua,
+            ),
+          ),
+          const Gap(12),
+          for (var i = 0; i < data.soal.length; i++) ...[
+            _PembahasanCard(nomor: i + 1, soal: data.soal[i]),
+            const Gap(12),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _PembahasanCard extends StatefulWidget {
+  const _PembahasanCard({required this.nomor, required this.soal});
+  final int nomor;
+  final PembahasanSoal soal;
+
+  @override
+  State<_PembahasanCard> createState() => _PembahasanCardState();
+}
+
+class _PembahasanCardState extends State<_PembahasanCard> {
+  // Soal yang salah/kosong dibuka otomatis: di situlah pembahasan paling berguna.
+  late bool _buka = widget.soal.isMultipleChoice && !widget.soal.benar;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.soal;
+
+    final (String label, Color fg, Color bg) = !s.dijawab
+        ? ('Tidak dijawab', context.warna.teksKedua, context.warna.permukaanLembut)
+        : !s.isMultipleChoice
+            ? (
+                s.score == null
+                    ? 'Esai · belum dinilai'
+                    : 'Esai · ${_angka(s.score!)}/${_angka(s.points)}',
+                AppColors.info,
+                context.warna.infoLembut,
+              )
+            : s.benar
+                ? ('Benar', AppColors.success, context.warna.suksesLembut)
+                : ('Salah', AppColors.error, context.warna.galatLembut);
+
+    return PuffyCard(
+      radius: 22,
+      padding: const EdgeInsets.all(16),
+      onTap: () => setState(() => _buka = !_buka),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(
+                'Soal ${widget.nomor}',
+                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800),
+              ),
+              const Gap(8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                decoration: BoxDecoration(
+                  color: bg,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  label,
+                  style: TextStyle(
+                      fontSize: 11, fontWeight: FontWeight.w800, color: fg),
+                ),
+              ),
+              const Spacer(),
+              AppIcon(
+                _buka
+                    ? Icons.keyboard_arrow_up_rounded
+                    : Icons.keyboard_arrow_down_rounded,
+                color: context.warna.teksKedua,
+              ),
+            ],
+          ),
+          const Gap(10),
+          Text(
+            s.text,
+            maxLines: _buka ? null : 2,
+            overflow: _buka ? TextOverflow.visible : TextOverflow.ellipsis,
+            style: const TextStyle(
+                fontSize: 14, fontWeight: FontWeight.w700, height: 1.5),
+          ),
+          if (_buka) ...[
+            if (s.isMultipleChoice && s.options.isNotEmpty) ...[
+              const Gap(12),
+              for (final o in s.options)
+                _OpsiPembahasan(
+                  teks: o.text,
+                  kunci: o.id == s.correctOptionId,
+                  dipilih: o.id == s.selectedOptionId,
+                ),
+            ],
+            if (!s.isMultipleChoice) ...[
+              const Gap(12),
+              Text(
+                'Jawabanmu',
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w800,
+                  color: context.warna.teksKedua,
+                ),
+              ),
+              const Gap(4),
+              Text(
+                s.dijawab ? s.essayText!.trim() : '(kosong)',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  height: 1.45,
+                  color: context.warna.teks,
+                ),
+              ),
+            ],
+            const Gap(12),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: context.warna.infoLembut,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const AppIcon(Icons.lightbulb_outline_rounded,
+                      size: 18, color: AppColors.info),
+                  const Gap(8),
+                  Expanded(
+                    child: Text(
+                      (s.explanation ?? '').trim().isEmpty
+                          ? 'Guru belum menulis pembahasan untuk soal ini.'
+                          : s.explanation!.trim(),
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        height: 1.45,
+                        fontStyle: (s.explanation ?? '').trim().isEmpty
+                            ? FontStyle.italic
+                            : FontStyle.normal,
+                        color: context.warna.teks,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  static String _angka(double v) =>
+      v == v.truncateToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(1);
+}
+
+class _OpsiPembahasan extends StatelessWidget {
+  const _OpsiPembahasan({
+    required this.teks,
+    required this.kunci,
+    required this.dipilih,
+  });
+
+  final String teks;
+  final bool kunci;
+  final bool dipilih;
+
+  @override
+  Widget build(BuildContext context) {
+    final salahPilih = dipilih && !kunci;
+    final Color warnaTepi = kunci
+        ? AppColors.success
+        : salahPilih
+            ? AppColors.error
+            : context.warna.tepi;
+    final Color warnaLatar = kunci
+        ? context.warna.suksesLembut
+        : salahPilih
+            ? context.warna.galatLembut
+            : context.warna.latar;
+    final IconData ikon = kunci
+        ? Icons.check_circle_rounded
+        : salahPilih
+            ? Icons.cancel_rounded
+            : Icons.radio_button_unchecked_rounded;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: warnaLatar,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: warnaTepi, width: 2),
+        ),
+        child: Row(
+          children: [
+            AppIcon(ikon,
+                size: 18,
+                color: kunci || salahPilih
+                    ? warnaTepi
+                    : context.tepiNada(AppColors.outline)),
+            const Gap(8),
+            Expanded(
+              child: Text(
+                teks,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight:
+                      kunci || dipilih ? FontWeight.w800 : FontWeight.w600,
+                  color: context.warna.teks,
+                ),
+              ),
+            ),
+            if (dipilih)
+              Text(
+                'Pilihanmu',
+                style: TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w800,
+                  color: kunci ? AppColors.success : AppColors.error,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

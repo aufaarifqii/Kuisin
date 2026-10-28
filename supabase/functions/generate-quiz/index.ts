@@ -192,6 +192,10 @@ ATURAN UMUM:
 - DILARANG membuat soal yang duplikat.
 - DILARANG membuat opsi jawaban yang duplikat dalam satu soal.
 - Untuk rumus matematika, tulis dalam format teks linear yang mudah dibaca (misal: x^2 + 3x - 4 = 0).
+- "explanation" adalah pembahasan yang akan dibaca SISWA setelah kuis, 2–4 kalimat, bahasa ramah siswa:
+  * Pilihan ganda: jelaskan langkah/alasan kenapa kunci benar, lalu sebut satu kekeliruan umum yang membuat siswa memilih pengecoh.
+  * Esai: tulis poin-poin jawaban yang diharapkan.
+  * Jangan hanya mengulang kunci jawaban ("Jawabannya A karena A benar" DILARANG).
 ${aturanHindari}
 Ketentuan Tipe Soal:
 - Tingkat Kesulitan: ${o.difficulty}

@@ -12,6 +12,7 @@ abstract class QuestionRemoteDataSource {
     required int orderIndex,
     List<String>? optionTexts,
     int? correctOptionIndex,
+    String? explanation,
   });
   Future<QuestionModel> updateQuestion({
     required String questionId,
@@ -22,21 +23,42 @@ abstract class QuestionRemoteDataSource {
     required int orderIndex,
     List<Map<String, dynamic>>? options,
     String? correctOptionId,
+    String? explanation,
   });
   Future<void> deleteQuestion(String questionId);
   Future<void> reorderQuestions(String quizId, List<String> questionIds);
 }
+
+/// Kolom soal untuk guru: opsi, kunci, dan pembahasan (dua terakhir privat, RLS).
+const _kolomGuru =
+    '*, answer_options(*), question_answer_keys(*), question_explanations(explanation)';
 
 class QuestionRemoteDataSourceImpl implements QuestionRemoteDataSource {
   final SupabaseClient _supabase;
 
   QuestionRemoteDataSourceImpl(this._supabase);
 
+  /// Simpan pembahasan; teks kosong berarti pembahasan dihapus.
+  Future<void> _simpanPembahasan(String questionId, String? explanation) async {
+    final teks = explanation?.trim() ?? '';
+    if (teks.isEmpty) {
+      await _supabase
+          .from('question_explanations')
+          .delete()
+          .eq('question_id', questionId);
+    } else {
+      await _supabase.from('question_explanations').upsert(
+        {'question_id': questionId, 'explanation': teks},
+        onConflict: 'question_id',
+      );
+    }
+  }
+
   @override
   Future<List<QuestionModel>> getQuestionsByQuizId(String quizId) async {
     final response = await _supabase
         .from('questions')
-        .select('*, answer_options(*), question_answer_keys(*)')
+        .select(_kolomGuru)
         .eq('quiz_id', quizId)
         .order('order_index', ascending: true);
 
@@ -54,6 +76,7 @@ class QuestionRemoteDataSourceImpl implements QuestionRemoteDataSource {
     required int orderIndex,
     List<String>? optionTexts,
     int? correctOptionIndex,
+    String? explanation,
   }) async {
     // 1. Insert question
     final questionResp = await _supabase
@@ -99,10 +122,15 @@ class QuestionRemoteDataSourceImpl implements QuestionRemoteDataSource {
       }
     }
 
+    // 4. Pembahasan (opsional)
+    if ((explanation ?? '').trim().isNotEmpty) {
+      await _simpanPembahasan(questionId, explanation);
+    }
+
     // Return the full question object
     final fullResp = await _supabase
         .from('questions')
-        .select('*, answer_options(*), question_answer_keys(*)')
+        .select(_kolomGuru)
         .eq('id', questionId)
         .single();
 
@@ -119,6 +147,7 @@ class QuestionRemoteDataSourceImpl implements QuestionRemoteDataSource {
     required int orderIndex,
     List<Map<String, dynamic>>? options,
     String? correctOptionId,
+    String? explanation,
   }) async {
     // 1. Update question row
     await _supabase.from('questions').update({
@@ -168,9 +197,12 @@ class QuestionRemoteDataSourceImpl implements QuestionRemoteDataSource {
       }
     }
 
+    // 3. Pembahasan: selalu disinkronkan agar bisa dikosongkan juga
+    await _simpanPembahasan(questionId, explanation);
+
     final fullResp = await _supabase
         .from('questions')
-        .select('*, answer_options(*), question_answer_keys(*)')
+        .select(_kolomGuru)
         .eq('id', questionId)
         .single();
 

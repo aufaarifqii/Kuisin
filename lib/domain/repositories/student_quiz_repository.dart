@@ -1,4 +1,5 @@
 import '../entities/class_room.dart';
+import '../entities/pembahasan.dart';
 import '../entities/question.dart';
 import '../entities/quiz.dart';
 import '../entities/quiz_attempt.dart';
@@ -13,6 +14,7 @@ abstract class StudentQuizRepository {
   Future<QuizAttempt> getAttempt(String attemptId);
   Future<List<Question>> getAttemptQuestions(String quizId);
   Future<List<AttemptAnswer>> getAttemptAnswers(String attemptId);
+  Future<PembahasanPercobaan> getPembahasan(String attemptId);
   Future<void> saveAnswer({
     required String attemptId,
     required String questionId,

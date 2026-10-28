@@ -78,7 +78,7 @@ serve(async (req) => {
     // ── 5. Cek kuis: harus published ────────────────────────────
     const { data: quiz, error: quizError } = await supabaseAdmin
       .from("quizzes")
-      .select("id, status, access_method, access_code, time_limit_minutes, max_attempts")
+      .select("id, status, access_method, access_code, time_limit_minutes, max_attempts, tampilkan_pembahasan")
       .eq("id", quiz_id)
       .single();
 
@@ -114,6 +114,17 @@ serve(async (req) => {
         // Masih aktif — kembalikan attempt yang ada
         return successResponse({ attempt_id: activeAttempt.id, resumed: true });
       }
+    }
+
+    // ── 7b. Pembahasan sudah dibuka guru → tidak ada percobaan baru ─
+    // Siswa sudah bisa melihat kunci & pembahasan, jadi mengulang kuis
+    // tidak lagi mengukur apa-apa. Percobaan aktif di atas tetap boleh
+    // dilanjutkan (dan selama itu pembahasan tertutup untuknya).
+    if (quiz.tampilkan_pembahasan) {
+      return errorResponse(
+        403,
+        "Pembahasan kuis ini sudah dibuka guru, jadi kuis tidak bisa dikerjakan lagi.",
+      );
     }
 
     // ── 8. Cek batas percobaan ───────────────────────────────────

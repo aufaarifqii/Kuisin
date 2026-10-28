@@ -22,6 +22,7 @@ class QuestionRepositoryImpl implements QuestionRepository {
     required int orderIndex,
     List<String>? optionTexts,
     int? correctOptionIndex,
+    String? explanation,
   }) async {
     return await _remoteDataSource.addQuestion(
       quizId: quizId,
@@ -31,6 +32,7 @@ class QuestionRepositoryImpl implements QuestionRepository {
       orderIndex: orderIndex,
       optionTexts: optionTexts,
       correctOptionIndex: correctOptionIndex,
+      explanation: explanation,
     );
   }
 
@@ -44,6 +46,7 @@ class QuestionRepositoryImpl implements QuestionRepository {
     required int orderIndex,
     List<Map<String, dynamic>>? options,
     String? correctOptionId,
+    String? explanation,
   }) async {
     return await _remoteDataSource.updateQuestion(
       questionId: questionId,
@@ -54,6 +57,7 @@ class QuestionRepositoryImpl implements QuestionRepository {
       orderIndex: orderIndex,
       options: options,
       correctOptionId: correctOptionId,
+      explanation: explanation,
     );
   }
 

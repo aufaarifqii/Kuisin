@@ -301,6 +301,7 @@ class _AiQuestionGeneratorSheetState
               optionTexts: gq.isMultipleChoice ? gq.options : null,
               correctOptionIndex:
                   gq.isMultipleChoice ? gq.correctOptionIndex : null,
+              explanation: gq.explanation,
             );
       }
 

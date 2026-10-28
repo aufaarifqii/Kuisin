@@ -21,6 +21,7 @@ class Quiz extends Equatable {
     this.icon,
     this.jenis,
     this.bobot,
+    this.tampilkanPembahasan = false,
   });
 
   final String id;
@@ -59,6 +60,10 @@ class Quiz extends Equatable {
   /// Null berarti memakai bobot bawaan dari jenisnya.
   final double? bobot;
 
+  /// Saklar guru: siswa yang sudah selesai boleh melihat kunci & pembahasan.
+  /// Setelah menyala, kuis tidak bisa dikerjakan ulang (dijaga start-attempt).
+  final bool tampilkanPembahasan;
+
   /// Bobot yang benar-benar dipakai menghitung rekap.
   double? get bobotEfektif => bobot ?? jenis?.bobot.toDouble();
 
@@ -85,5 +90,6 @@ class Quiz extends Equatable {
         icon,
         jenis,
         bobot,
+        tampilkanPembahasan,
       ];
 }

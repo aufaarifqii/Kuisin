@@ -31,6 +31,7 @@ abstract class QuizRepository {
     double? bobot,
   });
   Future<void> updateQuizStatus(String quizId, QuizStatus status);
+  Future<void> setTampilkanPembahasan(String quizId, bool tampil);
   Future<void> deleteQuiz(String quizId);
   Future<List<String>> getQuizAssignedSubjectIds(String quizId);
 }

@@ -12,6 +12,7 @@ class QuestionModel extends Question {
     required super.points,
     super.options = const [],
     super.correctOptionId,
+    super.explanation,
   });
 
   factory QuestionModel.fromJson(Map<String, dynamic> json) {
@@ -35,6 +36,16 @@ class QuestionModel extends Question {
       }
     }
 
+    // explanation dari join question_explanations (hanya tersedia bagi guru).
+    // Relasi satu-ke-satu, jadi PostgREST bisa mengembalikan Map atau List.
+    String? explanation;
+    final rawExpl = json['question_explanations'];
+    if (rawExpl is Map) {
+      explanation = rawExpl['explanation'] as String?;
+    } else if (rawExpl is List && rawExpl.isNotEmpty) {
+      explanation = (rawExpl.first as Map)['explanation'] as String?;
+    }
+
     return QuestionModel(
       id: json['id'] as String,
       quizId: json['quiz_id'] as String,
@@ -44,6 +55,7 @@ class QuestionModel extends Question {
       points: (json['points'] as num?)?.toDouble() ?? 1.0,
       options: options,
       correctOptionId: correctOptionId,
+      explanation: explanation,
     );
   }
 

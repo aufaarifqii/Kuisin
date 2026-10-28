@@ -134,6 +134,18 @@ class QuizController extends StateNotifier<AsyncValue<void>> {
     }
   }
 
+  Future<void> setTampilkanPembahasan(String quizId, bool tampil) async {
+    state = const AsyncValue.loading();
+    try {
+      await _repository.setTampilkanPembahasan(quizId, tampil);
+      state = const AsyncValue.data(null);
+      _ref.invalidate(quizDetailProvider(quizId));
+    } catch (e, st) {
+      state = AsyncValue.error(e, st);
+      rethrow;
+    }
+  }
+
   Future<void> deleteQuiz(String quizId) async {
     state = const AsyncValue.loading();
     try {
