@@ -318,10 +318,11 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const FormLabel('Pilihan jawaban'),
-                        GestureDetector(
+                        Tekan3D(
+                          depth: 0,
                           onTap:
                               _optionControllers.length < 6 ? _addOption : null,
-                          child: Row(
+                          builder: (_, __) => Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               AppIcon(Icons.add_rounded,
@@ -404,9 +405,10 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                             ),
                             if (_optionControllers.length > 2) ...[
                               const Gap(4),
-                              GestureDetector(
+                              Tekan3D(
+                                depth: 0,
                                 onTap: () => _removeOption(index),
-                                child: Tooltip(
+                                builder: (_, __) => Tooltip(
                                   message: 'Hapus opsi $label',
                                   child: const Padding(
                                     padding: EdgeInsets.all(6),

@@ -485,9 +485,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                 k++)
                               PopIn(always: true,
                                 delay: Duration(milliseconds: 200 + 80 * k),
-                                child: GestureDetector(
+                                child: Tekan3D(
+                                  depth: 3,
                                   onTap: () => Navigator.pop(ctx, unanswered[k]),
-                                  child: Container(
+                                  builder: (_, down) => Container(
                                     constraints:
                                         const BoxConstraints(minWidth: 56),
                                     height: 48,
@@ -500,10 +501,10 @@ class _QuizTakingScreenState extends ConsumerState<QuizTakingScreen>
                                       border: Border.all(
                                           color: const Color(0xFFFBBF24),
                                           width: 2),
-                                      boxShadow: const [
+                                      boxShadow: [
                                         BoxShadow(
-                                            color: Color(0xFFF5B400),
-                                            offset: Offset(0, 3)),
+                                            color: const Color(0xFFF5B400),
+                                            offset: Offset(0, down ? 0 : 3)),
                                       ],
                                     ),
                                     child: Text(
@@ -1631,40 +1632,39 @@ class _AttachBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final enabled = onTap != null;
-    return Opacity(
-      opacity: enabled ? 1 : 0.5,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          height: 48,
-          decoration: BoxDecoration(
-            color: context.warna.permukaan,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: context.warna.tepi, width: 2),
-            boxShadow: [
-              BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 3)),
-            ],
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              AppIcon(icon, size: 18, color: AppColors.primary),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: context.warna.teks,
-                  ),
+    // Tekan3D sudah meredupkan tombol nonaktif.
+    return Tekan3D(
+      depth: 3,
+      onTap: onTap,
+      label: label,
+      builder: (_, down) => Container(
+        height: 48,
+        decoration: BoxDecoration(
+          color: context.warna.permukaan,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: context.warna.tepi, width: 2),
+          boxShadow: [
+            BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, down ? 0 : 3)),
+          ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AppIcon(icon, size: 18, color: AppColors.primary),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                  color: context.warna.teks,
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

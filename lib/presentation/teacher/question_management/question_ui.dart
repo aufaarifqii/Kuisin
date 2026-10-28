@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../shared/widgets/button_3d.dart';
 import 'package:gap/gap.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -235,9 +236,10 @@ class StepBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Tooltip(
         message: tooltip ?? '',
-        child: GestureDetector(
+        child: Tekan3D(
+          depth: 3,
           onTap: onTap,
-          child: Container(
+          builder: (_, down) => Container(
             width: 40,
             height: 40,
             decoration: BoxDecoration(
@@ -245,7 +247,7 @@ class StepBtn extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: context.warna.tepi, width: 2),
               boxShadow: [
-                BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 3)),
+                BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, down ? 0 : 3)),
               ],
             ),
             child: Center(child: AppIcon(icon, size: 20)),

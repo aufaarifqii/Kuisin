@@ -525,9 +525,10 @@ class _HeroBtn extends StatelessWidget {
       padding: const EdgeInsets.all(4),
       child: Tooltip(
         message: tooltip,
-        child: GestureDetector(
+        child: Tekan3D(
+          depth: 0,
           onTap: onTap,
-          child: Container(
+          builder: (_, __) => Container(
             width: 44,
             height: 44,
             decoration: const BoxDecoration(

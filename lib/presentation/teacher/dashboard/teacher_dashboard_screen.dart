@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../shared/widgets/button_3d.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -300,14 +301,15 @@ class _DashboardTab extends ConsumerWidget {
                         child: Semantics(
                           button: true,
                           label: 'Akun saya',
-                          child: GestureDetector(
+                          child: Tekan3D(
+                            depth: 0,
                             onTap: () => tampilkanAkun(
                               context,
                               nama: teacherName,
                               onKeluar: onLogout,
                               onNamaBerubah: onRefreshProfile,
                             ),
-                            child: Container(
+                            builder: (_, __) => Container(
                               height: 36,
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 12),
@@ -564,9 +566,10 @@ class _DashboardTab extends ConsumerWidget {
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        GestureDetector(
+                        Tekan3D(
+                          depth: 0,
                           onTap: () => onSwitchTab(1),
-                          child: Text(
+                          builder: (_, __) => Text(
                             'Semua Kuis',
                             style: TextStyle(
                               fontSize: 13,

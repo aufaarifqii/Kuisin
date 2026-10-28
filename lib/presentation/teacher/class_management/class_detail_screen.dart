@@ -367,10 +367,11 @@ class _DetailHero extends StatelessWidget {
                     ),
                     const Gap(8),
                     Expanded(
-                      child: GestureDetector(
+                      child: Tekan3D(
+                        depth: 4,
                         onTap: () => shareClassCode(
                             context, classRoom.name, classRoom.joinCode),
-                        child: Container(
+                        builder: (_, down) => Container(
                           height: 44,
                           decoration: BoxDecoration(
                             color: context.warna.permukaan,
@@ -378,7 +379,7 @@ class _DetailHero extends StatelessWidget {
                             boxShadow: [
                               BoxShadow(
                                   color: context.tepiNada(const Color(0xFFFFC79B)),
-                                  offset: Offset(0, 4)),
+                                  offset: Offset(0, down ? 0 : 4)),
                             ],
                           ),
                           child: Row(
@@ -532,7 +533,7 @@ class _HeroBtn extends StatelessWidget {
     if (onTap == null) return box;
     return Tooltip(
       message: tooltip ?? '',
-      child: GestureDetector(onTap: onTap, child: box),
+      child: Tekan3D(depth: 0, onTap: onTap, builder: (_, __) => box),
     );
   }
 }
@@ -594,9 +595,10 @@ class _KickButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return Tekan3D(
+      depth: 0,
       onTap: onTap,
-      child: Container(
+      builder: (_, __) => Container(
         height: 36,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
@@ -929,9 +931,10 @@ class _SubjectIconButton extends StatelessWidget {
     if (onTap == null) return box;
     return Tooltip(
       message: 'Ganti ikon mapel',
-      child: GestureDetector(
+      child: Tekan3D(
+        depth: 0,
         onTap: onTap,
-        child: Stack(
+        builder: (_, __) => Stack(
           clipBehavior: Clip.none,
           children: [
             box,

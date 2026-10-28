@@ -385,14 +385,15 @@ class __AvailableQuizzesTabState
         children: [
           Align(
             alignment: Alignment.centerRight,
-            child: GestureDetector(
+            child: Tekan3D(
+              depth: 0,
               onTap: () => tampilkanAkun(
                 context,
                 nama: widget.studentName,
                 onKeluar: widget.onLogout,
                 onNamaBerubah: widget.onRefreshProfile,
               ),
-              child: Container(
+              builder: (_, __) => Container(
                 height: 36,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
@@ -752,10 +753,10 @@ class _SectionHeader extends StatelessWidget {
           ),
         ),
         if (action != null)
-          GestureDetector(
+          Tekan3D(
+            depth: 0,
             onTap: onAction,
-            behavior: HitTestBehavior.opaque,
-            child: Padding(
+            builder: (_, __) => Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Text(
                 action!,
@@ -875,9 +876,10 @@ class _RecentAttemptRow extends StatelessWidget {
             : context.teksNada(AppColors.statusExpired);
     final d = attempt.startedAt;
     final pct = attempt.scorePercentage;
-    return GestureDetector(
+    return Tekan3D(
+      depth: 0,
       onTap: onTap,
-      child: Container(
+      builder: (_, __) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: context.warna.permukaan,

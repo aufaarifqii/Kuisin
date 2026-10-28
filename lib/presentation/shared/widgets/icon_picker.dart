@@ -220,20 +220,21 @@ class IconPickerField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final key = KuisinIcons.resolve(value, fallback);
-    return GestureDetector(
+    return Tekan3D(
+      depth: 3,
       onTap: () async {
         final picked =
             await showKuisinIconPicker(context, current: key, title: title);
         if (picked != null) onChanged(picked);
       },
-      child: Container(
+      builder: (_, down) => Container(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: context.warna.permukaan,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: context.warna.tepi, width: 2),
           boxShadow: [
-            BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, 3)),
+            BoxShadow(color: context.warna.bayanganKartu, offset: Offset(0, down ? 0 : 3)),
           ],
         ),
         child: Row(

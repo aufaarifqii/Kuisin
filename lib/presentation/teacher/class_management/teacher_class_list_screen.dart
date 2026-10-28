@@ -93,7 +93,7 @@ class TeacherClassListScreen extends ConsumerWidget {
               20,
               14,
               20,
-              14 + MediaQuery.of(context).padding.bottom,
+              14 + MediaQuery.paddingOf(context).bottom,
             ),
             decoration: BoxDecoration(
               color: context.warna.latar,
@@ -181,9 +181,10 @@ class _ClassHero extends StatelessWidget {
                   ),
                 ),
                 const Gap(14),
-                GestureDetector(
+                Tekan3D(
+                  depth: 4,
                   onTap: onJoin,
-                  child: Container(
+                  builder: (_, down) => Container(
                     height: 48,
                     padding: const EdgeInsets.symmetric(horizontal: 18),
                     decoration: BoxDecoration(
@@ -191,7 +192,7 @@ class _ClassHero extends StatelessWidget {
                       borderRadius: BorderRadius.circular(18),
                       boxShadow: [
                         BoxShadow(
-                            color: context.tepiNada(const Color(0xFFFFC79B)), offset: Offset(0, 4)),
+                            color: context.tepiNada(const Color(0xFFFFC79B)), offset: Offset(0, down ? 0 : 4)),
                       ],
                     ),
                     child: Row(

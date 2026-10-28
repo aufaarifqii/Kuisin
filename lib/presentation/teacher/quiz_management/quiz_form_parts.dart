@@ -198,7 +198,7 @@ class QuizFormDock extends StatelessWidget {
         20,
         14,
         20,
-        14 + MediaQuery.of(context).padding.bottom,
+        14 + MediaQuery.paddingOf(context).bottom,
       ),
       decoration: BoxDecoration(
         color: context.warna.permukaan,

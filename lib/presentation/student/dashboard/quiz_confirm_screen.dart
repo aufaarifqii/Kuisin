@@ -284,7 +284,7 @@ class _QuizConfirmScreenState extends State<QuizConfirmScreen> {
 
           Container(
             padding: EdgeInsets.fromLTRB(
-                20, 14, 20, 14 + MediaQuery.of(context).padding.bottom),
+                20, 14, 20, 14 + MediaQuery.paddingOf(context).bottom),
             decoration: BoxDecoration(
               color: context.warna.latar,
               border: Border(

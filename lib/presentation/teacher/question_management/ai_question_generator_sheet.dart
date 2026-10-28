@@ -137,20 +137,26 @@ class _AiQuestionGeneratorSheetState
   Future<void> _generate() async {
     final topic = _topicController.text.trim();
     // Validasi panjang topik dihapus agar guru bisa menempelkan (paste) modul yang panjang
+    // Kotak galat ada di ujung bawah formulir, sering di luar layar.
+    // Snackbar memberi tahu guru saat itu juga kenapa tombolnya ditolak.
+    void tolak(String pesan) {
+      setState(() => _errorMessage = pesan);
+      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      _beriTahu(pesan);
+    }
+
     if (topic.isEmpty) {
-      setState(() => _errorMessage = 'Materi / topik kuis tidak boleh kosong.');
+      tolak('Materi / topik kuis tidak boleh kosong.');
       return;
     }
 
     if (!_includeMc && !_includeEssay) {
-      setState(() =>
-          _errorMessage = 'Pilih setidaknya satu tipe soal (Pilihan Ganda atau Esai).');
+      tolak('Pilih setidaknya satu tipe soal (Pilihan Ganda atau Esai).');
       return;
     }
 
     if (!_jumlahValid) {
-      setState(() => _errorMessage =
-          'Jumlah soal harus 1 sampai ${AiGeneratorService.maksSoal}.');
+      tolak('Jumlah soal harus 1 sampai ${AiGeneratorService.maksSoal}.');
       return;
     }
 
@@ -205,17 +211,13 @@ class _AiQuestionGeneratorSheetState
         _beriTahu('${e.sebagian.length} dari $_questionCount soal berhasil '
             'dibuat. ${e.message}');
       } else {
-        setState(() {
-          _isGenerating = false;
-          _errorMessage = e.message;
-        });
+        setState(() => _isGenerating = false);
+        tolak(e.message);
       }
     } catch (e) {
       if (!mounted) return;
-      setState(() {
-        _isGenerating = false;
-        _errorMessage = e.toString().replaceFirst('Exception: ', '');
-      });
+      setState(() => _isGenerating = false);
+      tolak(e.toString().replaceFirst('Exception: ', ''));
     }
   }
 
@@ -555,9 +557,10 @@ class _AiQuestionGeneratorSheetState
   }
 
   Widget _goldButton() {
-    return GestureDetector(
+    return Tekan3D(
       onTap: _generate,
-      child: Container(
+      label: 'Buat $_questionCount Soal',
+      builder: (context, down) => Container(
         height: 56,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(26),
@@ -568,7 +571,7 @@ class _AiQuestionGeneratorSheetState
             colors: [context.tepiNada(const Color(0xFFFFD84D)), Color(0xFFFFC107)],
           ),
           boxShadow: [
-            BoxShadow(color: context.teksNada(const Color(0xFFC98F00)), offset: Offset(0, 5)),
+            BoxShadow(color: context.teksNada(const Color(0xFFC98F00)), offset: Offset(0, down ? 0 : 5)),
           ],
         ),
         child: Row(
@@ -594,15 +597,16 @@ class _AiQuestionGeneratorSheetState
     required Color fg,
     VoidCallback? onTap,
   }) {
-    return GestureDetector(
+    return Tekan3D(
       onTap: onTap,
-      child: Container(
+      label: label,
+      builder: (context, down) => Container(
         height: 60,
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(24),
           border: Border.all(color: border, width: 2),
-          boxShadow: [BoxShadow(color: shadow, offset: const Offset(0, 5))],
+          boxShadow: [BoxShadow(color: shadow, offset: Offset(0, down ? 0 : 5))],
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -1034,16 +1038,18 @@ class _AiQuestionGeneratorSheetState
 
   Widget _srcBtn(IconData icon, String label, VoidCallback onTap) {
     return Expanded(
-      child: GestureDetector(
+      child: Tekan3D(
         onTap: onTap,
-        child: Container(
+        label: label,
+        depth: 3,
+        builder: (context, down) => Container(
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
           decoration: BoxDecoration(
             color: context.latarNada(const Color(0xFFFFF8DC)),
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: context.tepiNada(const Color(0xFFFBEBA8)), width: 2),
             boxShadow: [
-              BoxShadow(color: context.tepiNada(const Color(0xFFF2DA8C)), offset: Offset(0, 3)),
+              BoxShadow(color: context.tepiNada(const Color(0xFFF2DA8C)), offset: Offset(0, down ? 0 : 3)),
             ],
           ),
           child: Column(

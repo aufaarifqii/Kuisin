@@ -141,10 +141,11 @@ class AttemptResultScreen extends ConsumerWidget {
                         Positioned(
                           top: topInset + 8,
                           left: 8,
-                          child: GestureDetector(
+                          child: Tekan3D(
+                            depth: 0,
                             onTap: () =>
                                 context.go(AppRoutes.studentDashboard),
-                            child: Container(
+                            builder: (_, __) => Container(
                               width: 44,
                               height: 44,
                               decoration: const BoxDecoration(

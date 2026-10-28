@@ -97,3 +97,67 @@ class _Button3DState extends State<Button3D> {
     );
   }
 }
+
+/// Efek tekan ala [Button3D] untuk tombol berdesain khusus. [builder]
+/// menerima `down` agar bayangan tombol bisa ikut menipis saat ditekan.
+/// [depth] 0 untuk tombol tanpa bayangan (teks, ikon): tombol meredup
+/// sesaat alih-alih turun.
+class Tekan3D extends StatefulWidget {
+  const Tekan3D({
+    super.key,
+    required this.onTap,
+    required this.builder,
+    this.depth = 5,
+    this.label,
+  });
+
+  final VoidCallback? onTap;
+  final Widget Function(BuildContext context, bool down) builder;
+  final double depth;
+  final String? label;
+
+  @override
+  State<Tekan3D> createState() => _Tekan3DState();
+}
+
+class _Tekan3DState extends State<Tekan3D> {
+  bool _down = false;
+
+  void _lepas() {
+    setState(() => _down = true);
+    widget.onTap!();
+    // Di dalam daftar yang bisa digeser, onTapDown baru datang bersamaan
+    // dengan onTapUp untuk ketukan cepat. Tahan sebentar agar efeknya terlihat.
+    Future.delayed(const Duration(milliseconds: 90), () {
+      if (mounted) setState(() => _down = false);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = widget.onTap != null;
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: widget.label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: enabled ? (_) => setState(() => _down = true) : null,
+        onTapCancel: () => setState(() => _down = false),
+        onTapUp: enabled ? (_) => _lepas() : null,
+        child: AnimatedOpacity(
+          duration: const Duration(milliseconds: 80),
+          opacity: !enabled
+              ? .45
+              : (_down && widget.depth == 0 ? .5 : 1),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 80),
+            transform:
+                Matrix4.translationValues(0, _down ? widget.depth : 0, 0),
+            child: widget.builder(context, _down),
+          ),
+        ),
+      ),
+    );
+  }
+}

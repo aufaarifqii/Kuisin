@@ -178,9 +178,10 @@ class _EssayGradingScreenState extends ConsumerState<EssayGradingScreen> {
 
   Widget _thumb(String url) {
     final img = _isImage(url);
-    return GestureDetector(
+    return Tekan3D(
+      depth: 0,
       onTap: () => img ? _openImage(url) : _openFile(url),
-      child: Container(
+      builder: (_, __) => Container(
         width: 56,
         height: 56,
         decoration: BoxDecoration(
