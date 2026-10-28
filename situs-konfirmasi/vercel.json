@@ -27,7 +27,7 @@
           "value": "kuisin-konfirmasi-email.vercel.app"
         }
       ],
-      "destination": "https://www.kuisin.my.id/$1",
+      "destination": "https://kuisin.app/$1",
       "permanent": true
     },
     {
@@ -38,7 +38,29 @@
           "value": "(www\\.)?kuisinku\\.my\\.id"
         }
       ],
-      "destination": "https://www.kuisin.my.id/$1",
+      "destination": "https://kuisin.app/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?kuisin\\.my\\.id"
+        }
+      ],
+      "destination": "https://kuisin.app/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.kuisin\\.app"
+        }
+      ],
+      "destination": "https://kuisin.app/$1",
       "permanent": true
     }
   ]
