@@ -637,7 +637,10 @@ class _PembahasanSection extends ConsumerWidget {
 
     if (data.soal.isEmpty) return const SizedBox.shrink();
 
-    final pg = data.soal.where((s) => s.isMultipleChoice).toList();
+    // Nomor & huruf opsi sama seperti yang dilihat siswa saat mengerjakan.
+    final soal = susunPembahasan(data.soal, attemptId);
+
+    final pg = soal.where((s) => s.isMultipleChoice).toList();
     final benar = pg.where((s) => s.benar).length;
 
     return Padding(
@@ -673,8 +676,8 @@ class _PembahasanSection extends ConsumerWidget {
             ),
           ),
           const Gap(12),
-          for (var i = 0; i < data.soal.length; i++) ...[
-            _PembahasanCard(nomor: i + 1, soal: data.soal[i]),
+          for (var i = 0; i < soal.length; i++) ...[
+            _PembahasanCard(nomor: i + 1, soal: soal[i]),
             const Gap(12),
           ],
         ],

@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import '../../core/constants/app_enums.dart';
+import '../../core/utils/acak.dart';
 
 /// Hasil RPC pembahasan_percobaan untuk satu percobaan siswa.
 class PembahasanPercobaan extends Equatable {
@@ -41,6 +42,20 @@ class PembahasanSoal extends Equatable {
   final double? score;
   final String? explanation;
 
+  /// Salinan dengan urutan opsi lain (disamakan dengan saat mengerjakan).
+  PembahasanSoal denganOpsi(List<PilihanPembahasan> opsi) => PembahasanSoal(
+        questionId: questionId,
+        type: type,
+        text: text,
+        points: points,
+        options: opsi,
+        correctOptionId: correctOptionId,
+        selectedOptionId: selectedOptionId,
+        essayText: essayText,
+        score: score,
+        explanation: explanation,
+      );
+
   bool get isMultipleChoice => type == QuestionType.multipleChoice;
   bool get dijawab =>
       isMultipleChoice ? selectedOptionId != null : (essayText ?? '').trim().isNotEmpty;
@@ -69,4 +84,15 @@ class PilihanPembahasan extends Equatable {
 
   @override
   List<Object?> get props => [id, text];
+}
+
+/// Susun pembahasan dengan urutan soal & opsi yang sama seperti saat siswa
+/// mengerjakan (lihat susunUntukPercobaan di question.dart).
+List<PembahasanSoal> susunPembahasan(
+    List<PembahasanSoal> soal, String attemptId) {
+  return [
+    for (final s in acakStabil(soal, attemptId, id: (s) => s.questionId))
+      s.denganOpsi(acakStabil(s.options, attemptId,
+          id: (o) => o.id, teks: (o) => o.text)),
+  ];
 }

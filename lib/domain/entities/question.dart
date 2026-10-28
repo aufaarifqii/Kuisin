@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import '../../../core/constants/app_enums.dart';
+import '../../core/utils/acak.dart';
 
 class Question extends Equatable {
   const Question({
@@ -40,6 +41,21 @@ class Question extends Equatable {
   // Alias untuk kompatibilitas
   List<AnswerOption> get answerOptions => options;
 
+  /// Salinan soal dengan urutan opsi lain (dipakai saat opsi diacak).
+  Question denganOpsi(List<AnswerOption> opsi) => Question(
+        id: id,
+        quizId: quizId,
+        orderIndex: orderIndex,
+        type: type,
+        text: text,
+        points: points,
+        options: opsi,
+        correctOptionId: correctOptionId,
+        explanation: explanation,
+        topik: topik,
+        level: level,
+      );
+
   bool get isMultipleChoice => type == QuestionType.multipleChoice;
   bool get isEssay => type == QuestionType.essay;
 
@@ -63,4 +79,14 @@ class AnswerOption extends Equatable {
 
   @override
   List<Object?> get props => [id, questionId, text, orderIndex];
+}
+
+/// Urutan soal & opsi yang dilihat siswa pada satu percobaan: acak per
+/// siswa, tetap sama bila kuis dibuka ulang. Lihat core/utils/acak.dart.
+List<Question> susunUntukPercobaan(List<Question> soal, String attemptId) {
+  return [
+    for (final q in acakStabil(soal, attemptId, id: (q) => q.id))
+      q.denganOpsi(acakStabil(q.options, attemptId,
+          id: (o) => o.id, teks: (o) => o.text)),
+  ];
 }

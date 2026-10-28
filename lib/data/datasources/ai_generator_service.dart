@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/constants/app_enums.dart';
+import '../../core/utils/acak.dart' show opsiPenutup;
 import '../models/question_model.dart' show rapikanTopik;
 
 class GeneratedQuestion {
@@ -312,14 +313,10 @@ class AiGeneratorService {
 /// atau "A dan B benar" tetap di belakang, karena tidak masuk akal di depan.
 @visibleForTesting
 List<int> urutanAcak(List<String> opsi, Random acak) {
-  final penutup = RegExp(
-    r'^(semua|tidak ada|bukan salah satu)|di atas|^[A-E] dan [A-E]\b',
-    caseSensitive: false,
-  );
   final bebas = <int>[];
   final tetap = <int>[];
   for (var i = 0; i < opsi.length; i++) {
-    (penutup.hasMatch(opsi[i].trim()) ? tetap : bebas).add(i);
+    (opsiPenutup.hasMatch(opsi[i].trim()) ? tetap : bebas).add(i);
   }
   return [...bebas..shuffle(acak), ...tetap];
 }

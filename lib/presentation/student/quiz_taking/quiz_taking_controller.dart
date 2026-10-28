@@ -123,7 +123,10 @@ class QuizTakingNotifier
 
       // 1. Fetch Attempt
       final attempt = await _repository.getAttempt(_attemptId);
-      final questions = await _repository.getAttemptQuestions(attempt.quizId);
+      // Urutan soal & opsi diacak per siswa (tetap sama bila dibuka ulang),
+      // supaya "nomor 1 apa?" atau "jawabannya B" tidak berguna bagi teman.
+      final questions = susunUntukPercobaan(
+          await _repository.getAttemptQuestions(attempt.quizId), attempt.id);
       final existingAnswers =
           await _repository.getAttemptAnswers(_attemptId);
 
