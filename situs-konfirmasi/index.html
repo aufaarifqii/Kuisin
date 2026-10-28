@@ -1413,7 +1413,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>
               Kirim Email
             </a>
-            <span class="alamat" data-surel-teks>kuisin.noreply [at] gmail.com</span>
+            <span class="alamat" data-surel-teks>support [at] kuisin.app</span>
           </div>
         </div>
       </div>
@@ -1470,7 +1470,7 @@
   <script>
     // Alamat email disusun lewat skrip agar tidak mudah dipanen bot.
     (function () {
-      var alamat = ['kuisin.noreply', 'gmail.com'].join('@');
+      var alamat = ['support', 'kuisin.app'].join('@');
       var tautan = 'mailto:' + alamat + '?subject=' + encodeURIComponent('Bantuan Kuisin');
       document.querySelectorAll('[data-surel]').forEach(function (a) { a.href = tautan; });
       document.querySelectorAll('[data-surel-teks]').forEach(function (el) { el.textContent = alamat; });
