@@ -280,7 +280,7 @@ void main() {
     expect(find.text('Nilainya turun dari kuis ke kuis'), findsOneWidget);
     expect(find.textContaining('1 siswa belum punya nilai harian'), findsOneWidget);
     // Guru biasa hanya melihat hasilnya, tanpa evaluasi & detail teknis.
-    expect(find.text('Seberapa tepat tebakannya?'.toUpperCase()), findsNothing);
+    expect(find.text('Seberapa tepat tebakannya?'), findsNothing);
     expect(find.text('Detail teknis (untuk laporan)'), findsNothing);
     expect(find.text('R²'), findsNothing);
   });
@@ -325,7 +325,7 @@ void main() {
       admin: true,
     );
 
-    expect(find.text('Seberapa tepat tebakannya?'.toUpperCase()), findsOneWidget);
+    expect(find.text('Seberapa tepat tebakannya?'), findsOneWidget);
     await tester.tap(find.text('Detail teknis (untuk laporan)'));
     await tester.pumpAndSettle();
 
@@ -340,7 +340,7 @@ void main() {
     expect(find.textContaining('Data nyata:'), findsNWidgets(4));
     expect(find.textContaining('sintetis'), findsNothing);
     // Tabel prediksi lengkap ikut muncul untuk mapel yang otomatis terpilih.
-    expect(find.text('Tabel prediksi siswa lengkap'.toUpperCase()), findsOneWidget);
+    expect(find.text('Tabel prediksi siswa lengkap'), findsOneWidget);
   });
 
   testWidgets('detail teknis: model yang belum terlatih menampilkan alasannya',
