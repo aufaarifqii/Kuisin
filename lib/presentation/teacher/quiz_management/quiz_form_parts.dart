@@ -544,7 +544,7 @@ class _JenisQuizPickerState extends State<JenisQuizPicker> {
         'rekap dihitung.';
   }
 
-  Widget _tile(context, QuizJenis jenis) {
+  Widget _tile(BuildContext context, QuizJenis jenis) {
     final on = widget.value == jenis;
     // Angka pada kartu mengikuti bobot yang sedang diketik guru.
     final tampil = on ? (_terbaca(_bobotCtrl.text) ?? jenis.bobot) : jenis.bobot;
