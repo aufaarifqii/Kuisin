@@ -127,6 +127,10 @@ class QuizAnalyticsScreen extends ConsumerWidget {
                     ),
                     const Gap(20),
 
+                    // Penguasaan per topik & level kognitif
+                    _PenguasaanTopik(soal: analytics.questionStats),
+                    const Gap(20),
+
                     // Analisis butir soal
                     PuffyCard(
                       padding: const EdgeInsets.all(18),
@@ -240,6 +244,27 @@ class QuizAnalyticsScreen extends ConsumerWidget {
                                       ),
                                     ],
                                   ),
+                                  if (item.topik != null ||
+                                      item.level != null) ...[
+                                    const Gap(6),
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 38),
+                                      child: Text(
+                                        [
+                                          if (item.topik != null) item.topik!,
+                                          if (item.level != null)
+                                            '${item.level!.kode} ${item.level!.label}',
+                                        ].join('  ·  '),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700,
+                                          color: context.warna.teksKedua,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                   const Gap(10),
                                   ClipRRect(
                                     borderRadius: BorderRadius.circular(6),
@@ -661,6 +686,204 @@ class _Podium extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Rata-rata kelas per topik (terlemah di atas) dan per level kognitif.
+/// Bila belum ada soal berlabel, tampil ajakan singkat untuk melabeli soal.
+class _PenguasaanTopik extends StatelessWidget {
+  const _PenguasaanTopik({required this.soal});
+
+  final List<QuestionAccuracyItem> soal;
+
+  static Color _warna(double persen) => persen < 50
+      ? AppColors.error
+      : persen < 75
+          ? AppColors.warning
+          : AppColors.success;
+
+  @override
+  Widget build(BuildContext context) {
+    final topik = penguasaanPerTopik(soal);
+    final level = penguasaanPerLevel(soal);
+    final terlemah = topik.isNotEmpty && topik.first.lemah ? topik.first : null;
+
+    return PuffyCard(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const _SectionTitle(
+            icon: Icons.track_changes_rounded,
+            color: AppColors.primary,
+            title: 'Penguasaan per Topik',
+            subtitle: 'Rata-rata skor kelas, dari topik yang paling lemah',
+          ),
+          const Gap(14),
+          if (topik.isEmpty && level.isEmpty)
+            Text(
+              'Isi topik dan level di setiap soal (Kelola Soal → edit soal) '
+              'untuk melihat topik mana yang belum dikuasai kelas.',
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.4,
+                color: context.warna.teksKedua,
+              ),
+            ),
+          if (terlemah != null) ...[
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: context.warna.galatLembut.withAlpha(90),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(text: 'Kelas paling lemah di '),
+                    TextSpan(
+                      text: terlemah.label,
+                      style: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    TextSpan(
+                        text: ' (rata-rata ${terlemah.persen.round()}%). '
+                            'Topik ini layak dibahas ulang.'),
+                  ],
+                ),
+                style: const TextStyle(fontSize: 12.5, height: 1.4),
+              ),
+            ),
+            const Gap(12),
+          ],
+          for (final k in topik) _BarisPenguasaan(k, warna: _warna(k.persen)),
+          if (level.isNotEmpty) ...[
+            if (topik.isNotEmpty) const Gap(8),
+            Text(
+              'Per level kognitif',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                color: context.warna.teksKedua,
+              ),
+            ),
+            const Gap(8),
+            Row(
+              children: [
+                for (var i = 0; i < level.length; i++) ...[
+                  if (i > 0) const Gap(8),
+                  Expanded(
+                    child: _KotakLevel(level[i], warna: _warna(level[i].persen)),
+                  ),
+                ],
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _BarisPenguasaan extends StatelessWidget {
+  const _BarisPenguasaan(this.k, {required this.warna});
+
+  final PenguasaanKelompok k;
+  final Color warna;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  k.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Text(
+                '${k.jumlahSoal} soal',
+                style: TextStyle(fontSize: 11, color: context.warna.teksKedua),
+              ),
+              const Gap(10),
+              Text(
+                '${k.persen.round()}%',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800,
+                  color: warna,
+                ),
+              ),
+            ],
+          ),
+          const Gap(6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: LinearProgressIndicator(
+              minHeight: 8,
+              value: k.persen / 100,
+              backgroundColor: context.warna.permukaanLembut,
+              valueColor: AlwaysStoppedAnimation(warna),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _KotakLevel extends StatelessWidget {
+  const _KotakLevel(this.k, {required this.warna});
+
+  final PenguasaanKelompok k;
+  final Color warna;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: k.level?.keterangan ?? k.label,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+        decoration: BoxDecoration(
+          color: context.warna.permukaanLembut,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: context.warna.tepi, width: 2),
+        ),
+        child: Column(
+          children: [
+            Text(
+              '${k.persen.round()}%',
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+                color: warna,
+              ),
+            ),
+            const Gap(2),
+            Text(
+              '${k.level?.kode ?? ''} ${k.label}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
+            ),
+            Text(
+              '${k.jumlahSoal} soal',
+              style: TextStyle(fontSize: 10, color: context.warna.teksKedua),
+            ),
+          ],
+        ),
       ),
     );
   }

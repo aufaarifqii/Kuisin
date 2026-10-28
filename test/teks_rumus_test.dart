@@ -51,6 +51,27 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  test('rumus sederhana tidak perlu digambar', () {
+    for (final s in [r'128', r'8\,\mathrm{cm}', r'x = 2', r'3, 7, 11, \ldots']) {
+      expect(perluDigambar(s), isFalse, reason: s);
+    }
+    for (final s in [
+      r'x^2',
+      r'\frac{1}{2}',
+      r'\sqrt{2}',
+      r'\ce{H2O}',
+      r'\lim_{x \to 0} x',
+    ]) {
+      expect(perluDigambar(s), isTrue, reason: s);
+    }
+  });
+
+  testWidgets('opsi angka biasa tampil dengan huruf aplikasi', (t) async {
+    await pasang(t, r'$8\,\mathrm{cm}$');
+    expect(find.byType(Math), findsNothing);
+    expect(find.text('8 cm'), findsOneWidget);
+  });
+
   testWidgets('daftar ringkas memakai versi teks', (t) async {
     await pasang(t, r'Hitung $\frac{1}{2}$', maxLines: 1);
     expect(find.byType(Math), findsNothing);

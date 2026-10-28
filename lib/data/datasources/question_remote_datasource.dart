@@ -13,6 +13,8 @@ abstract class QuestionRemoteDataSource {
     List<String>? optionTexts,
     int? correctOptionIndex,
     String? explanation,
+    String? topik,
+    LevelKognitif? level,
   });
   Future<QuestionModel> updateQuestion({
     required String questionId,
@@ -24,6 +26,8 @@ abstract class QuestionRemoteDataSource {
     List<Map<String, dynamic>>? options,
     String? correctOptionId,
     String? explanation,
+    String? topik,
+    LevelKognitif? level,
   });
   Future<void> deleteQuestion(String questionId);
   Future<void> reorderQuestions(String quizId, List<String> questionIds);
@@ -77,6 +81,8 @@ class QuestionRemoteDataSourceImpl implements QuestionRemoteDataSource {
     List<String>? optionTexts,
     int? correctOptionIndex,
     String? explanation,
+    String? topik,
+    LevelKognitif? level,
   }) async {
     // 1. Insert question
     final questionResp = await _supabase
@@ -87,6 +93,8 @@ class QuestionRemoteDataSourceImpl implements QuestionRemoteDataSource {
           'text': text,
           'points': points,
           'order_index': orderIndex,
+          'topik': rapikanTopik(topik),
+          'level_kognitif': level?.nilai,
         })
         .select()
         .single();
@@ -148,6 +156,8 @@ class QuestionRemoteDataSourceImpl implements QuestionRemoteDataSource {
     List<Map<String, dynamic>>? options,
     String? correctOptionId,
     String? explanation,
+    String? topik,
+    LevelKognitif? level,
   }) async {
     // 1. Update question row
     await _supabase.from('questions').update({
@@ -155,6 +165,8 @@ class QuestionRemoteDataSourceImpl implements QuestionRemoteDataSource {
       'text': text,
       'points': points,
       'order_index': orderIndex,
+      'topik': rapikanTopik(topik),
+      'level_kognitif': level?.nilai,
     }).eq('id', questionId);
 
     // 2. For multiple choice, update options

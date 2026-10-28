@@ -55,6 +55,23 @@ int _cariTutup(String teks, int mulai) {
 
 bool adaRumus(String teks) => pecahRumus(teks).any((p) => p.rumus);
 
+const _pembungkusPolos = {'mathrm', 'text', 'textbf', 'textit', 'operatorname'};
+
+/// Rumus perlu digambar bila punya tata letak (pangkat, indeks, pecahan,
+/// akar, limit, ...). `$128$`, `$8\,\mathrm{cm}$`, `$x = 2$` cukup ditulis
+/// dengan huruf biasa, supaya tidak tampil dengan font serif yang berbeda.
+bool perluDigambar(String tex) {
+  final s = siapkanLatex(tex);
+  if (s.contains('^') || s.contains('_')) return true;
+  for (final m in RegExp(r'\\([A-Za-z]+)').allMatches(s)) {
+    final nama = m[1]!;
+    if (!_simbolPolos.containsKey(nama) && !_pembungkusPolos.contains(nama)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /// Versi teks polos untuk tempat yang tidak bisa menggambar rumus
 /// (ekspor Excel, notifikasi, judul ringkas): `\frac{a}{b}` → `a/b`, dst.
 String rumusKeTeks(String teks) {
@@ -342,8 +359,10 @@ class TeksRumus extends StatelessWidget {
       );
     }
 
-    // Daftar ringkas (maxLines) tidak cukup tinggi untuk pecahan bertumpuk.
-    if (maxLines != null) {
+    // Daftar ringkas (maxLines) tidak cukup tinggi untuk pecahan bertumpuk;
+    // rumus sederhana cukup huruf biasa.
+    if (maxLines != null ||
+        !potongan.any((p) => p.rumus && perluDigambar(p.isi))) {
       return Text(
         rumusKeTeks(teks),
         style: style,
@@ -361,6 +380,8 @@ class TeksRumus extends StatelessWidget {
           for (final p in potongan)
             if (!p.rumus)
               TextSpan(text: p.isi)
+            else if (!perluDigambar(p.isi))
+              TextSpan(text: rumusKeTeks('\$${p.isi}\$'))
             else
               WidgetSpan(
                 alignment: PlaceholderAlignment.middle,

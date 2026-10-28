@@ -12,6 +12,8 @@ abstract class QuestionRepository {
     List<String>? optionTexts,
     int? correctOptionIndex,
     String? explanation,
+    String? topik,
+    LevelKognitif? level,
   });
   Future<Question> updateQuestion({
     required String questionId,
@@ -23,6 +25,8 @@ abstract class QuestionRepository {
     List<Map<String, dynamic>>? options,
     String? correctOptionId,
     String? explanation,
+    String? topik,
+    LevelKognitif? level,
   });
   Future<void> deleteQuestion(String questionId);
   Future<void> reorderQuestions(String quizId, List<String> questionIds);

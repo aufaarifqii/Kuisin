@@ -599,6 +599,23 @@ class _TimelineRow extends StatelessWidget {
                         height: 1.5,
                       ),
                     ),
+                    if (question.topik != null || question.level != null) ...[
+                      const Gap(6),
+                      Text(
+                        [
+                          if (question.topik != null) question.topik!,
+                          if (question.level != null)
+                            '${question.level!.kode} ${question.level!.label}',
+                        ].join('  ·  '),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: context.warna.teksKedua,
+                        ),
+                      ),
+                    ],
                     if (expanded) ...[
                       if (isMC && question.options.isNotEmpty) ...[
                         const Gap(14),

@@ -33,6 +33,8 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _textController;
   late TextEditingController _explanationController;
+  late TextEditingController _topikController;
+  LevelKognitif? _level;
   double _points = 1.0;
 
   late QuestionType _questionType;
@@ -49,6 +51,9 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
     _textController = TextEditingController(text: widget.question?.text ?? '');
     _explanationController =
         TextEditingController(text: widget.question?.explanation ?? '');
+    _topikController =
+        TextEditingController(text: widget.question?.topik ?? '');
+    _level = widget.question?.level;
     _points = widget.question?.points ?? 1.0;
 
     if (_isEditing && widget.question!.options.isNotEmpty) {
@@ -74,6 +79,7 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
   void dispose() {
     _textController.dispose();
     _explanationController.dispose();
+    _topikController.dispose();
     for (final c in _optionControllers) {
       c.dispose();
     }
@@ -141,6 +147,8 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
               orderIndex: widget.question!.orderIndex,
               options: optionsList,
               explanation: _explanationController.text,
+              topik: _topikController.text,
+              level: _level,
             );
       } else {
         // Add new question
@@ -159,6 +167,8 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                   ? _selectedCorrectIndex
                   : null,
               explanation: _explanationController.text,
+              topik: _topikController.text,
+              level: _level,
             );
       }
 
@@ -242,6 +252,124 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
   String get _pointsText => _points == _points.truncateToDouble()
       ? _points.toStringAsFixed(0)
       : _points.toString();
+
+  /// Topik & level kognitif: dipakai analitik "Penguasaan per Topik".
+  /// Topik yang sudah dipakai soal lain di kuis ini ditawarkan sebagai
+  /// pilihan cepat, supaya penulisannya seragam.
+  Widget _kartuTopikLevel() {
+    final topikLain = <String>{
+      for (final q in ref.watch(quizQuestionsProvider(widget.quizId)).valueOrNull ??
+          const <Question>[])
+        if (q.topik != null) q.topik!,
+    }.toList()
+      ..sort();
+
+    return FormCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const FormLabel('Topik & level (opsional)'),
+          const Gap(4),
+          Text(
+            'Dipakai di Analitik untuk melihat topik mana yang belum dikuasai kelas.',
+            style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: context.warna.teksKedua),
+          ),
+          const Gap(8),
+          DesignField(
+            controller: _topikController,
+            hint: 'Contoh: Pecahan Senilai',
+          ),
+          if (topikLain.isNotEmpty) ...[
+            const Gap(8),
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _topikController,
+              builder: (context, v, _) => Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final t in topikLain)
+                    _pilihan(
+                      t,
+                      dipilih: v.text.trim().toLowerCase() == t.toLowerCase(),
+                      onTap: () => _topikController.text = t,
+                    ),
+                ],
+              ),
+            ),
+          ],
+          const Gap(14),
+          const FormLabel('Level kognitif'),
+          const Gap(8),
+          Row(
+            children: [
+              for (final l in LevelKognitif.values) ...[
+                if (l != LevelKognitif.values.first) const Gap(8),
+                Expanded(
+                  child: _pilihan(
+                    l.label,
+                    dipilih: _level == l,
+                    lebar: true,
+                    // Ketuk lagi untuk mengosongkan.
+                    onTap: () =>
+                        setState(() => _level = _level == l ? null : l),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          if (_level != null) ...[
+            const Gap(6),
+            Text(
+              _level!.keterangan,
+              style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: context.warna.teksKedua),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _pilihan(
+    String label, {
+    required bool dipilih,
+    required VoidCallback onTap,
+    bool lebar = false,
+  }) {
+    return Tekan3D(
+      depth: 0,
+      onTap: onTap,
+      label: label,
+      builder: (context, _) => AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        padding: EdgeInsets.symmetric(horizontal: lebar ? 4 : 12, vertical: 8),
+        alignment: lebar ? Alignment.center : null,
+        decoration: BoxDecoration(
+          color: dipilih ? AppColors.primary : context.warna.permukaanLembut,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: dipilih ? context.warna.aksenTeks : context.warna.tepi,
+            width: 2,
+          ),
+        ),
+        child: Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w800,
+            color: dipilih ? Colors.white : context.warna.teks,
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -455,6 +583,8 @@ class _QuestionFormSheetState extends ConsumerState<QuestionFormSheet> {
                   ],
                 ),
               ),
+            const Gap(14),
+            _kartuTopikLevel(),
             const Gap(14),
             FormCard(
               child: Column(

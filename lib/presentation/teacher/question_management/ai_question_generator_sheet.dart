@@ -315,6 +315,8 @@ class _AiQuestionGeneratorSheetState
               correctOptionIndex:
                   gq.isMultipleChoice ? gq.correctOptionIndex : null,
               explanation: gq.explanation,
+              topik: gq.topik,
+              level: gq.level,
             );
       }
 
@@ -758,9 +760,13 @@ class _AiQuestionGeneratorSheetState
                     const Gap(8),
                     Expanded(
                       child: Text(
-                        q.isMultipleChoice
-                            ? 'Kunci: ${q.correctOptionIndex != null && q.correctOptionIndex! < letters.length ? letters[q.correctOptionIndex!] : '-'}'
-                            : 'Esai dinilai manual olehmu',
+                        [
+                          q.isMultipleChoice
+                              ? 'Kunci: ${q.correctOptionIndex != null && q.correctOptionIndex! < letters.length ? letters[q.correctOptionIndex!] : '-'}'
+                              : 'Esai dinilai manual olehmu',
+                          if (q.topik != null) q.topik!,
+                          if (q.level != null) '${q.level!.kode} ${q.level!.label}',
+                        ].join('  ·  '),
                         style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,

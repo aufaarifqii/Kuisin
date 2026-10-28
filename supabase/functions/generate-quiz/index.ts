@@ -206,6 +206,10 @@ ATURAN UMUM:
   * Pilihan ganda: jelaskan langkah/alasan kenapa kunci benar, lalu sebut satu kekeliruan umum yang membuat siswa memilih pengecoh.
   * Esai: tulis poin-poin jawaban yang diharapkan.
   * Jangan hanya mengulang kunci jawaban ("Jawabannya A karena A benar" DILARANG).
+- "topic" adalah nama sub-bab materi soal itu, 1–4 kata, tanpa LaTeX, mis. "Pecahan Senilai", "Hukum Newton II", "Stoikiometri".
+  * Pakai nama sub-bab yang lazim di buku pelajaran, dan nama yang PERSIS SAMA untuk soal-soal dengan sub-bab yang sama, karena guru memakainya untuk melihat penguasaan kelas per topik.
+- "level" adalah level kognitif (angka): 1 = Pemahaman (mengingat/memahami konsep), 2 = Penerapan (memakai rumus/konsep pada soal rutin), 3 = Penalaran (menganalisis, membandingkan, menyimpulkan, soal tidak rutin).
+  * Sesuaikan sebaran level dengan tingkat kesulitan yang diminta.
 ${aturanHindari}
 Ketentuan Tipe Soal:
 - Tingkat Kesulitan: ${o.difficulty}
@@ -225,14 +229,18 @@ Format Output WAJIB berupa JSON Array murni tanpa awalan/akhiran markdown dengan
     "question": "Pertanyaan pilihan ganda di sini...",
     "options": ["Opsi Unik 1", "Opsi Unik 2", "Opsi Unik 3", "Opsi Unik 4"],
     "correct_answer": "Opsi Unik 1",
-    "explanation": "Penjelasan di sini..."
+    "explanation": "Penjelasan di sini...",
+    "topic": "Nama Sub-bab",
+    "level": 2
   },
   {
     "type": "essay",
     "question": "Pertanyaan esai di sini...",
     "options": [],
     "correct_answer": "",
-    "explanation": "Penjelasan/kunci jawaban esai..."
+    "explanation": "Penjelasan/kunci jawaban esai...",
+    "topic": "Nama Sub-bab",
+    "level": 3
   }
 ]`;
 }

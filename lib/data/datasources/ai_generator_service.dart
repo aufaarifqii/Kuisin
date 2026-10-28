@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/constants/app_enums.dart';
+import '../models/question_model.dart' show rapikanTopik;
 
 class GeneratedQuestion {
   final QuestionType type;
@@ -12,6 +14,8 @@ class GeneratedQuestion {
   final List<String> options;
   final int? correctOptionIndex;
   final String? explanation;
+  final String? topik;
+  final LevelKognitif? level;
 
   GeneratedQuestion({
     required this.type,
@@ -20,6 +24,8 @@ class GeneratedQuestion {
     this.options = const [],
     this.correctOptionIndex,
     this.explanation,
+    this.topik,
+    this.level,
   });
 
   bool get isMultipleChoice => type == QuestionType.multipleChoice;
@@ -225,7 +231,7 @@ class AiGeneratorService {
         data is Map ? (data['questions'] as List<dynamic>? ?? []) : [];
     return questionsJson
         .whereType<Map>()
-        .map((m) => _soalDariJson(Map<String, dynamic>.from(m)))
+        .map((m) => soalDariJson(Map<String, dynamic>.from(m)))
         .toList();
   }
 
@@ -246,7 +252,9 @@ class AiGeneratorService {
     );
   }
 
-  static GeneratedQuestion _soalDariJson(Map<String, dynamic> map) {
+  @visibleForTesting
+  static GeneratedQuestion soalDariJson(Map<String, dynamic> map,
+      {Random? acak}) {
     final text = map['question'] as String? ?? 'Pertanyaan Kuis';
     final rawOptions = map['options'] as List<dynamic>? ?? [];
     final options = rawOptions.map((e) => e.toString()).toList();
@@ -277,6 +285,12 @@ class AiGeneratorService {
       }
     }
 
+    // AI hampir selalu menaruh jawaban benar di opsi pertama, sehingga
+    // kuncinya selalu A. Acak urutannya; kunci ikut berpindah.
+    final urutan = urutanAcak(options, acak ?? Random());
+    final opsiAcak = [for (final i in urutan) options[i]];
+    final kunciAcak = urutan.indexOf(correctIdx ?? 0);
+
     final qType = (map['type'] == 'essay')
         ? QuestionType.essay
         : QuestionType.multipleChoice;
@@ -285,9 +299,27 @@ class AiGeneratorService {
       type: qType,
       text: text,
       points: qType == QuestionType.essay ? 20.0 : 10.0,
-      options: options,
-      correctOptionIndex: correctIdx ?? 0,
+      options: opsiAcak,
+      correctOptionIndex: kunciAcak < 0 ? 0 : kunciAcak,
       explanation: explanation,
+      topik: rapikanTopik(map['topic']?.toString()),
+      level: LevelKognitif.dariNilai(map['level']),
     );
   }
+}
+
+/// Urutan baru indeks opsi. Opsi penutup seperti "Semua jawaban benar"
+/// atau "A dan B benar" tetap di belakang, karena tidak masuk akal di depan.
+@visibleForTesting
+List<int> urutanAcak(List<String> opsi, Random acak) {
+  final penutup = RegExp(
+    r'^(semua|tidak ada|bukan salah satu)|di atas|^[A-E] dan [A-E]\b',
+    caseSensitive: false,
+  );
+  final bebas = <int>[];
+  final tetap = <int>[];
+  for (var i = 0; i < opsi.length; i++) {
+    (penutup.hasMatch(opsi[i].trim()) ? tetap : bebas).add(i);
+  }
+  return [...bebas..shuffle(acak), ...tetap];
 }

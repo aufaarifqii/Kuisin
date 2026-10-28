@@ -1,4 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../core/constants/app_enums.dart';
 import '../../domain/entities/quiz_analytics.dart';
 
 abstract class AnalyticsRemoteDataSource {
@@ -24,7 +25,7 @@ class AnalyticsRemoteDataSourceImpl implements AnalyticsRemoteDataSource {
     // 2. Ambil seluruh pertanyaan
     final questionsResp = await _supabase
         .from('questions')
-        .select('id, text, type, points, order_index')
+        .select('id, text, type, points, order_index, topik, level_kognitif')
         .eq('quiz_id', quizId)
         .order('order_index', ascending: true);
 
@@ -66,6 +67,8 @@ class AnalyticsRemoteDataSourceImpl implements AnalyticsRemoteDataSource {
             totalAnswers: 0,
             correctAnswers: 0,
             averageScore: 0.0,
+            topik: q['topik'] as String?,
+            level: LevelKognitif.dariNilai(q['level_kognitif']),
           );
         }).toList(),
         studentRankings: const [],
@@ -163,6 +166,8 @@ class AnalyticsRemoteDataSourceImpl implements AnalyticsRemoteDataSource {
         totalAnswers: totalAns,
         correctAnswers: correctAns,
         averageScore: avgQScore,
+        topik: q['topik'] as String?,
+        level: LevelKognitif.dariNilai(q['level_kognitif']),
       );
     }).toList();
 

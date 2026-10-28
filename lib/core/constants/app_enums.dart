@@ -58,6 +58,29 @@ enum QuestionType {
       this == QuestionType.multipleChoice ? 'Pilihan Ganda' : 'Esai';
 }
 
+/// Level kognitif soal, mengikuti level AKM. Disimpan sebagai angka 1–3
+/// di kolom questions.level_kognitif.
+enum LevelKognitif {
+  pemahaman(1, 'Pemahaman', 'Mengingat & memahami konsep (C1–C2)'),
+  penerapan(2, 'Penerapan', 'Memakai konsep pada soal rutin (C3)'),
+  penalaran(3, 'Penalaran', 'Menganalisis, menilai, mencipta (C4–C6)');
+
+  const LevelKognitif(this.nilai, this.label, this.keterangan);
+  final int nilai;
+  final String label;
+  final String keterangan;
+
+  String get kode => 'L$nilai';
+
+  static LevelKognitif? dariNilai(Object? v) {
+    final n = v is num ? v.toInt() : int.tryParse('${v ?? ''}');
+    for (final l in LevelKognitif.values) {
+      if (l.nilai == n) return l;
+    }
+    return null;
+  }
+}
+
 /// Status kuis
 enum QuizStatus {
   draft('draft'),

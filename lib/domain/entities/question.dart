@@ -12,6 +12,8 @@ class Question extends Equatable {
     this.options = const [],
     this.correctOptionId,
     this.explanation,
+    this.topik,
+    this.level,
   });
 
   final String id;
@@ -31,6 +33,10 @@ class Question extends Equatable {
   /// pembahasan_percobaan setelah guru membukanya).
   final String? explanation;
 
+  /// Label opsional untuk analitik per topik/level.
+  final String? topik;
+  final LevelKognitif? level;
+
   // Alias untuk kompatibilitas
   List<AnswerOption> get answerOptions => options;
 
@@ -39,7 +45,7 @@ class Question extends Equatable {
 
   @override
   List<Object?> get props =>
-      [id, quizId, orderIndex, type, text, points, options, correctOptionId, explanation];
+      [id, quizId, orderIndex, type, text, points, options, correctOptionId, explanation, topik, level];
 }
 
 class AnswerOption extends Equatable {

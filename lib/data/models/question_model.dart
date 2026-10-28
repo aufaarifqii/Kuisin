@@ -13,6 +13,8 @@ class QuestionModel extends Question {
     super.options = const [],
     super.correctOptionId,
     super.explanation,
+    super.topik,
+    super.level,
   });
 
   factory QuestionModel.fromJson(Map<String, dynamic> json) {
@@ -56,6 +58,8 @@ class QuestionModel extends Question {
       options: options,
       correctOptionId: correctOptionId,
       explanation: explanation,
+      topik: rapikanTopik(json['topik'] as String?),
+      level: LevelKognitif.dariNilai(json['level_kognitif']),
     );
   }
 
@@ -66,8 +70,19 @@ class QuestionModel extends Question {
       'type': type.value,
       'text': text,
       'points': points,
+      'topik': topik,
+      'level_kognitif': level?.nilai,
     };
   }
 
   Question toEntity() => this;
+}
+
+/// Topik kosong menjadi null; spasi berlebih dirapikan dan panjang dibatasi
+/// 60 karakter (sesuai CHECK di migration 028). Huruf besar/kecil
+/// dibiarkan ("pH larutan"); analitik mengelompokkan tanpa membedakannya.
+String? rapikanTopik(String? topik) {
+  final t = (topik ?? '').trim().replaceAll(RegExp(r'\s+'), ' ');
+  if (t.isEmpty) return null;
+  return t.length > 60 ? t.substring(0, 60).trim() : t;
 }

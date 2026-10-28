@@ -39,6 +39,8 @@ class QuestionController extends StateNotifier<AsyncValue<void>> {
     List<String>? optionTexts,
     int? correctOptionIndex,
     String? explanation,
+    String? topik,
+    LevelKognitif? level,
   }) async {
     state = const AsyncValue.loading();
     try {
@@ -51,6 +53,8 @@ class QuestionController extends StateNotifier<AsyncValue<void>> {
         optionTexts: optionTexts,
         correctOptionIndex: correctOptionIndex,
         explanation: explanation,
+        topik: topik,
+        level: level,
       );
       state = const AsyncValue.data(null);
       _ref.invalidate(quizQuestionsProvider(quizId));
@@ -72,6 +76,8 @@ class QuestionController extends StateNotifier<AsyncValue<void>> {
     List<Map<String, dynamic>>? options,
     String? correctOptionId,
     String? explanation,
+    String? topik,
+    LevelKognitif? level,
   }) async {
     state = const AsyncValue.loading();
     try {
@@ -85,6 +91,8 @@ class QuestionController extends StateNotifier<AsyncValue<void>> {
         options: options,
         correctOptionId: correctOptionId,
         explanation: explanation,
+        topik: topik,
+        level: level,
       );
       state = const AsyncValue.data(null);
       _ref.invalidate(quizQuestionsProvider(quizId));
