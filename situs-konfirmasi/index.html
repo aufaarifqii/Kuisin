@@ -599,8 +599,7 @@
     }
 
     /* ============ Kaki: pita oranye penuh ============ */
-    footer.pita { position: relative; background: var(--oranye); color: #FFE7D4; padding: 72px 0 40px; margin-top: 70px; }
-    footer.pita .intip { position: absolute; top: -78px; right: max(24px, calc(50% - 560px)); width: 120px; }
+    footer.pita { position: relative; background: var(--oranye); color: #FFE7D4; padding: 72px 0 40px; border-top: 1px solid rgba(255, 255, 255, .22); }
     footer.pita .wadah { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr; gap: 36px; align-items: start; }
     @media (max-width: 860px) { footer.pita .wadah { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 480px) { footer.pita .wadah { grid-template-columns: 1fr; } }
@@ -1702,7 +1701,6 @@
   </main>
 
   <footer class="pita">
-    <img class="intip" src="/aset/kiko_senang.png?v=2" alt="" width="120" height="120">
     <div class="wadah">
       <div>
         <div class="merek-kaki"><img src="/aset/kiko_ikon.png" alt="">Kuisin</div>
@@ -2590,7 +2588,9 @@
     var hop=lompat>0?-Math.sin(lompat*Math.PI)*36:0;
     m.style.transform="translate("+x+"px,"+(y+hop)+"px) rotate("+miring+"deg) scaleX("+arah+")";
     var gw=gel.offsetWidth,gx=x+ukuran*.82;if(gx+gw>pita.clientWidth-8)gx=x-gw+ukuran*.18;
-    gx=Math.max(8,gx);gel.style.transform="translate("+gx+"px,"+Math.max(8,y+hop-6)+"px)";
+    // HP: gelembung di samping badan maskot supaya tidak menutupi kata "Kuisin"
+    var gy=pita.clientWidth<640?y+hop+ukuran*.45:y+hop-6;
+    gx=Math.max(8,gx);gel.style.transform="translate("+gx+"px,"+Math.max(8,gy)+"px)";
   }
   function langkah(t){
     if(!reduce){
