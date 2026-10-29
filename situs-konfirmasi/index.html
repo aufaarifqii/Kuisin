@@ -904,8 +904,8 @@
     .ak-kartu{position:absolute;left:-170px;top:-300px;width:340px;height:600px;border-radius:34px;background:var(--krem);border:1.5px solid var(--garis-tebal);transform-style:preserve-3d;box-shadow:0 2px 0 var(--garis-tebal)}
     .ak-b{position:absolute;transform-style:preserve-3d;box-shadow:0 calc(var(--p,0)*22px) calc(var(--p,0)*30px) rgba(46,30,23,calc(var(--p,0)*.16));transition:outline-color .2s,opacity .3s;outline:2px solid transparent;outline-offset:3px}
     .ak-b.sorot{outline-color:var(--oranye)}
-    .ak-kartu.fokus .ak-b{opacity:.5}
-    .ak-kartu.fokus .ak-b.sorot{opacity:1}
+    /* bagian aktif diangkat dan diberi cahaya oranye; bagian lain tetap jelas terbaca */
+    .ak-b.sorot{box-shadow:0 0 0 1px var(--oranye),0 18px 34px -8px rgba(255,107,0,.45)}
     /* HP: label samping diganti satu keterangan di bawah kartu */
     .ak-panggung.sempit .ak-lbl-wadah{display:none}
     .ak-ket{display:none;position:absolute;left:8px;right:8px;bottom:6px;max-width:360px;margin:0 auto;background:var(--putih);border:1.5px solid var(--garis);border-radius:16px;padding:10px 14px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none}
@@ -1027,8 +1027,13 @@
     @media (max-width:860px){
       .kl-bagian{padding:72px 0 64px}
       .kl-a3,.kl-a4,.kl-hasil,.kl-kursor{display:none}
-      .kl-a1,.kl-a2{position:relative;left:auto;right:auto;top:auto;display:inline-block;width:auto;min-width:170px;margin:0 6px 20px;animation:none}
-      .kl-atas{text-align:center;padding:0 16px}
+      /* HP: dua kartu berdampingan, ukuran sama, sedikit miring berlawanan */
+      .kl-atas{display:flex;justify-content:center;align-items:stretch;gap:12px;padding:0 16px;margin-bottom:28px}
+      .kl-a1,.kl-a2{position:relative;left:auto;right:auto;top:auto;flex:1 1 0;min-width:0;max-width:180px;width:auto;margin:0;padding:12px 14px;animation:none}
+      .kl-a1 .kl-cincin{gap:8px}
+      .kl-a1 .kl-cincin svg{width:38px;height:38px;flex:none}
+      .kl-art .lbl{font-size:11px}
+      .kl-naik{font-size:11px;line-height:1.35}
       .kl-contoh{position:static;display:block;text-align:center;margin-top:20px}
     }
     @media (prefers-color-scheme: dark) {
@@ -2482,7 +2487,7 @@
     s*=fit;
     rig.style.setProperty("--p",p.toFixed(3));
     rig.style.transform="translate("+ox+"px,"+oy+"px) scale("+s+") rotateX("+lerp(0,54,p)+"deg) rotateZ("+(lerp(0,sempit?-14:-34,p)+putar*p)+"deg) rotateY("+(putar*(1-p)*.4)+"deg)";
-    BAG.forEach(function(b){b.el.style.transform="translateZ("+(b.z*p)+"px)"});
+    BAG.forEach(function(b,i){b.angkat=(b.angkat||0)+((i===aktif?40:0)-(b.angkat||0))*.15;b.el.style.transform="translateZ("+(b.z*p+b.angkat)+"px)"});
     // Pusatkan & kecilkan otomatis supaya semua bagian selalu terlihat di panggung.
     var pr=pg.getBoundingClientRect(),U={l:1e9,t:1e9,r:-1e9,b:-1e9};
     semua.forEach(function(el){var r=el.getBoundingClientRect();U.l=Math.min(U.l,r.left);U.t=Math.min(U.t,r.top);U.r=Math.max(U.r,r.right);U.b=Math.max(U.b,r.bottom)});
