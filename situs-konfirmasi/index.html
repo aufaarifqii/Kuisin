@@ -599,7 +599,7 @@
     }
 
     /* ============ Kaki: pita oranye penuh ============ */
-    footer.pita { position: relative; background: var(--oranye); color: #FFE7D4; padding: 72px 0 40px; border-top: 1px solid rgba(255, 255, 255, .22); }
+    footer.pita { position: relative; background: var(--oranye); color: #FFE7D4; padding: 72px 0 40px; }
     footer.pita .wadah { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr; gap: 36px; align-items: start; }
     @media (max-width: 860px) { footer.pita .wadah { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 480px) { footer.pita .wadah { grid-template-columns: 1fr; } }
@@ -1045,7 +1045,7 @@
     .ki-kata.depan{color:transparent;z-index:3}
     .ki-kata.depan span{color:var(--ki-krem)}
     .ki-maskot{position:absolute;left:0;top:0;width:150px;height:150px;z-index:2;will-change:transform;pointer-events:auto;cursor:pointer}
-    .ki-maskot img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 18px 18px rgba(120,30,0,.35));pointer-events:none}
+    .ki-maskot img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 14px 14px rgba(46,30,23,.22));pointer-events:none}
     .ki-maskot.depan{z-index:4}
     .ki-gelembung{position:absolute;z-index:5;left:0;top:0;background:var(--ki-putih);color:var(--ki-teks);font-weight:700;font-size:15px;padding:10px 16px;border-radius:18px 18px 18px 6px;box-shadow:0 10px 24px -8px rgba(80,20,0,.45);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s}
     .ki-gelembung.on{opacity:1}
@@ -1053,7 +1053,7 @@
     .ki-bawah{position:relative;z-index:6;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
     .ki-bawah p{margin:0;max-width:30ch;font-size:15px;line-height:1.45;font-weight:500}
     .ki-unduh{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 26px;border-radius:999px;background:var(--ki-krem);color:var(--ki-teks);font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 5px 0 rgba(120,30,0,.35);transition:transform .15s,box-shadow .15s}
-    .ki-unduh:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(120,30,0,.35)}
+    .ki-unduh:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--oranye-bayang)}
     .ki-unduh:focus-visible{outline:3px solid var(--ki-krem);outline-offset:4px}
     .ki-unduh svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
     .ki-info{font-size:12.5px;opacity:.9;margin-top:8px;text-align:right}
@@ -1067,7 +1067,17 @@
       .ki-bawah p{padding-right:110px}
       .ki-info{text-align:center}
     }
-    @media (prefers-color-scheme: dark){.ki-gelembung{box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}}
+    /* Selaras dengan bagian lain: panel krem bertitik seperti kartu fitur, kata oranye, tombol oranye; ikut mode gelap */
+    .ki-pita{--ki-krem:#FFD3B0;--ki-teks:var(--teks);--ki-putih:var(--putih);background:var(--panel);color:var(--teks);width:min(1200px,calc(100% - 32px));margin:24px auto 72px;border-radius:44px;box-shadow:0 8px 0 var(--garis-tebal)}
+    .ki-pita::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(var(--garis-tebal) 1.3px,transparent 1.7px);background-size:22px 22px;-webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent);mask-image:radial-gradient(closest-side,#000 35%,transparent)}
+    .ki-bintang{color:var(--oranye);opacity:.45}
+    .ki-unduh{background:var(--oranye);color:#fff;box-shadow:0 5px 0 var(--oranye-bayang)}
+    .ki-unduh:focus-visible{outline-color:var(--oranye-tua)}
+    /* kata raksasa dibuat lembut (seperti angka besar di kartu fitur) supaya maskot oranye tetap menonjol */
+    .ki-info{color:var(--teks-2);opacity:1}
+    .ki-gelembung{border:1.5px solid var(--garis);box-shadow:0 10px 24px -10px rgba(46,30,23,.3)}
+    @media (max-width:640px){.ki-pita{border-radius:30px;margin-bottom:56px}}
+    @media (prefers-color-scheme: dark){.ki-pita{--ki-krem:#4A2B17}.ki-gelembung{box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}.ki-maskot img{filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}}
     .ki-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   </style>
 </head>
@@ -2578,7 +2588,7 @@
     var atas=h*.1,bawah=Math.max(atas+40,bw.top-r.top-ukuran*.7);
     return {x:8+Math.random()*Math.max(1,w-ukuran-16),y:atas+Math.random()*(bawah-atas)};
   }
-  var sentuh=false,jeda=0,tujuan=null,tPrev=0,fase=0,cepat=0;
+  var sentuh=false,jeda=0,tujuan=null,tPrev=0,fase=0,cepat=0,arahHalus=1;
   function ikut(e){
     var r=pita.getBoundingClientRect();
     tx=Math.max(0,Math.min(pita.clientWidth-ukuran,e.clientX-r.left-ukuran/2));
@@ -2594,10 +2604,12 @@
 
   function render(){
     // langkah: badan naik-turun dan bergoyang, makin cepat makin besar; saat diam hanya bernapas
-    var goyang=Math.sin(fase)*Math.min(9,cepat*1.8),condong=Math.max(-10,Math.min(10,vx*1.4));
-    var miring=condong+goyang;
-    var hop=(lompat>0?-Math.sin(lompat*Math.PI)*36:0)-Math.abs(Math.sin(fase))*Math.min(12,cepat*2.4)+(cepat<.3?Math.sin(performance.now()/450)*2:0);
-    m.style.transform="translate("+x+"px,"+(y+hop)+"px) rotate("+miring+"deg) scaleX("+arah+")";
+    var kuat=Math.min(1,cepat/3),pantul=Math.abs(Math.sin(fase));
+    var miring=Math.max(-7,Math.min(7,vx*.9))+Math.sin(fase)*4*kuat;
+    var hop=(lompat>0?-Math.sin(lompat*Math.PI)*36:0)-pantul*6*kuat+(cepat<.3?Math.sin(performance.now()/450)*2:0);
+    // sedikit memipih saat menapak, lalu memanjang saat melayang
+    var pipih=(1-pantul)*.05*kuat;
+    m.style.transform="translate("+x+"px,"+(y+hop)+"px) rotate("+miring+"deg) scale("+(arahHalus*(1+pipih))+","+(1-pipih)+")";
     var gw=gel.offsetWidth,gx=x+ukuran*.82;if(gx+gw>pita.clientWidth-8)gx=x-gw+ukuran*.18;
     // HP: gelembung di samping badan maskot supaya tidak menutupi kata "Kuisin"
     var gy=pita.clientWidth<640?y+hop+ukuran*.45:y+hop-6;
@@ -2625,12 +2637,14 @@
         if(tujuan){tx=tujuan.x;ty=tujuan.y}
       }
       // gerak: lari saat mengejar kursor/jari, jalan santai saat berkeliling; melambat saat hampir sampai
-      var dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy),laju=Math.min(ada?7.5:2.2,d*.06);
+      var dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy),laju=Math.min(ada?5.5:2,d*.05);
       var ix=d>.5?dx/d*laju:0,iy=d>.5?dy/d*laju:0;
-      vx+=(ix-vx)*.12*f;vy+=(iy-vy)*.12*f;
+      vx+=(ix-vx)*.08*f;vy+=(iy-vy)*.08*f;
       x+=vx*f;y+=vy*f;
-      cepat=Math.hypot(vx,vy);fase+=cepat*.16*f;
-      if(Math.abs(vx)>.3)arah=vx>0?-1:1;
+      cepat=Math.hypot(vx,vy);fase+=Math.min(cepat,3.5)*.15*f;
+      // berbalik arah hanya kalau benar-benar bergerak ke sisi lain, lalu diputar pelan (bukan langsung terbalik)
+      if(Math.abs(vx)>1)arah=vx>0?-1:1;
+      arahHalus+=(arah-arahHalus)*.18*f;
       if(lompat>0){lompat+=0.04*f;if(lompat>=1)lompat=0}
       // lewat di belakang huruf "u" dan "s" hanya saat terbang tinggi; di dekat tombol selalu di depan
       m.classList.toggle("depan",dekat||y>pita.clientHeight*.62);
