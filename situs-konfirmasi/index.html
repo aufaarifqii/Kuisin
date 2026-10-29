@@ -891,7 +891,7 @@
     }
 
     /* ====== Anatomi satu soal (prefiks ak-) ====== */
-    .ak-gulir{height:240vh;position:relative;overflow-x:clip}
+    .ak-gulir{height:460vh;position:relative;overflow-x:clip}
     .ak-tempel{position:sticky;top:0;height:100vh;min-height:620px;max-height:960px;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center;padding-block:88px 24px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
     .ak-teks{display:flex;flex-direction:column;gap:14px;min-width:0;position:relative;z-index:2}
     .ak-teks h2{margin:0;font-size:clamp(28px,3.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
@@ -905,6 +905,7 @@
     .ak-b{position:absolute;transform-style:preserve-3d;box-shadow:0 calc(var(--p,0)*22px) calc(var(--p,0)*30px) rgba(46,30,23,calc(var(--p,0)*.16));transition:outline-color .2s,opacity .3s;outline:2px solid transparent;outline-offset:3px}
     .ak-b.sorot{outline-color:var(--oranye)}
     /* bagian aktif diangkat dan diberi cahaya oranye; bagian lain tetap jelas terbaca */
+    .ak-lbl.on{border-color:var(--oranye);box-shadow:0 12px 24px -12px rgba(255,107,0,.55)}
     .ak-b.sorot{box-shadow:0 0 0 1px var(--oranye),0 18px 34px -8px rgba(255,107,0,.45)}
     /* HP: label samping diganti satu keterangan di bawah kartu */
     .ak-panggung.sempit .ak-lbl-wadah{display:none}
@@ -1460,7 +1461,7 @@
         <div class="ak-teks">
           <span class="ak-alis">Anatomi satu soal</span>
           <h2 id="ak-judul">Satu soal Kuisin, tujuh hal yang bekerja di dalamnya.</h2>
-          <p>Gulir pelan-pelan, kartunya terbongkar sendiri.</p>
+          <p>Gulir pelan-pelan: kartunya terbongkar, lalu tiap bagian bangun satu per satu.</p>
           <span class="ak-petunjuk">Seret kartunya untuk memutar.</span>
         </div>
         <div class="ak-panggung" id="ak-panggung" role="img" aria-label="Layar soal Kuisin yang terurai menjadi tujuh bagian: ikon kelas, pewaktu, mode aman, nomor soal, pelatih ujian, soal buatan AI, dan label kesulitan.">
@@ -2442,13 +2443,13 @@
   /* Anatomi satu soal: bongkar-pasang kartu soal */
 (function(){
   var BAG=[
-    {k:"kepala",z:120,sisi:"kiri",judul:"Ikon kelas pilihan guru",ket:"Guru memilih ikon untuk kelas dan kuisnya."},
-    {k:"aman",z:150,sisi:"kiri",judul:"Mode aman ujian",ket:"Tercatat kalau siswa keluar aplikasi."},
-    {k:"pelatih",z:110,sisi:"kiri",judul:"Pelatih ujian",ket:"Menyemangati dan mengingatkan waktu."},
-    {k:"soal",z:55,sisi:"kiri",judul:"Soal buatan AI, dipilih guru",ket:"Dibuat dari foto buku atau PDF."},
-    {k:"waktu",z:185,sisi:"kanan",judul:"Pewaktu yang selalu terlihat",ket:"Waktu habis, jawaban tetap terkirim."},
-    {k:"nomor",z:90,sisi:"kanan",judul:"Nomor soal yang belum dijawab",ket:"Diingatkan sebelum kuis dikirim."},
-    {k:"label",z:160,sisi:"kanan",judul:"Label sulit dari AI",ket:"Tebakan Mudah, Sedang, atau Sulit."}
+    {k:"kepala",sk:1.35,z:120,sisi:"kiri",judul:"Ikon kelas pilihan guru",ket:"Guru memilih ikon untuk kelas dan kuisnya."},
+    {k:"aman",sk:1.7,z:150,sisi:"kiri",judul:"Mode aman ujian",ket:"Tercatat kalau siswa keluar aplikasi."},
+    {k:"pelatih",sk:1.3,z:110,sisi:"kiri",judul:"Pelatih ujian",ket:"Menyemangati dan mengingatkan waktu."},
+    {k:"soal",sk:1.04,z:55,sisi:"kiri",judul:"Soal buatan AI, dipilih guru",ket:"Dibuat dari foto buku atau PDF."},
+    {k:"waktu",sk:1.8,z:185,sisi:"kanan",judul:"Pewaktu yang selalu terlihat",ket:"Waktu habis, jawaban tetap terkirim."},
+    {k:"nomor",sk:1.35,z:90,sisi:"kanan",judul:"Nomor soal yang belum dijawab",ket:"Diingatkan sebelum kuis dikirim."},
+    {k:"label",sk:1.8,z:160,sisi:"kanan",judul:"Label sulit dari AI",ket:"Tebakan Mudah, Sedang, atau Sulit."}
   ];
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var gulir=document.getElementById("ak-gulir"),pg=document.getElementById("ak-panggung"),rig=document.getElementById("ak-rig");
@@ -2469,16 +2470,16 @@
   var p=0,target=0,kunci=false,putar=0,ox=0,oy=0,fit=1;
   var semua=[kartu].concat(BAG.map(function(b){return b.el}));
   function mentah(){var r=gulir.getBoundingClientRect(),j=r.height-window.innerHeight;if(j<=0)return 0;return Math.min(1,Math.max(0,-r.top/j))}
-  // HP: bongkar dulu, lalu sorot ketujuh bagian bergantian sepanjang sisa gulir.
-  function nilaiGulir(){var m=mentah();return sempit?halus(.04,.3,m):halus(.1,.7,m)}
+  // Bongkar dulu, lalu ketujuh bagian bangun bergantian sepanjang sisa gulir.
+  function nilaiGulir(){return halus(.04,.3,mentah())}
   function sorot(i){
     if(i===aktif)return;aktif=i;
-    BAG.forEach(function(b,k){b.el.classList.toggle("sorot",k===i)});
+    BAG.forEach(function(b,k){b.el.classList.toggle("sorot",k===i);b.lbl.classList.toggle("on",k===i)});
     kartu.classList.toggle("fokus",i>=0);
     if(i<0){ket.classList.remove("on");return}
     var b=BAG[i];ket.innerHTML='<span class="kd">BAGIAN 0'+(i+1)+' DARI 07</span><b>'+b.judul+'</b><small>'+b.ket+'</small>';ket.classList.add("on");
   }
-  function perbaruiSorot(){var m=mentah();sorot(sempit&&m>=.33?Math.min(6,Math.floor((m-.33)/.6*7)):-1)}
+  function perbaruiSorot(){var m=mentah();sorot(m>=.33?Math.min(6,Math.floor((m-.33)/.6*7)):-1)}
   function render(){
     var w=pg.clientWidth,h=pg.clientHeight;
     if((w<520)!==sempit){sempit=w<520;pg.classList.toggle("sempit",sempit);if(!kunci)target=nilaiGulir();perbaruiSorot()}
@@ -2486,14 +2487,27 @@
     var s=Math.min(1,Math.max(.55,Math.min((w-(sempit?60:300))/360,h/660)));
     s*=fit;
     rig.style.setProperty("--p",p.toFixed(3));
-    rig.style.transform="translate("+ox+"px,"+oy+"px) scale("+s+") rotateX("+lerp(0,54,p)+"deg) rotateZ("+(lerp(0,sempit?-14:-34,p)+putar*p)+"deg) rotateY("+(putar*(1-p)*.4)+"deg)";
-    BAG.forEach(function(b,i){b.angkat=(b.angkat||0)+((i===aktif?40:0)-(b.angkat||0))*.15;b.el.style.transform="translateZ("+(b.z*p+b.angkat)+"px)"});
+    var rx=lerp(0,54,p),rz=lerp(0,sempit?-14:-34,p)+putar*p,ry=putar*(1-p)*.4;
+    rig.style.transform="translate("+ox+"px,"+oy+"px) scale("+s+") rotateX("+rx+"deg) rotateZ("+rz+"deg) rotateY("+ry+"deg)";
+    // Bagian aktif "bangun": terangkat dari kartu lalu diputar balik sampai tegak menghadap layar; yang lain tetap tidur.
+    // Sambil bangun, bagian itu melayang ke tengah panggung supaya tidak menabrak label di kiri/kanan.
+    var bangun=false,p0=pg.getBoundingClientRect(),pcx=p0.left+w/2,pcy=p0.top+(h-tinggiKet)/2;
+    // perspektif membuat posisi akhir meleset, jadi posisinya diukur dan dikoreksi sedikit demi sedikit tiap frame
+    BAG.forEach(function(b){var r=b.el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;if(!b.t){b.cx=cx;b.cy=cy;b.ex=0;b.ey=0}else if(b.t>.3){b.ex+=(pcx-cx)*.2;b.ey+=(pcy-cy)*.2}});
+    BAG.forEach(function(b,i){
+      b.t=(b.t||0)+((i===aktif?1:0)-(b.t||0))*(reduce?1:.1);if(b.t<.002)b.t=0;if(b.t>.01)bangun=true;
+      // diangkat lurus ke arah layar (bukan tegak lurus kartu) supaya tidak tertutup bagian lain;
+      // skala dikoreksi karena makin dekat ke layar makin besar oleh perspektif
+      var t=b.t,dz=380*t,dekat=1800/(1800-dz*s),dx=(pcx-b.cx+b.ex)/s/dekat*t,dy=(pcy-b.cy+b.ey)/s/dekat*t;
+      b.el.style.transform="translateZ("+(b.z*p)+"px) rotateY("+(-ry*t)+"deg) rotateZ("+(-rz*t)+"deg) rotateX("+(-rx*t)+"deg) translate3d("+dx+"px,"+dy+"px,"+dz+"px) scale("+((1+(b.sk-1)*t)/dekat)+")";
+    });
     // Pusatkan & kecilkan otomatis supaya semua bagian selalu terlihat di panggung.
     var pr=pg.getBoundingClientRect(),U={l:1e9,t:1e9,r:-1e9,b:-1e9};
     semua.forEach(function(el){var r=el.getBoundingClientRect();U.l=Math.min(U.l,r.left);U.t=Math.min(U.t,r.top);U.r=Math.max(U.r,r.right);U.b=Math.max(U.b,r.bottom)});
     var ruangW=sempit?w-16:w-(p>.3?2*160*.55:0),ruangH=h-32-tinggiKet;
     var uw=U.r-U.l,uh=U.b-U.t;
-    if(uw>0&&uh>0){
+    // posisi & ukuran panggung dikunci selama ada bagian yang bangun, supaya kartu tidak ikut bergeser
+    if(uw>0&&uh>0&&!bangun){
       var k=Math.min(ruangW/uw,ruangH/uh);
       var fitTarget=Math.max(.45,Math.min(1,fit*k));
       fit+=(fitTarget-fit)*.35;
@@ -2504,17 +2518,18 @@
     var bp=pg.getBoundingClientRect(),a=halus(.6,.95,p),lebar=160;
     ["kiri","kanan"].forEach(function(sisi){
       var g=BAG.filter(function(b){return b.sisi===sisi});
-      g.forEach(function(b){var r=b.jk.getBoundingClientRect();b.ax=r.left-bp.left;b.ay=r.top-bp.top});
-      g.sort(function(x,y){return x.ay-y.ay});
-      var last=-1e9,lastH=0;g.forEach(function(b){var hh=b.lbl.offsetHeight||56;b.ly=Math.max(b.ay,last+lastH/2+hh/2+8);last=b.ly;lastH=hh});
+      g.forEach(function(b){var r=b.jk.getBoundingClientRect();b.ax=r.left-bp.left;b.ay=r.top-bp.top;if(b.t===0||b.ay0==null)b.ay0=b.ay});
+      g.sort(function(x,y){return x.ay0-y.ay0});
+      var last=-1e9,lastH=0;g.forEach(function(b){var hh=b.lbl.offsetHeight||56;b.ly=Math.max(b.ay0,last+lastH/2+hh/2+8);last=b.ly;lastH=hh});
       var lewat=last+lastH/2-(bp.height-6);if(lewat>0)g.forEach(function(b){b.ly-=lewat});
       g.forEach(function(b){b.ly=Math.max((b.lbl.offsetHeight||56)/2+4,b.ly)});
     });
-    BAG.forEach(function(b){
+    BAG.forEach(function(b,i){
       var lx=b.sisi==="kanan"?bp.width-lebar-2:2,ex=b.sisi==="kanan"?lx-4:lx+lebar+4;
-      b.lbl.style.left=lx+"px";b.lbl.style.top=b.ly+"px";b.lbl.style.opacity=a;
+      var oa=a*(aktif<0||i===aktif?1:.4);
+      b.lbl.style.left=lx+"px";b.lbl.style.top=b.ly+"px";b.lbl.style.opacity=oa;
       b.ln.setAttribute("x1",b.ax);b.ln.setAttribute("y1",b.ay);b.ln.setAttribute("x2",ex);b.ln.setAttribute("y2",b.ly);
-      b.ln.style.opacity=a;b.dot.setAttribute("cx",b.ax);b.dot.setAttribute("cy",b.ay);b.dot.style.opacity=a;
+      b.ln.style.opacity=oa;b.dot.setAttribute("cx",b.ax);b.dot.setAttribute("cy",b.ay);b.dot.style.opacity=oa;
     });
   }
   // Hanya berjalan selama bagian ini dekat layar, supaya tidak menguras baterai HP.
