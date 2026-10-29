@@ -903,7 +903,6 @@
     .ak-teks{display:flex;flex-direction:column;gap:14px;min-width:0;position:relative;z-index:2}
     .ak-teks h2{margin:0;font-size:clamp(28px,3.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
     .ak-teks p{margin:0;color:var(--teks-2);font-size:15px;max-width:34ch}
-    .ak-kendali{display:flex;gap:10px;flex-wrap:wrap}
     .ak-petunjuk{font-size:12.5px;color:var(--teks-2)}
     
     .ak-panggung{position:relative;height:100%;min-height:540px;perspective:1800px;perspective-origin:50% 35%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -963,7 +962,7 @@
       .ak-lbl b{font-size:11.5px}
       .ak-lbl small{display:none}
     }
-    @media (prefers-reduced-motion:reduce){.ak-b,.ak-btn{transition:none}}
+    @media (prefers-reduced-motion:reduce){.ak-b{transition:none}}
     @media (prefers-color-scheme: dark) {
       .ak-kartu{box-shadow:0 2px 0 rgba(0,0,0,.35)}
       .ak-b{box-shadow:0 calc(var(--p,0)*22px) calc(var(--p,0)*30px) rgba(0,0,0,calc(var(--p,0)*.45))}
@@ -976,10 +975,6 @@
       .ak-lbl-wadah line{stroke:rgba(196,174,159,.45)}
     }
     .ak-alis{font-size:13px;font-weight:700;color:var(--oranye-tua)}
-    .ak-btn{height:42px;padding:0 18px;border-radius:14px;border:1.5px solid var(--garis-tebal);background:var(--putih);color:var(--teks);font:700 14px/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--garis-tebal);transition:transform .12s,box-shadow .12s}
-    .ak-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--garis-tebal)}
-    .ak-btn.utama{background:var(--oranye);border-color:var(--oranye);color:#fff;box-shadow:0 3px 0 var(--oranye-bayang)}
-    .ak-btn:focus-visible{outline:2px solid var(--oranye-tua);outline-offset:2px}
   </style>
 </head>
 <body>
@@ -1356,11 +1351,7 @@
         <div class="ak-teks">
           <span class="ak-alis">Anatomi satu soal</span>
           <h2 id="ak-judul">Satu soal Kuisin, tujuh hal yang bekerja di dalamnya.</h2>
-          <p>Gulir pelan-pelan untuk membongkarnya, atau tekan Bongkar.</p>
-          <div class="ak-kendali">
-            <button class="ak-btn utama" id="ak-bongkar" type="button">Bongkar</button>
-            <button class="ak-btn" id="ak-rakit" type="button">Rakit</button>
-          </div>
+          <p>Gulir pelan-pelan, kartunya terbongkar sendiri.</p>
           <span class="ak-petunjuk">Seret kartunya untuk memutar.</span>
         </div>
         <div class="ak-panggung" id="ak-panggung" role="img" aria-label="Layar soal Kuisin yang terurai menjadi tujuh bagian: ikon kelas, pewaktu, mode aman, nomor soal, pelatih ujian, soal buatan AI, dan label kesulitan.">
@@ -2317,7 +2308,7 @@
   });
   function lerp(a,b,t){return a+(b-a)*t}
   function halus(a,b,t){t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)}
-  var p=0,target=0,manual=false,yManual=0,kunci=false,putar=0,ox=0,oy=0,fit=1;
+  var p=0,target=0,kunci=false,putar=0,ox=0,oy=0,fit=1;
   var semua=[document.getElementById("ak-kartu")].concat(BAG.map(function(b){return b.el}));
   function nilaiGulir(){var r=gulir.getBoundingClientRect(),j=r.height-window.innerHeight;if(j<=0)return 0;return halus(.1,.7,Math.min(1,Math.max(0,-r.top/j)))}
   function render(){
@@ -2360,11 +2351,7 @@
   function loop(){if(!tampak){jalan=false;return}p+=(target-p)*(reduce?1:.1);if(Math.abs(target-p)<.0005)p=target;render();requestAnimationFrame(loop)}
   function mulai(){if(!jalan){jalan=true;requestAnimationFrame(loop)}}
   if("IntersectionObserver" in window)new IntersectionObserver(function(es){tampak=es[0].isIntersecting;if(tampak)mulai()},{rootMargin:"200px 0px"}).observe(gulir);
-  window.addEventListener("scroll",function(){if(kunci)return;var g=nilaiGulir();if(manual&&Math.abs(scrollY-yManual)<80)return;manual=false;target=g},{passive:true});
-  // Pilihan tombol bertahan sampai pengunjung benar-benar menggulir (geser kecil/momentum diabaikan).
-  function set(v){manual=true;yManual=scrollY;target=v}
-  document.getElementById("ak-bongkar").addEventListener("click",function(){set(1)});
-  document.getElementById("ak-rakit").addEventListener("click",function(){putar=0;set(0)});
+  window.addEventListener("scroll",function(){if(!kunci)target=nilaiGulir()},{passive:true});
   var sr=null;
   pg.addEventListener("pointerdown",function(e){sr={x:e.clientX,r:putar};pg.classList.add("seret");try{pg.setPointerCapture(e.pointerId)}catch(_){}});
   pg.addEventListener("pointermove",function(e){if(sr)putar=sr.r+(e.clientX-sr.x)*.4});
