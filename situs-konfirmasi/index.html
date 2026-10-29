@@ -747,11 +747,14 @@
     .langkah-fitur #demo-aman { margin-top: 22px; max-width: 420px; }
     @media (max-width: 900px) {
       .cerita { grid-template-columns: 1fr; gap: 0; }
-      .cerita-panggung { top: 64px; height: 58vh; min-height: 0; z-index: 2; background: linear-gradient(var(--krem) 86%, rgba(0, 0, 0, 0)); }
-      .perangkat.besar { --w: min(200px, calc(50vh / 2.13)); }
+      /* svh: tinggi tidak loncat saat bilah alamat browser HP muncul/hilang */
+      .cerita-panggung { top: 68px; height: 52vh; height: 52svh; min-height: 0; z-index: 2; background: var(--krem); }
+      .cerita-panggung::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 28px; background: linear-gradient(var(--krem), rgba(0, 0, 0, 0)); pointer-events: none; }
+      .perangkat.besar { --w: min(200px, calc(44vh / 2.13)); --w: min(200px, calc(44svh / 2.13)); }
       .anotasi-grup, .titik-langkah { display: none; }
-      .cerita-langkah { padding: 2vh 0 10vh; position: relative; z-index: 1; }
-      .langkah-fitur { min-height: 62vh; justify-content: flex-start; padding-top: 4vh; }
+      /* teks dibaca di ruang di bawah panel; padding bawah agar langkah terakhir sempat aktif */
+      .cerita-langkah { padding: 2vh 0 22vh; position: relative; z-index: 1; }
+      .langkah-fitur { min-height: 34vh; min-height: 34svh; justify-content: flex-start; padding: 0 0 4vh; }
     }
 
     /* ============ Ruang guru: carousel HP 3D ============ */
@@ -1969,10 +1972,20 @@
       // lebar HP untuk menaruh label di kiri/kanannya
       function ukurLebar() { panggung.style.setProperty('--wp', hp.offsetWidth + 'px'); }
       ukurLebar(); window.addEventListener('resize', ukurLebar);
+      // HP: panel menutupi bagian atas layar, jadi langkah aktif = langkah terakhir yang judulnya sudah naik ke ruang baca di bawah panel
+      var hpKecil = window.matchMedia('(max-width: 900px)'), antre = false;
+      function pilihDariGulir() {
+        antre = false; if (!hpKecil.matches) return;
+        var garis = innerHeight * 0.82, i = 0;
+        langkah.forEach(function (el, k) { if (el.getBoundingClientRect().top <= garis) i = k; });
+        setel(i);
+      }
+      window.addEventListener('scroll', function () { if (!antre) { antre = true; requestAnimationFrame(pilihDariGulir); } }, { passive: true });
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (es) {
+          if (hpKecil.matches) return;
           es.forEach(function (e) { if (e.isIntersecting) setel(+e.target.dataset.i); });
-        }, { rootMargin: window.matchMedia('(max-width: 900px)').matches ? '-72% 0px -22% 0px' : '-45% 0px -45% 0px' });
+        }, { rootMargin: '-45% 0px -45% 0px' });
         langkah.forEach(function (el) { io.observe(el); });
       }
       setel(0);
