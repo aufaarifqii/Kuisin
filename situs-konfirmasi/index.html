@@ -1068,7 +1068,8 @@
       .ki-info{text-align:center}
     }
     /* Selaras dengan bagian lain: panel krem bertitik seperti kartu fitur, kata oranye, tombol oranye; ikut mode gelap */
-    .ki-pita{--ki-krem:#FFD3B0;--ki-teks:var(--teks);--ki-putih:var(--putih);background:var(--panel);color:var(--teks);width:min(1200px,calc(100% - 32px));margin:24px auto 72px;border-radius:44px;box-shadow:0 8px 0 var(--garis-tebal)}
+    .ki-pita{--ki-krem:#FFD3B0;--ki-teks:var(--teks);--ki-putih:var(--putih);background:var(--panel);color:var(--teks)}
+    .ki-debu{position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--garis-tebal);opacity:0;pointer-events:none;z-index:1}
     .ki-pita::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(var(--garis-tebal) 1.3px,transparent 1.7px);background-size:22px 22px;-webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent);mask-image:radial-gradient(closest-side,#000 35%,transparent)}
     .ki-bintang{color:var(--oranye);opacity:.45}
     .ki-unduh{background:var(--oranye);color:#fff;box-shadow:0 5px 0 var(--oranye-bayang)}
@@ -1076,7 +1077,6 @@
     /* kata raksasa dibuat lembut (seperti angka besar di kartu fitur) supaya maskot oranye tetap menonjol */
     .ki-info{color:var(--teks-2);opacity:1}
     .ki-gelembung{border:1.5px solid var(--garis);box-shadow:0 10px 24px -10px rgba(46,30,23,.3)}
-    @media (max-width:640px){.ki-pita{border-radius:30px;margin-bottom:56px}}
     @media (prefers-color-scheme: dark){.ki-pita{--ki-krem:#4A2B17}.ki-gelembung{box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}.ki-maskot img{filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}}
     .ki-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   </style>
@@ -2588,7 +2588,12 @@
     var atas=h*.1,bawah=Math.max(atas+40,bw.top-r.top-ukuran*.7);
     return {x:8+Math.random()*Math.max(1,w-ukuran-16),y:atas+Math.random()*(bawah-atas)};
   }
-  var sentuh=false,jeda=0,tujuan=null,tPrev=0,fase=0,cepat=0,arahHalus=1;
+  var sentuh=false,jeda=0,tujuan=null,tPrev=0,fase=0,cepat=0,arahHalus=1,debuT=0,iDebu=0,toleh=0;
+  var debu=[];for(var di=0;di<10;di++){var sd=document.createElement("span");sd.className="ki-debu";sd.setAttribute("aria-hidden","true");pita.appendChild(sd);debu.push(sd)}
+  function tiup(){
+    var d=debu[iDebu++%debu.length],fx=x+ukuran/2-8+(Math.random()*20-10),fy=y+ukuran*.86;
+    if(d.animate)d.animate([{transform:"translate("+fx+"px,"+fy+"px) scale(.4)",opacity:.85},{transform:"translate("+(fx-vx*7)+"px,"+(fy-10)+"px) scale(1.5)",opacity:0}],{duration:520,easing:"ease-out"});
+  }
   function ikut(e){
     var r=pita.getBoundingClientRect();
     tx=Math.max(0,Math.min(pita.clientWidth-ukuran,e.clientX-r.left-ukuran/2));
@@ -2605,10 +2610,11 @@
   function render(){
     // langkah: badan naik-turun dan bergoyang, makin cepat makin besar; saat diam hanya bernapas
     var kuat=Math.min(1,cepat/3),pantul=Math.abs(Math.sin(fase));
-    var miring=Math.max(-7,Math.min(7,vx*.9))+Math.sin(fase)*4*kuat;
-    var hop=(lompat>0?-Math.sin(lompat*Math.PI)*36:0)-pantul*6*kuat+(cepat<.3?Math.sin(performance.now()/450)*2:0);
-    // sedikit memipih saat menapak, lalu memanjang saat melayang
-    var pipih=(1-pantul)*.05*kuat;
+    // condong ke arah lari + goyang tiap langkah
+    var miring=Math.max(-13,Math.min(13,vx*1.8))+Math.sin(fase)*7*kuat;
+    var hop=(lompat>0?-Math.sin(lompat*Math.PI)*30:0)-pantul*12*kuat+(cepat<.3?Math.sin(performance.now()/450)*2:0);
+    // memipih saat menapak, memanjang saat melayang
+    var pipih=(.5-pantul)*.16*kuat;
     m.style.transform="translate("+x+"px,"+(y+hop)+"px) rotate("+miring+"deg) scale("+(arahHalus*(1+pipih))+","+(1-pipih)+")";
     var gw=gel.offsetWidth,gx=x+ukuran*.82;if(gx+gw>pita.clientWidth-8)gx=x-gw+ukuran*.18;
     // HP: gelembung di samping badan maskot supaya tidak menutupi kata "Kuisin"
@@ -2627,21 +2633,25 @@
         // diam lama di area: maskot berpikir
         if(sekarang-terakhirGerak>3500){setPose("pikir");bilang("Masih mikir? Gratis, kok.")}
         else if(dekat){setPose("senang");bilang("Ketuk tombolnya, ya!")}
+        else if(cepat>4.2){setPose("kagum");bilang("Tunggu aku!")}
         else if(pose!=="kagum"||lompat===0){setPose("semangat");bilang(AJAK[iAjak])}
       }else{
         // jalan-jalan sendiri: menuju titik acak, berhenti sebentar sambil mengajak, lalu lanjut
         if(!tujuan||Math.hypot(tujuan.x-x,tujuan.y-y)<8){
-          if(!jeda){jeda=sekarang+1400+Math.random()*1800;if(pose!=="ups"){setPose(dekat?"senang":"semangat");bilang(dekat?"Ketuk tombolnya, ya!":AJAK[iAjak])}}
+          if(!jeda){jeda=sekarang+1400+Math.random()*1800;toleh=sekarang+700+Math.random()*500;if(Math.random()<.4)lompat=.01;if(pose!=="ups"){setPose(dekat?"senang":"semangat");bilang(dekat?"Ketuk tombolnya, ya!":AJAK[iAjak])}}
           else if(sekarang>jeda){jeda=0;tujuan=Math.random()<.3?titikIstirahat():acak();if(pose!=="kagum")setPose("semangat");diam()}
         }
+        if(jeda&&toleh&&sekarang>toleh){toleh=0;arah=-arah}
         if(tujuan){tx=tujuan.x;ty=tujuan.y}
       }
       // gerak: lari saat mengejar kursor/jari, jalan santai saat berkeliling; melambat saat hampir sampai
-      var dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy),laju=Math.min(ada?5.5:2,d*.05);
+      var dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy),laju=Math.min(ada?6.5:2.4,d*.06);
       var ix=d>.5?dx/d*laju:0,iy=d>.5?dy/d*laju:0;
-      vx+=(ix-vx)*.08*f;vy+=(iy-vy)*.08*f;
+      vx+=(ix-vx)*.1*f;vy+=(iy-vy)*.1*f;
       x+=vx*f;y+=vy*f;
-      cepat=Math.hypot(vx,vy);fase+=Math.min(cepat,3.5)*.15*f;
+      cepat=Math.hypot(vx,vy);fase+=Math.min(cepat,4.5)*.19*f;
+      // kepulan debu di kaki setiap kali menapak saat berlari
+      if(cepat>2.6&&Math.abs(Math.sin(fase))<.2&&sekarang-debuT>110){debuT=sekarang;tiup()}
       // berbalik arah hanya kalau benar-benar bergerak ke sisi lain, lalu diputar pelan (bukan langsung terbalik)
       if(Math.abs(vx)>1)arah=vx>0?-1:1;
       arahHalus+=(arah-arahHalus)*.18*f;
