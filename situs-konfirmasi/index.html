@@ -2572,20 +2572,31 @@
   function ukur(){ukuran=m.offsetWidth}
   function mulai(){ukur();var p=titikIstirahat();x=tx=p.x;y=ty=p.y;render()}
 
+  // Titik acak untuk jalan-jalan: di atas teks bawah, di seluruh lebar pita.
+  function acak(){
+    var w=pita.clientWidth,h=pita.clientHeight,r=pita.getBoundingClientRect(),bw=pita.querySelector(".ki-bawah").getBoundingClientRect();
+    var atas=h*.1,bawah=Math.max(atas+40,bw.top-r.top-ukuran*.7);
+    return {x:8+Math.random()*Math.max(1,w-ukuran-16),y:atas+Math.random()*(bawah-atas)};
+  }
+  var sentuh=false,jeda=0,tujuan=null,tPrev=0,fase=0,cepat=0;
   function ikut(e){
     var r=pita.getBoundingClientRect();
-    tx=e.clientX-r.left-ukuran/2;ty=e.clientY-r.top-ukuran/2-20;
-    ada=true;terakhirGerak=performance.now();
+    tx=Math.max(0,Math.min(pita.clientWidth-ukuran,e.clientX-r.left-ukuran/2));
+    ty=Math.max(0,Math.min(pita.clientHeight-ukuran,e.clientY-r.top-ukuran/2-20));
+    ada=true;sentuh=e.pointerType!=="mouse";tujuan=null;terakhirGerak=performance.now();
   }
   pita.addEventListener("pointermove",ikut);pita.addEventListener("pointerdown",ikut);
-  pita.addEventListener("pointerleave",function(){ada=false;setPose("ups");bilang("Eh, jangan pergi dulu!");var p=titikIstirahat();tx=p.x;ty=p.y;setTimeout(function(){if(!ada){setPose("semangat");bilang("Aku tunggu di sini, ya")}},1600)});
+  // Di HP jari yang diangkat juga memicu pointerleave, jadi hanya kursor mouse yang dianggap "pergi".
+  pita.addEventListener("pointerleave",function(e){if(e.pointerType!=="mouse")return;ada=false;setPose("ups");bilang("Eh, jangan pergi dulu!");tujuan=titikIstirahat();tx=tujuan.x;ty=tujuan.y;jeda=0;setTimeout(function(){if(!ada){setPose("semangat");bilang("Aku tunggu di sini, ya")}},1600)});
   m.addEventListener("click",function(){lompat=1;setPose("kagum");bilang("Hehe! Tombol unduhnya di bawah")});
   btn.addEventListener("click",function(){setPose("kagum");bilang("Yeay! Sampai jumpa di HP-mu")});
   setInterval(function(){iAjak=(iAjak+1)%AJAK.length},2600);
 
   function render(){
-    var miring=Math.max(-18,Math.min(18,vx*1.6));
-    var hop=lompat>0?-Math.sin(lompat*Math.PI)*36:0;
+    // langkah: badan naik-turun dan bergoyang, makin cepat makin besar; saat diam hanya bernapas
+    var goyang=Math.sin(fase)*Math.min(9,cepat*1.8),condong=Math.max(-10,Math.min(10,vx*1.4));
+    var miring=condong+goyang;
+    var hop=(lompat>0?-Math.sin(lompat*Math.PI)*36:0)-Math.abs(Math.sin(fase))*Math.min(12,cepat*2.4)+(cepat<.3?Math.sin(performance.now()/450)*2:0);
     m.style.transform="translate("+x+"px,"+(y+hop)+"px) rotate("+miring+"deg) scaleX("+arah+")";
     var gw=gel.offsetWidth,gx=x+ukuran*.82;if(gx+gw>pita.clientWidth-8)gx=x-gw+ukuran*.18;
     // HP: gelembung di samping badan maskot supaya tidak menutupi kata "Kuisin"
@@ -2594,32 +2605,42 @@
   }
   function langkah(t){
     if(!reduce){
-      var sekarang=performance.now();
-      // diam lama di area: maskot berpikir
-      if(ada&&sekarang-terakhirGerak>3500){setPose("pikir");bilang("Masih mikir? Gratis, kok.")}
-      // dekat tombol: senang & menunjuk
+      var sekarang=performance.now(),f=tPrev?Math.min(3,(t-tPrev)/16.67):1;tPrev=t;
+      // sentuhan di HP: setelah 5 detik tanpa sentuhan, maskot kembali jalan-jalan sendiri
+      if(ada&&sentuh&&sekarang-terakhirGerak>5000){ada=false;jeda=sekarang+800}
       var r=pita.getBoundingClientRect(),b=btn.getBoundingClientRect();
       var cx=x+ukuran/2+r.left,cy=y+ukuran/2+r.top,bx=b.left+b.width/2,by=b.top+b.height/2;
       var dekat=Math.hypot(cx-bx,cy-by)<190;
-      if(ada&&sekarang-terakhirGerak<=3500){
-        if(dekat){setPose("senang");bilang("Ketuk tombolnya, ya!")}
+      if(ada){
+        // diam lama di area: maskot berpikir
+        if(sekarang-terakhirGerak>3500){setPose("pikir");bilang("Masih mikir? Gratis, kok.")}
+        else if(dekat){setPose("senang");bilang("Ketuk tombolnya, ya!")}
         else if(pose!=="kagum"||lompat===0){setPose("semangat");bilang(AJAK[iAjak])}
+      }else{
+        // jalan-jalan sendiri: menuju titik acak, berhenti sebentar sambil mengajak, lalu lanjut
+        if(!tujuan||Math.hypot(tujuan.x-x,tujuan.y-y)<8){
+          if(!jeda){jeda=sekarang+1400+Math.random()*1800;if(pose!=="ups"){setPose(dekat?"senang":"semangat");bilang(dekat?"Ketuk tombolnya, ya!":AJAK[iAjak])}}
+          else if(sekarang>jeda){jeda=0;tujuan=Math.random()<.3?titikIstirahat():acak();if(pose!=="kagum")setPose("semangat");diam()}
+        }
+        if(tujuan){tx=tujuan.x;ty=tujuan.y}
       }
-      // gerak pegas: menyusul kursor dengan sedikit telat, seperti berenang
-      var ax=(tx-x)*.045,ay=(ty-y)*.045;vx=(vx+ax)*.86;vy=(vy+ay)*.86;
-      if(!ada){vy+=Math.sin(sekarang/500)*.06}
-      x+=vx;y+=vy;
-      if(Math.abs(vx)>.6)arah=vx>0?-1:1;
-      if(lompat>0){lompat+=0.04;if(lompat>=1)lompat=0}
+      // gerak: lari saat mengejar kursor/jari, jalan santai saat berkeliling; melambat saat hampir sampai
+      var dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy),laju=Math.min(ada?7.5:2.2,d*.06);
+      var ix=d>.5?dx/d*laju:0,iy=d>.5?dy/d*laju:0;
+      vx+=(ix-vx)*.12*f;vy+=(iy-vy)*.12*f;
+      x+=vx*f;y+=vy*f;
+      cepat=Math.hypot(vx,vy);fase+=cepat*.16*f;
+      if(Math.abs(vx)>.3)arah=vx>0?-1:1;
+      if(lompat>0){lompat+=0.04*f;if(lompat>=1)lompat=0}
       // lewat di belakang huruf "u" dan "s" hanya saat terbang tinggi; di dekat tombol selalu di depan
       m.classList.toggle("depan",dekat||y>pita.clientHeight*.62);
     }
-    render();if(terlihat)requestAnimationFrame(langkah);else berjalan=false;
+    render();if(terlihat)requestAnimationFrame(langkah);else{berjalan=false;tPrev=0}
   }
-  window.addEventListener("resize",function(){ukur();if(!ada){var p=titikIstirahat();tx=p.x;ty=p.y}});
+  window.addEventListener("resize",function(){ukur();if(!ada)tujuan=null});
   mulai();
   if(reduce){setPose("senang");bilang("Unduh aku, yuk!");render();return}
-  bilang("Unduh aku, yuk!");
+  bilang("Unduh aku, yuk!");jeda=performance.now()+2500;
   new IntersectionObserver(function(es){terlihat=es[0].isIntersecting;if(terlihat&&!berjalan){berjalan=true;requestAnimationFrame(langkah)}}).observe(pita);
 })();
   </script>
