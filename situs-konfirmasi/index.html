@@ -1028,6 +1028,8 @@
       .kl-kursor{transition:left 2.4s cubic-bezier(.45,0,.2,1),top 2.4s cubic-bezier(.45,0,.2,1)}
     }
     .kl-bagian:not(.tampak) .kl-art{animation-play-state:paused}
+    /* Laptop sempit: judul turun di bawah kartu atas, kartu bawah turun ke bawah tombol, kursor disembunyikan supaya tidak menimpa judul */
+    @media (min-width:861px) and (max-width:1240px){.kl-bagian{padding-top:210px;padding-bottom:300px}.kl-kursor{display:none}}
     @keyframes kl-apung{0%,100%{margin-top:0}50%{margin-top:-10px}}
     @media (max-width:860px){
       .kl-bagian{padding:72px 0 64px}
@@ -1449,7 +1451,7 @@
     <section class="kl-bagian" id="kolase-kelas" aria-labelledby="kl-judul">
       <div class="kl-atas">
         <div class="kl-art kl-a1" aria-hidden="true">
-          <div class="lbl">Nilai Rina · Pecahan</div>
+          <div class="lbl">Nilai Naina · Pecahan</div>
           <div class="kl-cincin">
             <svg width="54" height="54" viewBox="0 0 54 54"><circle class="jalur" cx="27" cy="27" r="22" fill="none" stroke-width="7"/><circle class="kl-isi" cx="27" cy="27" r="22" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-dasharray="137 139" transform="rotate(-90 27 27)"/></svg>
             <div><div class="angka">99</div><div class="kl-naik">↑ 15 poin dari percobaan 1</div></div>
@@ -2498,7 +2500,7 @@
         if(i<=teks.length){ketik.textContent=teks.slice(0,i++);t=setTimeout(tik,45)}
         else{kirim.classList.add("nyala");t=setTimeout(function(){kirim.classList.remove("nyala");hasil.classList.add("muncul");t=setTimeout(siklus,4200)},500)}})();
     }
-    var titik=[["9%","250px"],["14%","120px"],["24%","330px"]],ti=0,tk=null;
+    var titik=[["9%","250px"],["18%","210px"],["24%","330px"]],ti=0,tk=null;
     function geser(){ti=(ti+1)%titik.length;kursor.style.left="max(16px,"+titik[ti][0]+")";kursor.style.top=titik[ti][1]}
     bag.addEventListener("pointermove",function(e){
       var r=bag.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
