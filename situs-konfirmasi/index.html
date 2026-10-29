@@ -1068,7 +1068,7 @@
       .ki-info{text-align:center}
     }
     /* Selaras dengan bagian lain: panel krem bertitik seperti kartu fitur, kata oranye, tombol oranye; ikut mode gelap */
-    .ki-pita{--ki-krem:#FFD3B0;--ki-teks:var(--teks);--ki-putih:var(--putih);background:var(--panel);color:var(--teks)}
+    .ki-pita{--ki-krem:#FFB27A;--ki-teks:var(--teks);--ki-putih:var(--putih);background:var(--panel);color:var(--teks)}
     .ki-debu{position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--garis-tebal);opacity:0;pointer-events:none;z-index:1}
     .ki-pita::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(var(--garis-tebal) 1.3px,transparent 1.7px);background-size:22px 22px;-webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent);mask-image:radial-gradient(closest-side,#000 35%,transparent)}
     .ki-bintang{color:var(--oranye);opacity:.45}
@@ -1077,7 +1077,7 @@
     /* kata raksasa dibuat lembut (seperti angka besar di kartu fitur) supaya maskot oranye tetap menonjol */
     .ki-info{color:var(--teks-2);opacity:1}
     .ki-gelembung{border:1.5px solid var(--garis);box-shadow:0 10px 24px -10px rgba(46,30,23,.3)}
-    @media (prefers-color-scheme: dark){.ki-pita{--ki-krem:#4A2B17}.ki-gelembung{box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}.ki-maskot img{filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}}
+    @media (prefers-color-scheme: dark){.ki-pita{--ki-krem:#7A4220}.ki-gelembung{box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}.ki-maskot img{filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}}
     .ki-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   </style>
 </head>
@@ -2588,7 +2588,7 @@
     var atas=h*.1,bawah=Math.max(atas+40,bw.top-r.top-ukuran*.7);
     return {x:8+Math.random()*Math.max(1,w-ukuran-16),y:atas+Math.random()*(bawah-atas)};
   }
-  var sentuh=false,jeda=0,tujuan=null,tPrev=0,fase=0,cepat=0,arahHalus=1,debuT=0,iDebu=0,toleh=0;
+  var sentuh=false,jeda=0,tujuan=null,tPrev=0,fase=0,cepat=0,arahHalus=1,condongHalus=0,debuT=0,iDebu=0,toleh=0;
   var debu=[];for(var di=0;di<10;di++){var sd=document.createElement("span");sd.className="ki-debu";sd.setAttribute("aria-hidden","true");pita.appendChild(sd);debu.push(sd)}
   function tiup(){
     var d=debu[iDebu++%debu.length],fx=x+ukuran/2-8+(Math.random()*20-10),fy=y+ukuran*.86;
@@ -2611,8 +2611,9 @@
     // langkah: badan naik-turun dan bergoyang, makin cepat makin besar; saat diam hanya bernapas
     var kuat=Math.min(1,cepat/3),pantul=Math.abs(Math.sin(fase));
     // condong ke arah lari + goyang tiap langkah
-    var miring=Math.max(-13,Math.min(13,vx*1.8))+Math.sin(fase)*7*kuat;
-    var hop=(lompat>0?-Math.sin(lompat*Math.PI)*30:0)-pantul*12*kuat+(cepat<.3?Math.sin(performance.now()/450)*2:0);
+    condongHalus+=(Math.max(-12,Math.min(12,vx*1.8))-condongHalus)*.08;
+    var miring=condongHalus+Math.sin(fase)*5*kuat;
+    var hop=(lompat>0?-Math.sin(lompat*Math.PI)*30:0)-pantul*10*kuat+(cepat<.3?Math.sin(performance.now()/450)*2:0);
     // memipih saat menapak, memanjang saat melayang
     var pipih=(.5-pantul)*.16*kuat;
     m.style.transform="translate("+x+"px,"+(y+hop)+"px) rotate("+miring+"deg) scale("+(arahHalus*(1+pipih))+","+(1-pipih)+")";
@@ -2649,7 +2650,7 @@
       var ix=d>.5?dx/d*laju:0,iy=d>.5?dy/d*laju:0;
       vx+=(ix-vx)*.1*f;vy+=(iy-vy)*.1*f;
       x+=vx*f;y+=vy*f;
-      cepat=Math.hypot(vx,vy);fase+=Math.min(cepat,4.5)*.19*f;
+      cepat=Math.hypot(vx,vy);fase+=Math.min(cepat,4)*.04*f;
       // kepulan debu di kaki setiap kali menapak saat berlari
       if(cepat>2.6&&Math.abs(Math.sin(fase))<.2&&sekarang-debuT>110){debuT=sekarang;tiup()}
       // berbalik arah hanya kalau benar-benar bergerak ke sisi lain, lalu diputar pelan (bukan langsung terbalik)
