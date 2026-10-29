@@ -891,7 +891,7 @@
     }
 
     /* ====== Anatomi satu soal (prefiks ak-) ====== */
-    .ak-gulir{height:460vh;position:relative;overflow-x:clip}
+    .ak-gulir{height:520vh;position:relative;overflow-x:clip}
     .ak-tempel{position:sticky;top:0;height:100vh;min-height:620px;max-height:960px;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center;padding-block:88px 24px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
     .ak-teks{display:flex;flex-direction:column;gap:14px;min-width:0;position:relative;z-index:2}
     .ak-teks h2{margin:0;font-size:clamp(28px,3.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
@@ -955,7 +955,7 @@
     .ak-lbl small{display:block;font-size:11px;color:var(--teks-2)}
     
     @media (max-width:860px){
-      .ak-gulir{height:380vh}
+      .ak-gulir{height:440vh}
       .ak-tempel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:6px;padding-block:76px 14px;align-items:stretch;max-height:none}
       .ak-teks{gap:8px}
       .ak-teks h2{font-size:24px}
@@ -2470,8 +2470,8 @@
   var p=0,target=0,kunci=false,putar=0,ox=0,oy=0,fit=1;
   var semua=[kartu].concat(BAG.map(function(b){return b.el}));
   function mentah(){var r=gulir.getBoundingClientRect(),j=r.height-window.innerHeight;if(j<=0)return 0;return Math.min(1,Math.max(0,-r.top/j))}
-  // Bongkar dulu, lalu ketujuh bagian bangun bergantian sepanjang sisa gulir.
-  function nilaiGulir(){return halus(.04,.3,mentah())}
+  // Bongkar dulu, ketujuh bagian bangun bergantian, lalu kartu terakit kembali sebelum pindah ke bagian berikutnya.
+  function nilaiGulir(){var m=mentah();return m<.5?halus(.03,.22,m):1-halus(.87,.98,m)}
   function sorot(i){
     if(i===aktif)return;aktif=i;
     BAG.forEach(function(b,k){b.el.classList.toggle("sorot",k===i);b.lbl.classList.toggle("on",k===i)});
@@ -2479,7 +2479,7 @@
     if(i<0){ket.classList.remove("on");return}
     var b=BAG[i];ket.innerHTML='<span class="kd">BAGIAN 0'+(i+1)+' DARI 07</span><b>'+b.judul+'</b><small>'+b.ket+'</small>';ket.classList.add("on");
   }
-  function perbaruiSorot(){var m=mentah();sorot(m>=.33?Math.min(6,Math.floor((m-.33)/.6*7)):-1)}
+  function perbaruiSorot(){var m=mentah();sorot(m>=.25&&m<.85?Math.min(6,Math.floor((m-.25)/.6*7)):-1)}
   function render(){
     var w=pg.clientWidth,h=pg.clientHeight;
     if((w<520)!==sempit){sempit=w<520;pg.classList.toggle("sempit",sempit);if(!kunci)target=nilaiGulir();perbaruiSorot()}
