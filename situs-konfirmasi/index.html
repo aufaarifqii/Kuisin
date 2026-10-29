@@ -389,6 +389,8 @@
     .kontak ul li::before { content: "•"; color: var(--oranye); font-weight: 900; margin-right: 10px; }
     .surel { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
     .alamat { color: var(--oranye-tua); font-weight: 900; word-break: break-all; }
+    .surel-resmi { margin: 22px 0 0; }
+    .surel-resmi a { text-decoration: none; }
 
     /* Ajakan */
     .ajakan { position: relative; text-align: center; padding: 140px 0 120px; }
@@ -1415,6 +1417,8 @@
             </a>
             <span class="alamat" data-surel-teks>support [at] kuisin.app</span>
           </div>
+          <p class="redup surel-resmi">Untuk kerja sama, sekolah, atau media:
+            <a class="alamat" data-surel="official" data-subjek="Kerja sama Kuisin" data-surel-teks="official" href="#kontak">official [at] kuisin.app</a></p>
         </div>
       </div>
     </section>
@@ -1470,10 +1474,11 @@
   <script>
     // Alamat email disusun lewat skrip agar tidak mudah dipanen bot.
     (function () {
-      var alamat = ['support', 'kuisin.app'].join('@');
-      var tautan = 'mailto:' + alamat + '?subject=' + encodeURIComponent('Bantuan Kuisin');
-      document.querySelectorAll('[data-surel]').forEach(function (a) { a.href = tautan; });
-      document.querySelectorAll('[data-surel-teks]').forEach(function (el) { el.textContent = alamat; });
+      function alamat(nama) { return [nama || 'support', 'kuisin.app'].join('@'); }
+      document.querySelectorAll('[data-surel]').forEach(function (a) {
+        a.href = 'mailto:' + alamat(a.dataset.surel) + '?subject=' + encodeURIComponent(a.dataset.subjek || 'Bantuan Kuisin');
+      });
+      document.querySelectorAll('[data-surel-teks]').forEach(function (el) { el.textContent = alamat(el.dataset.surelTeks); });
     })();
 
     var hematGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
