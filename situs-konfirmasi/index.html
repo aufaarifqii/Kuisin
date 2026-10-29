@@ -985,6 +985,62 @@
       .ak-lbl-wadah line{stroke:rgba(196,174,159,.45)}
     }
     .ak-alis{font-size:13px;font-weight:700;color:var(--oranye-tua)}
+
+    /* ================= Kolase data kelas (prefiks kl-) ================= */
+    .kl-bagian{position:relative;padding:120px 0 130px;overflow:hidden}
+    .kl-tengah{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:0 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+    .kl-tengah h2{margin:0;font-size:clamp(32px,5vw,56px);line-height:1.1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+    .kl-tengah h2 em{font-style:normal;color:var(--oranye)}
+    .kl-tengah p{margin:0;color:var(--teks-2);font-size:16px;max-width:44ch}
+    .kl-aksi{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+    .kl-art{position:absolute;background:var(--putih);border-radius:20px;padding:14px 16px;z-index:1;box-shadow:0 0 0 1px rgba(46,30,23,.06),0 20px 25px -5px rgba(46,30,23,.12),0 8px 10px -6px rgba(46,30,23,.1)}
+    .kl-art .lbl{font-size:12px;color:var(--teks-2);font-weight:600}
+    .kl-art .angka{font-size:22px;font-weight:800;line-height:1.2}
+    .kl-naik{font-size:12px;color:#0B8A5F;font-weight:600}
+    .kl-a1{left:max(16px,6%);top:56px;width:200px;transform:rotate(-4deg)}
+    .kl-a2{right:max(16px,6%);top:70px;width:190px;transform:rotate(3deg)}
+    .kl-a3{left:max(16px,4%);bottom:40px;width:240px;transform:rotate(2deg)}
+    .kl-a4{right:max(16px,8%);bottom:52px;width:330px;transform:rotate(-2deg);border-radius:18px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:10px}
+    .kl-a4 > span{flex:1;font-size:14px;color:var(--teks);min-height:21px}
+    .kl-a4 > span i{display:inline-block;width:2px;height:16px;background:var(--oranye);vertical-align:-3px;margin-left:2px}
+    .kl-kirim{width:40px;height:40px;border-radius:50%;background:var(--teks);color:var(--krem);display:grid;place-items:center;flex:none;transition:background .2s}
+    .kl-kirim svg{width:18px;height:18px;fill:currentColor}
+    .kl-kirim.nyala{background:var(--oranye);color:#fff}
+    .kl-cincin{display:flex;align-items:center;gap:12px;margin-top:6px}
+    .kl-cincin .jalur{stroke:var(--peach)}
+    .kl-hasil{position:absolute;right:max(16px,8%);bottom:124px;width:300px;background:var(--putih);border-radius:18px;padding:14px 16px;z-index:1;box-shadow:0 0 0 1px rgba(46,30,23,.06),0 20px 25px -5px rgba(46,30,23,.12);opacity:0;transform:translateY(10px) scale(.97);transition:opacity .4s,transform .4s;pointer-events:none}
+    .kl-hasil.muncul{opacity:1;transform:none}
+    .kl-hasil .kl-chip{position:static;display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--peach);color:#4A1C00;margin-right:4px}
+    .kl-hasil b{display:block;font-size:13.5px;margin-top:8px;line-height:1.4}
+    .kl-hasil small{display:block;color:var(--teks-2);font-size:12px;margin-top:4px}
+    .kl-kursor{position:absolute;z-index:3;left:max(16px,9%);top:250px;display:flex;align-items:flex-start;gap:2px;pointer-events:none}
+    .kl-kursor svg{width:16px;height:16px;fill:#10B981}
+    .kl-kursor span{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;background:#10B981;margin-top:12px;white-space:nowrap}
+    .kl-contoh{position:absolute;right:16px;bottom:12px;font-size:11px;color:var(--teks-2)}
+    @media (prefers-reduced-motion:no-preference){
+      .kl-art{transition:translate .5s cubic-bezier(.2,.8,.3,1)}
+      .kl-a1{animation:kl-apung 6s ease-in-out infinite}
+      .kl-a2{animation:kl-apung 7s ease-in-out -2s infinite}
+      .kl-a3{animation:kl-apung 6.5s ease-in-out -4s infinite}
+      .kl-a4{animation:kl-apung 8s ease-in-out -1s infinite}
+      .kl-isi{transition:stroke-dasharray 1.4s cubic-bezier(.2,.8,.3,1)}
+      .kl-batang{transform-box:fill-box;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.8,.3,1)}
+      .kl-kursor{transition:left 2.4s cubic-bezier(.45,0,.2,1),top 2.4s cubic-bezier(.45,0,.2,1)}
+    }
+    .kl-bagian:not(.tampak) .kl-art{animation-play-state:paused}
+    @keyframes kl-apung{0%,100%{margin-top:0}50%{margin-top:-10px}}
+    @media (max-width:860px){
+      .kl-bagian{padding:72px 0 64px}
+      .kl-a3,.kl-a4,.kl-hasil,.kl-kursor{display:none}
+      .kl-a1,.kl-a2{position:relative;left:auto;right:auto;top:auto;display:inline-block;width:auto;min-width:170px;margin:0 6px 20px;animation:none}
+      .kl-atas{text-align:center;padding:0 16px}
+      .kl-contoh{position:static;display:block;text-align:center;margin-top:20px}
+    }
+    @media (prefers-color-scheme: dark) {
+      .kl-art,.kl-hasil{box-shadow:0 0 0 1px rgba(255,255,255,.05),0 20px 25px -5px rgba(0,0,0,.5)}
+      .kl-naik{color:#6EE7B7}
+      .kl-hasil .kl-chip{color:var(--oranye-tua)}
+    }
   </style>
 </head>
 <body>
@@ -1387,6 +1443,44 @@
           <div class="ak-lbl-wadah" id="ak-lbl-wadah"><svg id="ak-garis" aria-hidden="true"></svg></div>
         </div>
       </div>
+    </section>
+
+    <!-- ================= Kolase data kelas ================= -->
+    <section class="kl-bagian" id="kolase-kelas" aria-labelledby="kl-judul">
+      <div class="kl-atas">
+        <div class="kl-art kl-a1" aria-hidden="true">
+          <div class="lbl">Nilai Rina · Pecahan</div>
+          <div class="kl-cincin">
+            <svg width="54" height="54" viewBox="0 0 54 54"><circle class="jalur" cx="27" cy="27" r="22" fill="none" stroke-width="7"/><circle class="kl-isi" cx="27" cy="27" r="22" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-dasharray="137 139" transform="rotate(-90 27 27)"/></svg>
+            <div><div class="angka">99</div><div class="kl-naik">↑ 15 poin dari percobaan 1</div></div>
+          </div>
+        </div>
+        <div class="kl-art kl-a2" aria-hidden="true">
+          <div class="lbl">Lulus KKM · Kelas 7-A</div>
+          <div class="angka">71%</div>
+          <div class="kl-naik">20 dari 28 siswa</div>
+        </div>
+      </div>
+      <div class="kl-art kl-a3" aria-hidden="true">
+        <div class="lbl">Sebaran nilai</div>
+        <svg width="208" height="64" viewBox="0 0 208 64" style="margin-top:6px">
+          <rect class="kl-batang" x="4" y="50" width="32" height="10" rx="5" fill="#FBC2C2"/><rect class="kl-batang" x="45" y="44" width="32" height="16" rx="5" fill="#FBC2C2"/><rect class="kl-batang" x="86" y="44" width="32" height="16" rx="5" fill="#FBC2C2"/><rect class="kl-batang" x="127" y="6" width="32" height="54" rx="5" fill="#FF6B00"/><rect class="kl-batang" x="168" y="24" width="32" height="36" rx="5" fill="#FFAA6B"/>
+          <line x1="122" y1="0" x2="122" y2="62" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4 3"/>
+        </svg>
+      </div>
+      <div class="kl-hasil" id="kl-hasil" aria-hidden="true"><span class="kl-chip">Dibuat AI</span><span class="kl-chip">Pilihan ganda</span><b>Hasil dari 3/4 + 1/8 adalah …</b><small>1 dari 5 soal · geser untuk simpan atau buang</small></div>
+      <div class="kl-art kl-a4" aria-hidden="true"><span><span id="kl-ketik">Buat 5 soal tentang pecahan dari halaman 42</span><i></i></span><b class="kl-kirim" id="kl-kirim"><svg viewBox="0 0 16 16"><path d="M2 2.5l12 5.5-12 5.5 2.5-5.5z"/></svg></b></div>
+      <div class="kl-kursor" id="kl-kursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l13 5-6 2-2 6z"/></svg><span>Bu Rena</span></div>
+
+      <div class="kl-tengah">
+        <h2 id="kl-judul">Nilai kelas yang langsung <em>terbaca</em>, bukan ditebak.</h2>
+        <p>Begitu siswa mengirim kuis, guru melihat nilai, sebaran, dan siapa yang perlu dibantu. Soal berikutnya bisa disusun AI dari materi yang sama.</p>
+        <div class="kl-aksi">
+          <a class="tombol" href="/unduh/kuisin.apk" download>Unduh Kuisin</a>
+          <a class="hantu" href="#cara-pakai">Lihat cara pakai ›</a>
+        </div>
+      </div>
+      <span class="kl-contoh">Angka di kartu adalah contoh</span>
     </section>
 
     <section class="bagian" id="cara-pakai">
@@ -2385,6 +2479,39 @@
   render();target=nilaiGulir();if(reduce&&target===0){target=1;kunci=true}
   p=target;perbaruiSorot();render();mulai();
 })();
+  </script>
+  <script>
+  /* Kolase data kelas: grafik terisi, kotak AI mengetik, kursor Bu Rena berpindah */
+  (function(){
+    var bag=document.getElementById("kolase-kelas");if(!bag)return;
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var batang=[].slice.call(bag.querySelectorAll(".kl-batang")),cincin=bag.querySelector(".kl-isi");
+    var teks="Buat 5 soal tentang pecahan dari halaman 42",ketik=document.getElementById("kl-ketik"),hasil=document.getElementById("kl-hasil"),kirim=document.getElementById("kl-kirim");
+    var kursor=document.getElementById("kl-kursor"),arts=[].slice.call(bag.querySelectorAll(".kl-art"));
+    if(reduce){hasil.classList.add("muncul");return}
+    function isi(){batang.forEach(function(r){r.style.transform="scaleY(.08)"});cincin.style.strokeDasharray="0 139";
+      requestAnimationFrame(function(){requestAnimationFrame(function(){batang.forEach(function(r,i){setTimeout(function(){r.style.transform="scaleY(1)"},i*90)});cincin.style.strokeDasharray="137 139"})})}
+    var t=null,jalan=false;
+    function siklus(){
+      if(!jalan)return;clearTimeout(t);hasil.classList.remove("muncul");ketik.textContent="";var i=0;
+      (function tik(){if(!jalan)return;
+        if(i<=teks.length){ketik.textContent=teks.slice(0,i++);t=setTimeout(tik,45)}
+        else{kirim.classList.add("nyala");t=setTimeout(function(){kirim.classList.remove("nyala");hasil.classList.add("muncul");t=setTimeout(siklus,4200)},500)}})();
+    }
+    var titik=[["9%","250px"],["14%","120px"],["24%","330px"]],ti=0,tk=null;
+    function geser(){ti=(ti+1)%titik.length;kursor.style.left="max(16px,"+titik[ti][0]+")";kursor.style.top=titik[ti][1]}
+    bag.addEventListener("pointermove",function(e){
+      var r=bag.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      arts.forEach(function(a,i){var d=i%2?14:22;a.style.translate=(-x*d)+"px "+(-y*d)+"px"});
+    });
+    bag.addEventListener("pointerleave",function(){arts.forEach(function(a){a.style.translate="0 0"})});
+    var pertama=true;
+    new IntersectionObserver(function(es){es.forEach(function(en){
+      bag.classList.toggle("tampak",en.isIntersecting);
+      if(en.isIntersecting){if(pertama){isi();pertama=false}if(!jalan){jalan=true;siklus();tk=setInterval(geser,3000)}}
+      else{jalan=false;clearTimeout(t);clearInterval(tk)}
+    })},{threshold:.2}).observe(bag);
+  })();
   </script>
 </body>
 </html>
